@@ -1,0 +1,48 @@
+{
+  "project_id": "proj_01",
+  "company_name": "Crockline",
+  "domain": "Batch fermentation monitoring, FDA acidified-food pH compliance, and co-packer yield billing for small-batch fermented condiment and pickle manufacturers",
+  "customers": "Mid-sized regional co-packers and specialty pickle or hot sauce producers (10-80 employees) running 200-gallon HDPE totes and oak barrels in non-climate-controlled warehouses across the US Midwest and Pacific Northwest",
+  "business_model": "Flat $390 monthly facility fee plus $0.015 per finished case compliance seal reconciled against wholesale ERP invoices, with LoRaWAN gateway hardware leased free on 24-month service contracts",
+  "stack": [
+    "Elixir (Phoenix LiveView)",
+    "Rust (edge telemetry daemon)",
+    "SQLite with Litestream",
+    "DuckDB (embedded analytics)",
+    "Svelte + Tauri (offline-first floor tablet PWA)",
+    "Nomad on bare-metal Hetzner servers"
+  ],
+  "architecture": "Isolated per-tenant SQLite databases running on bare-metal Hetzner NVMe nodes orchestrated by Nomad and continuously replicated via Litestream, paired with Rust LoRaWAN ingestion daemons on factory-floor Raspberry Pi CM4 gateways and an offline-first Svelte tablet app",
+  "internal_names": [
+    "brine_ledger",
+    "acid_watchdog",
+    "tote_twin",
+    "seal_reconciler",
+    "fda_2541_pdf",
+    "puck_bridge"
+  ],
+  "data_model": "Each tenant SQLite database stores vessels, brine_batches, 5-minute downsampled ph_readings, lot_genealogy linking raw produce receiving lots to finished case barcodes, and compliance_seals tied to wholesale invoices",
+  "roadmap": [
+    "Automated kosher and organic lot-segregation alerts when shared brining vats switch between certified and conventional cucumbers",
+    "Native EDI 856 Advance Ship Notice integration for Costco and Whole Foods regional distribution centers",
+    "Predictive spoilage model using ambient warehouse humidity spikes to warn operators before surface kahm yeast ruins a batch"
+  ],
+  "pain_points": [
+    "LoRaWAN pH probes drift rapidly in high-salinity (8%+ NaCl) habanero mash, triggering false FDA critical-limit alarms every 10 to 14 days unless manually recalibrated",
+    "Per-tenant SQLite write locks stall at shift end when up to 15 floor tablets flush their offline IndexedDB sync queues simultaneously",
+    "NetSuite wholesale webhooks split partial-pallet shipments, causing seal_reconciler to double-bill compliance seals on backordered cases"
+  ],
+  "unusual_choices": [
+    "Per-tenant SQLite files via Litestream on bare-metal Hetzner instead of multi-tenant Postgres so food co-packers can download a standalone single-file annual FDA audit archive",
+    "Per-finished-case compliance seal pricing reconciled from ERP wholesale invoices rather than per-sensor or per-seat SaaS pricing",
+    "Combining an Elixir Phoenix LiveView back-office app with a Rust edge daemon and a Tauri-wrapped Svelte offline tablet interface"
+  ],
+  "modules": [
+    "apps/brine_ledger/lib/brine_ledger/tote_twin/vessel_state.ex",
+    "apps/brine_ledger/lib/brine_ledger/billing/seal_reconciler.ex",
+    "apps/brine_ledger/lib/brine_ledger/compliance/fda_2541_pdf.ex",
+    "edge/acid_watchdog/src/lora_decoder.rs",
+    "edge/acid_watchdog/src/puck_bridge.rs",
+    "tablet/src/lib/sync/litestream_delta.ts"
+  ]
+}

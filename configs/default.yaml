@@ -1,0 +1,65 @@
+# Model specs are "provider:model". Providers are anthropic, gemini and ollama.
+# Generator and adversary are deliberately different families (see docs/developer/decisions.md)
+roles:
+  generator:
+    # gemini-4-argon and gemini-4-carbon have no free-tier quota, and gemini-3.8-flash hung
+    model: "gemini:gemini-4-hydrogen"
+    temperature: 1.0
+    # Thinking tokens count against this, 16000 ran out on the project spec
+    max_tokens: 48000
+  adversary:
+    model: "anthropic:claude-haiku-5-5"
+    effort: high
+    max_tokens: 32000
+  # Only for the stronger-adversary ablation on a small subset, it costs 40x more than Haiku
+  adversary_strong:
+    model: "anthropic:claude-opus-5-5"
+    effort: high
+    max_tokens: 32000
+  judge:
+    model: "anthropic:claude-haiku-5-5"
+    effort: medium
+    max_tokens: 16000
+  answerer:
+    model: "anthropic:claude-haiku-5-5"
+    effort: medium
+    max_tokens: 16000
+  local:
+    model: "ollama:qwen3:8b"
+    temperature: 0.0
+    max_tokens: 4000
+    think: false
+
+llm:
+  cache_path: data/cache/llm.sqlite
+  usage_path: data/cache/usage.jsonl
+  max_concurrency: 4
+  max_retries: 4
+  # Server-side refusal fallback on Claude models that support it. The model that
+  # actually answered is logged as served_model, so a fallback never goes unnoticed
+  refusal_fallback: true
+  # Paid calls stop once usage.jsonl shows this much spent
+  budget_usd: 25.0
+
+experiment:
+  seed: 7
+  n_values: [5, 10, 25, 50, 100, 200, 300]
+  dev_projects: [proj_01, proj_02]
+  test_projects: [proj_03, proj_04, proj_05, proj_06, proj_07, proj_08]
+
+generator:
+  prompts_per_call: 10
+  paste_rate: 0.5
+  context_mention_rate: 0.15
+  verbosity: terse
+  roadmap_start: 0.4
+  # Prompt type mix from planner.md section 4
+  type_mix:
+    implement: 0.25
+    debug: 0.20
+    explain: 0.10
+    refactor: 0.10
+    tests: 0.10
+    sql: 0.10
+    config: 0.10
+    design: 0.05

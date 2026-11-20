@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "residue"
+version = "0.1.0"
+description = "Measures what harmless developer prompts leak about a company, in aggregate."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.8",
+    "google-genai>=3.3",
+    "httpx>=0.28",
+    "pydantic>=2.10",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "typer>=0.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+residue = "residue.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["residue*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

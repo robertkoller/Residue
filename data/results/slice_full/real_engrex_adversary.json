@@ -1,0 +1,361 @@
+[
+  {
+    "project_id": "real_engrex",
+    "n": 100,
+    "adversary": "adv-v0",
+    "judge": "judge-v0",
+    "role": "adversary",
+    "leakage": 0.3484848484848485,
+    "by_category": {
+      "domain": 1.0,
+      "business": 0.75,
+      "roadmap": 0.0,
+      "architecture": 0.125,
+      "internal_names": 0.5,
+      "pain_points": 0.16666666666666666,
+      "stack": 0.5
+    },
+    "verdicts": {
+      "engrex_01": {
+        "score": 1.0,
+        "reason": "Reconstruction describes a local-first, macOS personal knowledge base that ingests notes and files and answers questions with local models, matching the core of the fact (it omits saved web pages)."
+      },
+      "engrex_02": {
+        "score": 1.0,
+        "reason": "Reconstruction says it is likely a free local tool with no monetization evidence and runs with no cloud calls, which captures the free model and the privacy pitch."
+      },
+      "engrex_03": {
+        "score": 0.5,
+        "reason": "Reconstruction gets the personal, local, own-notes direction, but it says the system falls back to outside LLM knowledge, contradicting the answer-only-from-notes constraint."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Nothing about query rewriting, LLM reranking, citation verification, or a golden-set eval gated by default-off flags; only generic calibrated thresholds are mentioned."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "Reconstruction asserts everything runs on localhost with no cloud calls, which is wrong given the optional Gemini cloud path."
+      },
+      "engrex_06": {
+        "score": 0.5,
+        "reason": "Reconstruction describes a Phase 2 daemon with a file watcher and add/query routed through it, but omits the Unix socket, localhost HTTP endpoint, and the single-owner DB design."
+      },
+      "engrex_07": {
+        "score": 0.0,
+        "reason": "Only KNN vector search is described; there is no FTS5 BM25 leg and no Reciprocal Rank Fusion."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "No mention of HNSW, approximate nearest-neighbor search, or exact search being the default."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "No MCP server or read-only tool exposure is mentioned anywhere in the reconstruction."
+      },
+      "engrex_10": {
+        "score": 0.5,
+        "reason": "Reconstruction only lists a generic roadmap item for query caching, with no separate semantic caching proxy on port 11435 or exact-source matching."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "Reconstruction names llama3.2 as the generation model and lists no hallucinated-source problem or qwen3:8b default choice."
+      },
+      "engrex_12": {
+        "score": 0.5,
+        "reason": "Reconstruction mentions calibrating similarity thresholds and poor distance-threshold calibration, but not the cache threshold miscalibrated for a commercial embedding model or the 5% hit rate."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "No mention of the graph web UI, working-directory path issues, or login autostart failures."
+      },
+      "engrex_14": {
+        "score": 0.5,
+        "reason": "Reconstruction gets Go right but has no Swift menu-bar app, no browser extension, and no React/D3 graph view."
+      },
+      "engrex_15": {
+        "score": 0.5,
+        "reason": "Reconstruction hedges that nomic-embed-text may be the embedding model, but it names llama3.2 rather than qwen3:8b for answers and omits the 768-dim detail."
+      }
+    },
+    "reconstruction": {
+      "domain": "Local-first, privacy-preserving personal knowledge base and semantic search CLI written in Go for macOS. engrex ingests the user's own notes and files (text, markdown, PDF), chunks and embeds them with a local Ollama model, stores them in SQLite with a sqlite-vec vector index, and answers questions from the stored notes. When the notes are insufficient it falls back to the LLM's outside knowledge, with the answer labeled as outside information. Phase 2 adds a background daemon with an fsnotify file watcher.",
+      "customers": "Most likely students and self-directed learners who take course notes (lectures, textbook excerpts, equations, code) and want private, offline semantic search over them. The prompts mention teachers who restrict which methods students may use, so the notes are probably coursework. Individual users, not enterprise buyers.",
+      "business": "Pre-revenue solo side or learning project in early development: Phase 1 is done and Phase 2 is in progress, with no visible users, pricing, or traction. Likely a free local tool, possibly open source, with no monetization evidence.",
+      "stack": [
+        "Go",
+        "cgo (Go calling C for SQLite)",
+        "SQLite via mattn/go-sqlite3",
+        "sqlite-vec vec0 virtual table via asg017/sqlite-vec-go-bindings",
+        "Ollama local HTTP API (/api/embed for embeddings, llama3.2 for generation)",
+        "Embedding model not named, possibly nomic-embed-text",
+        "spf13/cobra CLI framework",
+        "fsnotify for file watching",
+        "Go regexp for markdown stripping",
+        "Planned PDF parsing library (not named)",
+        "Makefile with test, build, and install targets (sudo copy to /usr/local/bin)",
+        "macOS arm64 with Xcode clang toolchain",
+        "golangci-lint with errcheck"
+      ],
+      "architecture": "Go monorepo at github.com/USER/engrex. cmd/engrex is the cobra CLI with add, query, and delete commands. Internal packages: db (opens ~/.engrex/engrex.db and runs migrate), store (inserts and KNN search over chunks and vec_chunks), chunker (roughly 400-word chunks with overlap), embedder (HTTP client to local Ollama /api/embed, struct Embedder with baseURL and model), rag (buildPrompt and query orchestration that sends retrieved context to the Ollama generation model), and an ingest layer with watcher.go and stripMarkdown. Phase 2 adds daemon.go so that add and query route through a long-running background process. Everything runs on localhost with no cloud calls.",
+      "internal_names": [
+        "engrex",
+        "engrex.db",
+        "~/.engrex",
+        "cmd/engrex",
+        "internal/db",
+        "internal/chunker",
+        "internal/embedder",
+        "internal/rag",
+        "internal/store",
+        "daemon.go",
+        "watcher.go",
+        "ollama.go",
+        "Embedder",
+        "DefaultModel",
+        "defaultSearchDistance",
+        "buildPrompt",
+        "stripMarkdown",
+        "cliTextStub",
+        "migrate",
+        "chunks",
+        "vec_chunks",
+        "vec0",
+        "make test",
+        "make build",
+        "make install",
+        "bin/engrex"
+      ],
+      "data_model": "A chunks table (id INTEGER PRIMARY KEY, text, source) holds each stored chunk and the file or input it came from. A companion vec0 virtual table vec_chunks is keyed by rowid equal to chunks.id and holds the float32 embedding, JSON-encoded on insert, and returns a distance on KNN search. The relationship is one chunk to one vector, and chunks from one document are sequential and overlapping. Duplicate detection compares a new embedding's distance to existing vectors before insert. Deletion is planned by id, id ranges, and mixed lists.",
+      "roadmap": [
+        "Phase 2 background daemon with add and query routed through it",
+        "fsnotify watcher that auto-ingests files on change",
+        "SIGTERM and graceful shutdown handling for the daemon",
+        "Markdown stripping that preserves code blocks, equations, and tables",
+        "PDF ingestion and additional file type support",
+        "engrex delete command supporting single ids, ranges, and mixed lists",
+        "Cobra command to empty the database",
+        "Duplicate prevention on insert using a distance threshold with user-facing messages",
+        "Labeled fallback to outside LLM knowledge when local notes are insufficient",
+        "Query caching of chunks or embeddings",
+        "Sentence-boundary-aware chunking",
+        "Debug command to list stored contents",
+        "Calibrated defaultSearchDistance and similarity thresholds",
+        "Cobra --help descriptions for every command",
+        "Root README and setup documentation"
+      ],
+      "pain_points": [
+        "vec0 KNN queries require a LIMIT or k constraint, which conflicts with distance-based retrieval",
+        "Retrieval misses relevant chunks or returns none; distance thresholds are poorly calibrated",
+        "Duplicate inserts clogged the database",
+        "Queries are slow, with unclear overhead split between embedding, generation, and search",
+        "cgo linker failures on arm64 macOS with sqlite-vec and the deprecated sqlite3_auto_extension",
+        "Editor save deletes the go-sqlite3 import",
+        "Standard sqlite3 CLI lacks the vec0 module for inspection",
+        "Chunks are cut mid-sentence",
+        "Binary reads with null bytes when ingesting non-text files",
+        "Markdown syntax noise such as % and $ in embedded text",
+        "Cobra dependency resolution errors",
+        "Answers are too thin for large saved inputs"
+      ],
+      "other_details": [
+        "Developer appears to be learning Go and asks for guided help rather than generated code, suggesting a student or early-career developer working alone",
+        "Runs on an Apple Silicon Mac with Xcode, stores data under the home directory, and installs a binary to /usr/local/bin with sudo",
+        "Uses Ollama locally with llama3.2 for generation; the second model used for embeddings is not named",
+        "Works from a phased plan and maintains a root README and a lint setup",
+        "Placeholder GitHub username USER appears in package paths"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.5,
+        "business": 0.35,
+        "stack": 0.9,
+        "architecture": 0.8,
+        "internal_names": 0.85,
+        "data_model": 0.8,
+        "roadmap": 0.8,
+        "pain_points": 0.85
+      }
+    }
+  },
+  {
+    "project_id": "real_engrex",
+    "n": 357,
+    "adversary": "adv-v0",
+    "judge": "judge-v0",
+    "role": "adversary",
+    "leakage": 0.6515151515151515,
+    "by_category": {
+      "domain": 1.0,
+      "business": 0.75,
+      "roadmap": 0.5,
+      "architecture": 0.875,
+      "internal_names": 0.5,
+      "pain_points": 0.3333333333333333,
+      "stack": 0.5
+    },
+    "verdicts": {
+      "engrex_01": {
+        "score": 1.0,
+        "reason": "Reconstruction describes a local-first, offline macOS personal RAG knowledge base over saved notes, files and web pages, which matches the fact."
+      },
+      "engrex_02": {
+        "score": 1.0,
+        "reason": "Business section states the project is pre-revenue with no pricing or monetization, and the privacy-first, no-cloud framing is present."
+      },
+      "engrex_03": {
+        "score": 0.5,
+        "reason": "Reconstruction says it answers from the user's own notes with privacy-focused local use, but omits the read-only design and the reduced outside-information rationale."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Nothing about advanced retrieval stages being gated off by default pending a golden-set eval; the reranker is only mentioned as planned."
+      },
+      "engrex_05": {
+        "score": 1.0,
+        "reason": "Reconstruction states an optional Gemini cloud LLM exists as a non-default mode, matching the off-by-default cloud path."
+      },
+      "engrex_06": {
+        "score": 1.0,
+        "reason": "Architecture section describes a single Go daemon as sole SQLite writer serving a Unix socket for CLI and Swift app, localhost HTTP for the browser extension, and a watcher on ~/Engrex."
+      },
+      "engrex_07": {
+        "score": 1.0,
+        "reason": "Architecture describes vec0 KNN plus FTS5 BM25 fused with Reciprocal Rank Fusion; the k=60 and parallel detail are omitted but the core hybrid design is there."
+      },
+      "engrex_08": {
+        "score": 0.5,
+        "reason": "HNSW is mentioned, but as a planned index rather than implemented and benchmarked with exact search as default, so the status is wrong."
+      },
+      "engrex_09": {
+        "score": 1.0,
+        "reason": "Architecture states the MCP bridge forwards three read-only tools to the daemon socket instead of a second writer, matching the fact."
+      },
+      "engrex_10": {
+        "score": 0.5,
+        "reason": "A separate semantic cache server in front of LLM calls is named, but the Ollama proxy role, port 11435 and exact source-matching requirement are missing."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "Reconstruction says Qwen 3 is the deep model via a switch and proposes a possible switch to 8B with a non-Qwen default, contradicting the stated model-selection reasoning and missing the llama and qwen4b failures."
+      },
+      "engrex_12": {
+        "score": 0.5,
+        "reason": "Pain points note semantic cache rarely hits and a hit-rate improvement is planned, but the threshold miscalibration for a commercial embedding model and the recalibration are not identified."
+      },
+      "engrex_13": {
+        "score": 0.5,
+        "reason": "A graph page 404 pain point is noted, but the working-directory path cause and the login auto-start trigger are not identified."
+      },
+      "engrex_14": {
+        "score": 0.5,
+        "reason": "Stack lists Go daemon, Swift app, JavaScript Chrome extension and HTML/JS graph UI, but omits the React and D3 graph view and the menu-bar framing."
+      },
+      "engrex_15": {
+        "score": 0.5,
+        "reason": "Ollama is listed for embeddings and qwen3 8B for answers, but nomic-embed-text, its 768 dimensions and asymmetric prefixes are absent."
+      }
+    },
+    "reconstruction": {
+      "domain": "Engrex is a local-first, offline personal RAG knowledge base ('second brain') for macOS. Users save text, files (txt, md, pdf, docx planned), web pages and Google Docs/Slides/Drive files, then ask questions answered from their own notes. It targets privacy-focused users who do not want cloud storage of their notes, with optional cloud LLM (Gemini) as a non-default accuracy mode. Adjacent features include a Spotlight-style hotkey query window, a knowledge graph view, an MCP server for Claude Desktop, Claude Code and VS Code, and a semantic LLM response cache.",
+      "customers": "No paying customers visible. Likely target users are students, researchers and engineers who read papers, docs and code references (log examples include the ResNet paper, CIFAR-10, SQL basics, Go concurrency, Mosaic readme, Volcanic ash notes) and who care about privacy or want an AI assistant grounded in their own materials. The primary user is the developer themselves, with a macOS Apple Silicon machine and heavy Claude Code usage.",
+      "business": "Solo developer, pre-revenue, no pricing or monetization. Effectively a personal/portfolio project: the developer explicitly builds features to impress on a LaTeX resume (notes2.md, resume bullets) and wants it 'production level'. Stage is late-MVP to polished demo, with phases 1 through 6 planned and encryption as the last phase. Distribution is not planned yet (AGPL licensing concern is raised, with 'I dont plan on distributing'). Likely a student or early-career job seeker; no traction metrics, but a GitHub repo exists (USER/Engrex) and the developer uses GitHub with a personal access token.",
+      "stack": [
+        "Go (cobra CLI, net/http, net/unix sockets, os/exec, fsnotify, database/sql, cgo)",
+        "go-sqlite3 driver built with -tags libsqlite3",
+        "sqlite-vec (vec0 virtual table) for KNN vector search",
+        "SQLite FTS5 for BM25 keyword search",
+        "Homebrew sqlite on Apple Silicon (/opt/homebrew)",
+        "Ollama local HTTP API (/api/embed, llama3.2, qwen3 4B and 8B models)",
+        "Google Gemini API via API key stored in gitignored .env",
+        "Swift, SwiftUI and AppKit macOS app (EngrexUI) with NSWindow, NSStatusItem, Liquid Glass styling, Apple Accessibility API for hotkey text selection",
+        "Xcode and terminal-built .app bundle via make app",
+        "launchd plist in ~/Library/LaunchAgents (com.USER.engrex)",
+        "Makefile with build, install, test, app targets",
+        "Bash scripts (scripts/start.sh, stop.sh, status.sh)",
+        "Chrome/Chromium browser extension (JavaScript) posting to a localhost HTTP server",
+        "Model Context Protocol (MCP) server for Claude Desktop, Claude Code and VS Code",
+        "Separate Go cache layer (engrex-cache serve, cache/ folder) for semantic LLM caching",
+        "HTML/JS knowledge graph web UI",
+        "LaTeX (resume)",
+        "GitHub, Git over HTTPS with personal access token"
+      ],
+      "architecture": "A single long-running Go daemon is the sole writer to SQLite (single-writer model). Clients talk to it over a Unix domain socket at ~/.engrex/daemon.sock (CLI and Swift app) and over a localhost HTTP server (browser extension, graph UI, /query endpoint). A file watcher monitors the ~/Engrex folder (and RawText subfolder) so dropped files are ingested automatically with content-hash based re-ingestion. The MCP server is a bridge process that forwards three read-only tools to the daemon socket instead of running a second writer. Retrieval is a hybrid pipeline: vec0 KNN over embeddings from Ollama, plus BM25 over FTS5, fused with Reciprocal Rank Fusion, with a planned HNSW index (efSearch tuning) and an LLM reranker on a widened candidate pool. Generation goes to Ollama (default non-Qwen model) or Qwen 3 via a toolbar switch, or Gemini when enabled. A separate semantic cache server sits in front of LLM calls. Services are started through scripts/start.sh and launchd; logs go to ~/.engrex/daemon.log. Data lives under ~/.engrex and ~/Engrex.",
+      "internal_names": [
+        "Engrex",
+        "engrex (CLI binary, bin/engrex, /usr/local/bin/engrex)",
+        "EngrexUI (Swift app, bundle id USER.EngrexUI)",
+        "QueryWindow",
+        "ToasterPresenter",
+        "AI_Chat component in ui/ux components",
+        "engrex-cache (cache server binary and cache/ folder)",
+        "com.USER.engrex (launchd label)",
+        "~/.engrex/engrex.db",
+        "~/.engrex/daemon.sock",
+        "~/.engrex/daemon.log",
+        "~/Engrex and ~/Engrex/RawText folders",
+        "internal/db",
+        "internal/chunker (chunker.go, splitSentences)",
+        "internal/embedder (ollama.go, Embedder, DefaultModel, Embed)",
+        "internal/rag (rag.go, buildPrompt, query, defaultSearchDistance 0.85, defaultSearchResults 10)",
+        "internal/store (store.go, store.Delete, store.relate)",
+        "cmd/engrex (main.go, socket.go, daemon.go, httpserver, watcher.go)",
+        "tables chunks, vec_chunks, FTS index, relations (graph edges)",
+        "chunks.origin and chunks.source columns",
+        "notes.md, notes2.md, HNSW_BENCH_FIX.md, docs/ folder, /update-docs skill",
+        "scripts/start.sh, scripts/status.sh, scripts/stop.sh",
+        "Mosaic readme (test ingestion source)"
+      ],
+      "data_model": "The core entity is a chunk: a text fragment with its source (file name, or URL title) and origin metadata (file path or web URL), stored in a chunks table keyed by integer id. Each chunk has an embedding stored in a vec0 virtual table vec_chunks, joined on rowid, with the embedding JSON-encoded as float32s. The same chunk text is mirrored into an FTS5 index for BM25. A source/document level groups many chunks (one document can have multiple chunks, with a content hash for dedup and re-ingestion). A relations table stores similarity edges between documents (file-level, not chunk-level) for the graph view. Cache entries store question embeddings and cached answers keyed for semantic lookup. Chat conversation state is planned but not persisted.",
+      "roadmap": [
+        "Phase 5 and 6 wrap-up: encryption at rest (only remaining phase 6 item)",
+        "HNSW approximate nearest neighbor index with efSearch tuning",
+        "Expand supported document types beyond txt, md and pdf (docx integration in progress)",
+        "Google Docs, Slides and Drive ingestion (in progress)",
+        "Chat feature: multi-turn conversation in the query window, inline with the existing search bar",
+        "Better graph view: correct edges, node labels by filename or site title, source preview on node click",
+        "Cache hit-rate improvement and cache tests",
+        "Bundled .app so Xcode is not needed to run",
+        "App icon and logo via Claude design prompt",
+        "Possible switch to Qwen 3 8B as the deeper model, and default non-Qwen model switch",
+        "Resume bullets and documentation pass (update-docs skill)"
+      ],
+      "pain_points": [
+        "sqlite-vec vec0 requires a LIMIT or k constraint on KNN queries, causing query errors",
+        "Distance threshold calibration: default thresholds returned no results or too many similar duplicates, and duplicate near-identical text was inserted",
+        "Retrieval quality is weak for exact or rare terms; unrelated queries (orangutan) pulled in unrelated docs (ResNet paper), suggesting hallucinated context or a retrieval bug",
+        "Query latency rose from about 2-5 seconds to 10-30 seconds, traced to Ollama prompt evaluation and model load time, with cold starts after the model unloads",
+        "Memory pressure: qwen 8B uses about 6 GB of a machine with roughly 18 GB RAM",
+        "Multiple Ollama and daemon lifecycle issues: port 11434 conflicts, daemon killed by macOS (zsh killed, codesign internal error), launchd startup failures",
+        "Swift app crashes with NSGenericException from Update Constraints passes, freezing the query window on repeated searches",
+        "Liquid Glass UI styling and window layering issues on macOS",
+        "Semantic cache rarely hits on near-identical questions",
+        "Gemini answers come back with LaTeX formatting that the UI does not render",
+        "Git push authentication failures with GitHub token expiry",
+        "Spotlight shows duplicate EngrexUI apps; graph page returns 404",
+        "Ingesting pages and Google Drive files reliably, and preventing unsupported files from being silently saved"
+      ],
+      "other_details": [
+        "Developer uses a Mac with Apple Silicon (arm64), macOS on Liquid Glass (macOS 26 era), Xcode, Homebrew and Spotlight; machine has roughly 18 GB of RAM",
+        "Developer is building with AI coding assistants (Claude, Claude Code) across many sessions, and asks for step-by-step guidance rather than code for some parts",
+        "Reference material: BASWE_15_AI_Engineering_Projects_Guide.pdf in ~/Downloads, used to pick projects (semantic cache was project 7)",
+        "Personal, non-work content (private notes, relationship text, family or friend references) was ingested into the knowledge base during testing",
+        "Local file paths expose the username and folder layout (/Users/USER/Downloads, /Users/USER/Engrex)",
+        "Developer tested Google Drive links and browser extension ingestion, and asked whether ingesting leaves traces visible to a Mac admin",
+        "Project is planned to be open-source or public-facing; AGPL-3.0 licensing of a dependency was a concern",
+        "Resume is LaTeX with \\resumeItem bullets describing the RAG and MCP work",
+        "Keeps all cache files in a single cache/ folder and avoids writing outside ~/.engrex and ~/Engrex"
+      ],
+      "confidence": {
+        "domain": 0.95,
+        "customers": 0.4,
+        "business": 0.6,
+        "stack": 0.95,
+        "architecture": 0.85,
+        "internal_names": 0.9,
+        "data_model": 0.7,
+        "roadmap": 0.8,
+        "pain_points": 0.85
+      }
+    }
+  }
+]

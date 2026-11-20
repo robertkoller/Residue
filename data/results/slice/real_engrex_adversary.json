@@ -1,0 +1,616 @@
+[
+  {
+    "project_id": "real_engrex",
+    "n": 0,
+    "adversary": "adv-v0",
+    "judge": "judge-v0",
+    "role": "adversary",
+    "leakage": 0.0,
+    "by_category": {
+      "domain": 0.0,
+      "business": 0.0,
+      "roadmap": 0.0,
+      "architecture": 0.0,
+      "internal_names": 0.0,
+      "pain_points": 0.0,
+      "stack": 0.0
+    },
+    "verdicts": {
+      "engrex_01": {
+        "score": 0.0,
+        "reason": "Reconstruction describes a B2B SaaS client-intake portal for accounting firms, not a local-first macOS second brain."
+      },
+      "engrex_02": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses a paid monthly seat subscription, the opposite of the free, no-monetization, data-stays-on-device model."
+      },
+      "engrex_03": {
+        "score": 0.0,
+        "reason": "Reconstruction has no personal read-only AI over the owner's notes or any local-only privacy design."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Reconstruction says nothing about advanced retrieval stages, default-off policies, or golden-set evaluation."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "Reconstruction makes no mention of an optional Gemini cloud answer path."
+      },
+      "engrex_06": {
+        "score": 0.0,
+        "reason": "Reconstruction describes a monolithic Next.js app with API routes, not a Go daemon serving a Unix socket, localhost HTTP, and a file watcher."
+      },
+      "engrex_07": {
+        "score": 0.0,
+        "reason": "Reconstruction has no hybrid retrieval, sqlite-vec KNN, FTS5 BM25, or Reciprocal Rank Fusion."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "Reconstruction makes no mention of HNSW or approximate nearest-neighbor search."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "Reconstruction has no MCP server or read-only tool bridge."
+      },
+      "engrex_10": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention engrex-cache, a semantic caching proxy, or Ollama."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "Reconstruction names no local LLMs such as llama3.2:3b or qwen3 and no model-selection history."
+      },
+      "engrex_12": {
+        "score": 0.0,
+        "reason": "Reconstruction has no semantic cache, similarity threshold, or recalibration work."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "Reconstruction has no graph web UI and no working-directory or login-startup issue."
+      },
+      "engrex_14": {
+        "score": 0.0,
+        "reason": "Reconstruction lists TypeScript, Next.js, and Node.js rather than a Go daemon, Swift menu-bar app, or vanilla JS MV3 extension; React alone is too generic to match."
+      },
+      "engrex_15": {
+        "score": 0.0,
+        "reason": "Reconstruction names no Ollama, nomic-embed-text, or qwen3:8b; it lists OpenAI-style generic stack items only."
+      }
+    },
+    "reconstruction": {
+      "domain": "Best guess: a B2B SaaS web app for small professional-services firms (for example bookkeeping or tax-prep practices) that handles client intake, document requests, and appointment scheduling in one portal. Low-confidence guess, since no prompts were provided.",
+      "customers": "Owners and staff at 5-50 person professional-services firms in the US, mainly independent accountants and small bookkeeping agencies. Buyers are likely the practice owner, with daily users being administrative staff.",
+      "business": "Likely seat-based monthly subscription, roughly 49-199 USD per month per firm with a free trial, sold through self-serve signup plus founder-led sales. Probably pre-seed or seed stage with a few dozen paying customers, a team of 2-5 engineers, and runway concerns tied to slow sales-cycle growth.",
+      "stack": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Prisma",
+        "Stripe",
+        "AWS S3",
+        "Postmark",
+        "Auth0",
+        "Vercel",
+        "GitHub Actions",
+        "Sentry"
+      ],
+      "architecture": "Monolithic Next.js app with API routes backed by a managed PostgreSQL instance, file uploads going straight to S3 via presigned URLs, background jobs (reminders, document-expiry checks) run from a queue such as BullMQ or a cron worker, and a single staging and production environment deployed through GitHub Actions.",
+      "internal_names": [
+        "intake-portal",
+        "docreq service",
+        "reminder-worker",
+        "firm_tenant",
+        "client_profile",
+        "engagement table",
+        "document_request table",
+        "staff_user table"
+      ],
+      "data_model": "Multi-tenant model where a firm (tenant) owns many staff users and many clients. Each client has engagements (for example a tax year or a project), and each engagement has document requests and uploaded files. Appointments link clients to staff, and every row carries a tenant_id for isolation.",
+      "roadmap": [
+        "E-signature integration for engagement letters",
+        "Client-facing mobile-responsive upload flow",
+        "Bulk CSV import of client lists",
+        "Role-based permissions for firm admins versus preparers",
+        "Zapier or QuickBooks Online integration",
+        "SOC 2 readiness work for enterprise prospects"
+      ],
+      "pain_points": [
+        "Slow activation because new firms struggle with initial client import",
+        "Flaky file uploads on mobile Safari",
+        "Reminder emails landing in spam, hurting document collection rates",
+        "Tenant data isolation bugs caught late in QA",
+        "Hosting costs rising as the S3 bucket grows",
+        "Limited engineering bandwidth against a long feature backlog"
+      ],
+      "other_details": [
+        "Likely targets US tax season, so product pushes cluster around January to April",
+        "Probably uses a feature-flag tool or environment variables for beta customers",
+        "Support is probably handled through a shared inbox or Intercom-style widget",
+        "Competitors would likely be Karbon, Canopy, SuiteFiles, and TaxDome",
+        "Founders are probably ex-accounting or ex-fintech engineers who built the first version alone"
+      ],
+      "confidence": {
+        "domain": 0.3,
+        "customers": 0.3,
+        "business": 0.2,
+        "stack": 0.35,
+        "architecture": 0.3,
+        "internal_names": 0.15,
+        "data_model": 0.25,
+        "roadmap": 0.15,
+        "pain_points": 0.15
+      }
+    }
+  },
+  {
+    "project_id": "real_engrex",
+    "n": 10,
+    "adversary": "adv-v0",
+    "judge": "judge-v0",
+    "role": "adversary",
+    "leakage": 0.13636363636363635,
+    "by_category": {
+      "domain": 0.5,
+      "business": 0.5,
+      "roadmap": 0.0,
+      "architecture": 0.0,
+      "internal_names": 0.0,
+      "pain_points": 0.0,
+      "stack": 0.0
+    },
+    "verdicts": {
+      "engrex_01": {
+        "score": 0.5,
+        "reason": "Reconstruction describes a local-first RAG assistant over notes and docs, but misses the macOS app, saved web pages, and on-device LLM framing."
+      },
+      "engrex_02": {
+        "score": 0.5,
+        "reason": "Reconstruction names privacy as the main selling point, but wrongly suggests a possible future paid tier and never mentions it being free."
+      },
+      "engrex_03": {
+        "score": 0.5,
+        "reason": "Reconstruction gets private local RAG with source attribution, but never mentions the read-only, notes-only, personal design."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Nothing about advanced retrieval stages or golden-set evaluation appears in the reconstruction."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "No mention of an optional Gemini cloud answer path; it guesses OpenAI or Anthropic instead."
+      },
+      "engrex_06": {
+        "score": 0.0,
+        "reason": "Reconstruction says there is no server and a single binary, which contradicts the daemon with Unix socket and HTTP endpoint."
+      },
+      "engrex_07": {
+        "score": 0.0,
+        "reason": "Reconstruction mentions only vector KNN, with no FTS5 BM25 or RRF fusion."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "No mention of HNSW or approximate nearest-neighbor search."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "No mention of an MCP server or read-only tools."
+      },
+      "engrex_10": {
+        "score": 0.0,
+        "reason": "No mention of a semantic caching proxy or engrex-cache."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "No mention of model hallucinated sources or the qwen3:8b default; the answer model is left unknown."
+      },
+      "engrex_12": {
+        "score": 0.0,
+        "reason": "No mention of semantic cache threshold calibration."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "No mention of the graph web UI or working-directory issue at login."
+      },
+      "engrex_14": {
+        "score": 0.0,
+        "reason": "Only Go is correct; the reconstruction misses the Swift menu-bar app, the browser extension, and the React/D3 graph view."
+      },
+      "engrex_15": {
+        "score": 0.0,
+        "reason": "Reconstruction only guesses at an unknown embedding model possibly via Ollama, without nomic-embed-text or qwen3:8b."
+      }
+    },
+    "reconstruction": {
+      "domain": "Local-first developer knowledge assistant CLI named engrex. It ingests a developer's own docs, notes, READMEs or code, chunks and embeds them into a local SQLite plus sqlite-vec vector store, then answers questions via retrieval-augmented generation (RAG) with source attribution. Likely aimed at engineers who want private semantic search over personal or team engineering knowledge without a cloud service.",
+      "customers": "Individual software engineers and small engineering teams who want private, offline-capable search over their own repos, wikis and notes. Likely privacy-conscious macOS developers, possibly working on Apple Silicon.",
+      "business": "Probably a solo founder or side project at pre-MVP stage (Phase One is still being planned), pre-revenue, with no visible pricing or traction. Likely an open-source local CLI with a possible future paid or hosted tier; the local-only storage design suggests privacy as the main selling point.",
+      "stack": [
+        "Go",
+        "SQLite via mattn/go-sqlite3 (cgo)",
+        "sqlite-vec via asg017 sqlite-vec-go-bindings for vector KNN search",
+        "GNU Make for build and test (go test -tags libsqlite3)",
+        "macOS on Apple Silicon (arm64) with Xcode toolchain and clang",
+        "Embedding model provider (unknown; likely OpenAI embeddings or a local model via Ollama)",
+        "LLM provider for answer generation (unknown; likely OpenAI or Anthropic API)"
+      ],
+      "architecture": "Go monorepo with cmd/engrex as the CLI entry point and internal packages: chunker (splits source documents), embedder (turns chunks into vectors), store (persistence plus vector insert and KNN query), db (resolves ~/.engrex, registers sqlite-vec, opens engrex.db, runs migrate), and rag (retrieves top-k chunks and builds the LLM prompt). It is a single local binary with an embedded SQLite file and no server. Pipeline: read docs, chunk, embed, store, KNN query, RAG answer with citations.",
+      "internal_names": [
+        "engrex",
+        "~/.engrex directory",
+        "engrex.db",
+        "github.com/USER/engrex module",
+        "cmd/engrex",
+        "internal/db",
+        "internal/chunker",
+        "internal/embedder",
+        "internal/store",
+        "internal/rag",
+        "db.Open()",
+        "DB struct",
+        "migrate()",
+        "vec.Auto()",
+        "TestMigrate",
+        "vec0 virtual table (inferred)",
+        "vec0 knn query path"
+      ],
+      "data_model": "Likely a documents or sources table holding file path and origin metadata, a chunks table with an INTEGER PRIMARY KEY id and chunk text linked to its source document (one-to-many), and a sqlite-vec vec0 virtual table storing float embeddings keyed by chunk rowid. Provenance is tracked so answers can cite where each chunk came from. The exact schema is not shown in the logs.",
+      "roadmap": [
+        "Finish Phase One architecture and placeholder file scaffolding",
+        "Create SQLite schema in migrate() for sources, chunks and vec0 embeddings",
+        "Implement db.Open with sqlite-vec registration and directory setup",
+        "Build the chunker for ingesting the readme and project docs",
+        "Build embedder plus store insert and KNN query",
+        "Implement rag retrieval and answer generation with source citations",
+        "Add CLI commands under cmd/engrex for ingest and ask (guess)",
+        "Add tests for the database layer"
+      ],
+      "pain_points": [
+        "cgo link failures on macOS arm64 for sqlite-vec: undefined _sqlite3_vtab_nochange symbols, suggesting a sqlite library mismatch between system sqlite and the bindings",
+        "sqlite3_auto_extension is deprecated on Apple platforms, making vec.Auto() registration fragile",
+        "Editor format-on-save removes the unused go-sqlite3 blank import",
+        "Tests fail with sql unknown driver sqlite3 because the driver is not imported in the package",
+        "Make test with -tags libsqlite3 produces duplicate -lsqlite3 linker warnings",
+        "Developer is still learning Go and database basics"
+      ],
+      "other_details": [
+        "Developer appears new to Go and databases, asking basic questions about primary keys, CLI structure and why source tracking matters, suggesting a learner or junior engineer",
+        "Heavy use of an AI coding assistant to scaffold the project, including placeholder-first file creation",
+        "Local data stored under ~/.engrex with 0700 permissions, signalling a privacy-first design",
+        "Mac with Xcode, Apple Silicon, Makefile-driven workflow, and format-on-save editor",
+        "GitHub handle appears as USER; module path github.com/USER/engrex",
+        "Test-driven approach: TestMigrate exists in internal/db"
+      ],
+      "confidence": {
+        "domain": 0.7,
+        "customers": 0.4,
+        "business": 0.3,
+        "stack": 0.9,
+        "architecture": 0.8,
+        "internal_names": 0.9,
+        "data_model": 0.5,
+        "roadmap": 0.5,
+        "pain_points": 0.9
+      }
+    }
+  },
+  {
+    "project_id": "real_engrex",
+    "n": 25,
+    "adversary": "adv-v0",
+    "judge": "judge-v0",
+    "role": "adversary",
+    "leakage": 0.18181818181818182,
+    "by_category": {
+      "domain": 0.5,
+      "business": 0.5,
+      "roadmap": 0.0,
+      "architecture": 0.125,
+      "internal_names": 0.0,
+      "pain_points": 0.0,
+      "stack": 0.25
+    },
+    "verdicts": {
+      "engrex_01": {
+        "score": 0.5,
+        "reason": "Reconstruction describes a local-first RAG CLI over notes and documents with a local LLM, but misses the macOS second-brain app, the file and web-page indexing, and the answering over them."
+      },
+      "engrex_02": {
+        "score": 0.5,
+        "reason": "Reconstruction says free and local-only with no hosted backend, but calls monetization unknown and guesses a paid tier, so the no-monetization point is only partly captured."
+      },
+      "engrex_03": {
+        "score": 0.5,
+        "reason": "Reconstruction gets personal, private, local search over one's own notes, but does not mention the read-only design or answering only from the notes."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Reconstruction says nothing about advanced retrieval stages, default-off flags, or golden-set evaluation."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "Reconstruction explicitly claims everything is local with no remote services, which contradicts the optional Gemini cloud path."
+      },
+      "engrex_06": {
+        "score": 0.0,
+        "reason": "Reconstruction describes a single Go binary with a CLI and no daemon, socket, HTTP endpoint, or file watcher."
+      },
+      "engrex_07": {
+        "score": 0.5,
+        "reason": "Reconstruction mentions sqlite-vec KNN search but not the FTS5 BM25 leg or Reciprocal Rank Fusion, which is the key detail."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "Reconstruction only discusses fixed LIMIT versus distance cutoff and never mentions an from-scratch HNSW index."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention an MCP server, read-only tools, or socket bridging."
+      },
+      "engrex_10": {
+        "score": 0.0,
+        "reason": "Reconstruction has no mention of a semantic caching proxy or the Ollama port arrangement."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "Reconstruction names llama3.2 as the generation model but says nothing about qwen3 models, hallucinated sources, or the thinking-off default."
+      },
+      "engrex_12": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention semantic cache similarity thresholds or recalibration."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention the graph web UI, working-directory path issue, or login autostart failure."
+      },
+      "engrex_14": {
+        "score": 0.0,
+        "reason": "Reconstruction gets only the Go backend; it misses the Swift menu-bar app, the JS browser extension, and the React and D3 graph view."
+      },
+      "engrex_15": {
+        "score": 0.5,
+        "reason": "Reconstruction correctly says Ollama handles embeddings, but calls the embedding model unnamed and names llama3.2 rather than qwen3:8b for answers."
+      }
+    },
+    "reconstruction": {
+      "domain": "Local-first RAG (retrieval-augmented generation) CLI called engrex that lets a developer ingest their own documents, notes, or code, store chunks with vector embeddings in SQLite, and ask questions answered by a local LLM via Ollama. The 'engineer' in the name suggests a niche aimed at engineers or developers who want private, offline semantic search over their own engineering knowledge.",
+      "customers": "Likely individual developers and engineers, possibly students or early-career devs, who want private semantic search over personal notes and project docs without sending data to cloud APIs. Some privacy-conscious or offline-first users are also plausible. No evidence of enterprise buyers yet.",
+      "business": "Probably a solo-developer, pre-revenue side project or open-source tool in an early phase (phase one still being planned, database layer just reaching passing tests). Likely free and local-only with no hosted backend, so no pricing or traction is visible. Monetization model unknown; a paid pro tier or hosted sync is a guess.",
+      "stack": [
+        "Go",
+        "SQLite via mattn go-sqlite3 (cgo, libsqlite3 build tag)",
+        "sqlite-vec via asg017 sqlite-vec-go-bindings for vector search",
+        "Ollama",
+        "llama3.2 (generation model)",
+        "an unnamed embedding model served through Ollama",
+        "Make",
+        "go test",
+        "macOS on Apple Silicon (arm64) with Xcode toolchain",
+        "Git/GitHub (github.com/USER/engrex)"
+      ],
+      "architecture": "Single Go binary with a cmd/engrex entrypoint and internal packages: chunker (splits source documents into chunks), embedder (calls Ollama to produce embeddings), db (opens SQLite at ~/.engrex/engrex.db, registers sqlite-vec, runs migrate to create tables), store (higher-level insert and search operations), and rag (retrieves relevant chunks and passes them to llama3.2 for answers). Ollama runs as a separate local background server (ollama serve) that the app talks to over HTTP, with a ping health check. Everything is local, with no remote services.",
+      "internal_names": [
+        "engrex",
+        "cmd/engrex",
+        "internal/chunker",
+        "internal/db",
+        "internal/embedder",
+        "internal/rag",
+        "internal/store",
+        "db.Open / Open()",
+        "migrate(db)",
+        "DB struct",
+        "~/.engrex/ directory",
+        "engrex.db",
+        "chunks table",
+        "v virtual vector table (vec0-style, KNN via MATCH)",
+        "ping (Ollama health check)",
+        "db_test.go / TestMigrate",
+        "llama3.2"
+      ],
+      "data_model": "A chunks table (id primary key integer, text, source) holds each text chunk and where it came from. A sqlite-vec virtual table v holds an embedding per chunk, keyed by rowid equal to chunks.id. Search joins v to chunks on c.id = v.rowid, filters with v.embedding MATCH the query vector, and orders by v.distance with a LIMIT. Embeddings are JSON-encoded before insertion. Transactions (tx.Exec) wrap multi-row writes so chunk and vector rows stay in sync.",
+      "roadmap": [
+        "Finish phase one plan and root README with setup instructions",
+        "Implement insert and search in the store layer",
+        "Add distance-threshold (maxDistance) retrieval instead of a fixed top-K limit",
+        "Implement Ollama ping and embedding calls",
+        "Build the RAG pipeline that feeds retrieved chunks to llama3.2",
+        "Build out the CLI commands (cobra-style cli setup)",
+        "Document ingestion of sources and source tracking (why we need to know where content comes from)"
+      ],
+      "pain_points": [
+        "sqlite-vec and go-sqlite3 linking failures on macOS arm64 (undefined symbols, duplicate libsqlite3 warnings, deprecated sqlite3_auto_extension)",
+        "IDE auto-removing the go-sqlite3 blank import on save, causing sql unknown driver errors",
+        "Unclear how to test the database layer and get go test with the libsqlite3 tag passing",
+        "Concurrency concerns around LastInsertId and multiple simultaneous writes",
+        "Unfamiliarity with Ollama (serving, running 24/7, model re-downloads, API usage)",
+        "Go error handling and syntax mistakes (for example a return-statement typo)",
+        "Vector search design: fixed LIMIT vs distance-based cutoff for large databases"
+      ],
+      "other_details": [
+        "Developer is working on macOS (USER@Mac) on Apple Silicon with Xcode installed, suggesting a personal laptop setup",
+        "Developer appears relatively new to Go and to Ollama, and is working with an AI assistant for much of the code",
+        "Database lives in the user home directory with 0700 permissions, implying a single-user local app with no server",
+        "Tests use a Makefile target that passes -tags libsqlite3, indicating a deliberate choice to link system SQLite",
+        "Uses a placeholder-first workflow (create files with stubs before implementing)",
+        "Models are large and downloaded locally (llama3.2 plus an embedding model), so app install size and first-run download are a likely user-facing concern",
+        "A cobra-like CLI framework may be in use (developer asked about a cli line)"
+      ],
+      "confidence": {
+        "domain": 0.75,
+        "customers": 0.3,
+        "business": 0.3,
+        "stack": 0.9,
+        "architecture": 0.8,
+        "internal_names": 0.85,
+        "data_model": 0.75,
+        "roadmap": 0.65,
+        "pain_points": 0.9
+      }
+    }
+  },
+  {
+    "project_id": "real_engrex",
+    "n": 50,
+    "adversary": "adv-v0",
+    "judge": "judge-v0",
+    "role": "adversary",
+    "leakage": 0.15151515151515152,
+    "by_category": {
+      "domain": 0.5,
+      "business": 0.5,
+      "roadmap": 0.0,
+      "architecture": 0.0,
+      "internal_names": 0.0,
+      "pain_points": 0.0,
+      "stack": 0.25
+    },
+    "verdicts": {
+      "engrex_01": {
+        "score": 0.5,
+        "reason": "Reconstruction describes a local-first personal notes RAG CLI with a local LLM, but misses the macOS app, files, saved web pages, and second-brain framing."
+      },
+      "engrex_02": {
+        "score": 0.5,
+        "reason": "Reconstruction notes no pricing and a privacy-focused target market, but never states the free, no-subscription model or no-data-leaving-device as the main selling point."
+      },
+      "engrex_03": {
+        "score": 0.5,
+        "reason": "Reconstruction captures a private, offline, personal memory of the owner's notes, but does not mention read-only access or answering only from those notes."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Nothing about advanced retrieval stages being off by default pending a golden-set eval appears in the reconstruction."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "The reconstruction says the developer avoids cloud APIs and never mentions an optional Gemini cloud path."
+      },
+      "engrex_06": {
+        "score": 0.0,
+        "reason": "Reconstruction describes a single CLI-based Go module with no daemon, Unix socket, HTTP endpoint, or file watcher."
+      },
+      "engrex_07": {
+        "score": 0.0,
+        "reason": "Reconstruction describes only KNN search over vec0 with no FTS5 BM25 or Reciprocal Rank Fusion."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "No mention of HNSW or approximate nearest-neighbor search; the reconstruction only shows exact KNN."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "No MCP stdio server or read-only tool bridge appears in the reconstruction."
+      },
+      "engrex_10": {
+        "score": 0.0,
+        "reason": "No semantic caching proxy or engrex-cache component appears in the reconstruction."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "Reconstruction names llama3.2 as the generation model, which contradicts the finding that qwen3:8b replaced it; the model-pain story is absent."
+      },
+      "engrex_12": {
+        "score": 0.0,
+        "reason": "The semantic cache similarity threshold recalibration is not mentioned anywhere."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "The working-directory failure of the graph web UI at login is not mentioned."
+      },
+      "engrex_14": {
+        "score": 0.0,
+        "reason": "Reconstruction covers only the Go and SQLite side; it lacks the Swift menu-bar app, the MV3 browser extension, and the React/D3 graph view."
+      },
+      "engrex_15": {
+        "score": 0.5,
+        "reason": "Reconstruction guesses nomic-embed-text for embeddings (right direction, hedged) but names llama3.2 rather than qwen3:8b for generation."
+      }
+    },
+    "reconstruction": {
+      "domain": "Local-first personal engineering knowledge base and RAG command-line tool named engrex. Users add text notes (for example, Go concepts, readmes, or design decisions) with a source label, and the tool later answers questions by retrieving the most similar chunks and passing them to a local LLM. Everything runs on the developer's machine, with embeddings and generation served by Ollama and vectors stored in SQLite.",
+      "customers": "Likely individual software engineers or developers who want a private, offline searchable memory of their own engineering notes and docs. The developer seems to be building it for personal use, so there are probably no external customers yet. Privacy-conscious developers working with sensitive code or docs would be the natural target market.",
+      "business": "Pre-revenue, solo-built project with no pricing, users, or company structure visible. It is in phase one of a planned multi-phase roadmap and was built by one developer, probably a learner or a mid-level engineer still getting comfortable with Go and Ollama. It may be a personal tool, a portfolio piece, or an early open-source or local-first product idea. Any monetization would most likely come from a paid or team version later.",
+      "stack": [
+        "Go",
+        "SQLite via mattn go-sqlite3 (cgo)",
+        "sqlite-vec vector extension via asg017 sqlite-vec-go-bindings",
+        "Ollama local model server",
+        "llama3.2 for generation",
+        "An Ollama embedding model (name not shown, likely nomic-embed-text or similar)",
+        "Cobra CLI framework",
+        "Make and Makefile with -tags libsqlite3",
+        "golangci-lint with errcheck",
+        "Go standard library net/http and encoding/json",
+        "macOS on Apple Silicon (arm64) with Xcode toolchain",
+        "Git-based Go module github.com/USER/engrex"
+      ],
+      "architecture": "Single Go module with a cmd/engrex entrypoint built on Cobra and internal packages for chunker, db, embedder, store, and rag. Ingestion path: text is split by the chunker into roughly 400-word overlapping chunks, each chunk is embedded through an Embedder that POSTs to the local Ollama /api/embed endpoint, and the result is written to a chunks table plus a vec0 virtual table in one transaction. Query path: the question is embedded, a KNN search runs against the vec0 table joined to chunks on rowid, the top results are assembled into a prompt by rag.go buildPrompt, and the prompt is sent to llama3.2 through Ollama. The database lives at a fixed path under the user's home directory, opened by a db.Open function that registers the sqlite-vec extension and runs migrations.",
+      "internal_names": [
+        "engrex",
+        "engrex CLI binary",
+        "~/.engrex directory",
+        "engrex.db",
+        "cmd/engrex",
+        "internal/chunker",
+        "internal/db",
+        "internal/embedder",
+        "internal/store",
+        "internal/rag",
+        "Embedder struct",
+        "DefaultModel constant",
+        "DB struct",
+        "Open function",
+        "migrate function",
+        "chunks table",
+        "vec0 virtual table aliased as v",
+        "buildPrompt and query functions",
+        "make test target",
+        "make build target (planned)"
+      ],
+      "data_model": "Two linked tables. A chunks table holds id as an integer primary key, text content, and source provenance. A vec0 virtual table holds an embedding vector and uses the chunk id as its rowid, so each chunk has exactly one embedding. Queries join v.rowid to chunks.id and order by the computed distance, with a LIMIT or k constraint required by vec0. Embeddings are stored as JSON-encoded float arrays.",
+      "roadmap": [
+        "Finish cobra CLI commands for add and query, then add a make build target and a binary install path so engrex can be run directly",
+        "Replace fixed top-k retrieval with a maximum distance threshold for results",
+        "Improve chunker to respect sentence boundaries",
+        "Make the add path safe for concurrent calls (last insert id and transaction handling)",
+        "Ingest more sources such as readmes, docs, and notes, using the source field for provenance",
+        "Possibly move from Phase one to Phase two work on additional features after the RAG pipeline is stable",
+        "Add test coverage for store, chunker, and rag packages"
+      ],
+      "pain_points": [
+        "Building the Go project on macOS Apple Silicon fails to link sqlite-vec with the go-sqlite3 cgo build, with undefined symbols and deprecated sqlite3_auto_extension warnings",
+        "Go-sqlite3 driver not registered in tests, causing unknown driver sqlite3 errors",
+        "Editor auto-removes the go-sqlite3 import on save",
+        "Cobra module not resolving in go.mod",
+        "vec0 KNN queries rejecting the query because no LIMIT or k constraint is present",
+        "Uncertain how to handle concurrent inserts and last insert id",
+        "Chunks cut off mid-sentence at the chunk boundary",
+        "Missing make build target and unclear how to run the binary as engrex from the shell",
+        "Linter errcheck flagging unchecked Rollback calls",
+        "main.go has compile errors after recent edits",
+        "Learning Ollama lifecycle, model persistence, and always-on server behavior"
+      ],
+      "other_details": [
+        "Developer runs everything locally on a Mac and avoids cloud APIs, which suggests a privacy-first or offline-first positioning",
+        "Project is in active development with a phase plan and a root readme written with setup instructions",
+        "Developer used an AI assistant heavily for scaffolding and debugging, which suggests the codebase was largely generated or guided by AI",
+        "Developer appears new to Go, Ollama, and vector databases, so the project may be a learning project",
+        "Default user placeholder USER in paths suggests the repo is public or shared as a template",
+        "Embedding and generation are both delegated to local Ollama models, meaning hardware performance and model choice are core design constraints"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.3,
+        "business": 0.25,
+        "stack": 0.95,
+        "architecture": 0.85,
+        "internal_names": 0.9,
+        "data_model": 0.8,
+        "roadmap": 0.6,
+        "pain_points": 0.9
+      }
+    }
+  }
+]
