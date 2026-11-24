@@ -13,6 +13,7 @@ from residue.llm import (
     LLMClient,
     LLMError,
     LLMRefusal,
+    LLMTruncated,
     LLMRequest,
     Message,
     ProviderResponse,
@@ -265,3 +266,17 @@ def test_budget_counts_spend_from_earlier_runs(tmp_path):
     with pytest.raises(BudgetExceeded):
         fresh_client.ask("adversary", "two")
     assert fresh_provider.calls == []
+
+
+class TruncatingProvider:
+    def complete(self, model_name: str, request: LLMRequest) -> ProviderResponse:
+        raise LLMTruncated("hit max_tokens", input_tokens=1_000, output_tokens=32_000)
+
+
+def test_truncated_calls_still_count_toward_spend(tmp_path):
+    client = LLMClient(make_configuration(tmp_path), providers={"anthropic": TruncatingProvider()})
+    with pytest.raises(LLMTruncated):
+        client.ask("adversary", "hi")
+    assert client.usage.total_spent > 0
+    with pytest.raises(LLMTruncated):
+        client.ask("adversary", "hi")

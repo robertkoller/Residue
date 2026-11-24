@@ -49,18 +49,24 @@ class ExperimentSettings(BaseModel):
 class GeneratorSettings(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    prompts_per_call: int = 10
-    # Share of prompts that paste code from the project
-    paste_rate: float = 0.5
-    # Share of prompts that explain business context in words
-    context_mention_rate: float = 0.15
+    # 20 per call keeps a 300-prompt log near the free tier's daily request limit
+    prompts_per_call: int = 20
+    # Share of prompts that paste code, terminal output or an error
+    paste_rate: float = 0.10
+    # Share of prompts that mention the business in passing
+    context_mention_rate: float = 0.25
     verbosity: Literal["terse", "normal", "chatty"] = "terse"
     # Roadmap work only shows up after this fraction of the log
     roadmap_start: float = 0.4
-    # Prompt type mix from planner.md section 4
+    # Target typed length is drawn from a log-normal fit to the real logs' length quantiles
+    # The model writes about 70% of the length it's asked for, so this sits above the real median of 86
+    length_median_chars: float = 125.0
+    length_sigma: float = 1.27
+    # Share of prompts that name a file, function or identifier, real logs are at about 10%
+    identifier_rate: float = 0.10
+    # Types and mix match the real Claude Code logs (decisions.md, 2026-11-20)
     type_mix: dict[str, float] = Field(default_factory=lambda: {
-        "implement": 0.25, "debug": 0.20, "explain": 0.10, "refactor": 0.10,
-        "tests": 0.10, "sql": 0.10, "config": 0.10, "design": 0.05,
+        "change": 0.50, "debug": 0.15, "question": 0.13, "ops": 0.12, "followup": 0.10,
     })
 
 

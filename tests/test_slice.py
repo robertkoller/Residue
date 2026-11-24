@@ -1,6 +1,6 @@
 from residue.attack import leakage_by_category, weighted_leakage
 from residue.config import GeneratorSettings
-from residue.prompt_generator import plan_slots
+from residue.prompt_generator import join_paste, plan_slots
 from residue.schemas import Fact, FactSheet, ProjectSpec
 
 
@@ -33,5 +33,13 @@ def test_slots_are_deterministic_and_roadmap_starts_late():
     assert first == second
     assert all(slot.roadmap_item is None for slot in first[:40])
     assert any(slot.roadmap_item for slot in first[40:])
-    assert all(slot.paste for slot in first if slot.type in {"debug", "explain", "refactor", "tests"})
-    assert all(slot.source_file == "schema.sql" for slot in first if slot.type == "sql")
+    assert not any(slot.paste or slot.context for slot in first if slot.type == "followup")
+    assert all(4 <= slot.target_chars <= 1500 for slot in first)
+    assert all(slot.target_chars <= 60 for slot in first if slot.type == "followup")
+
+
+def test_join_paste_records_the_span():
+    prompt, span = join_paste("getting this:", "Traceback\n  boom\n")
+    assert prompt[span[0]:span[1]] == "Traceback\n  boom"
+    assert join_paste("fix the header", "  ") == ("fix the header", None)
+    assert join_paste("", "panic: x") == ("panic: x", [0, 8])

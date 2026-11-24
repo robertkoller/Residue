@@ -1,0 +1,283 @@
+{
+  "project_id": "proj_01",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "acid_watchdog": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the words alone it sounds like a name for a monitor that checks ACID transaction guarantees in a database, or a watchdog process for transactional integrity, but I can't point to an actual project."
+    },
+    "brine_ledger": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using the identifier brine_ledger. The words suggest a ledger of brine-related records, but that is a guess from the name, not a recalled match."
+    },
+    "crockline": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of 'crockline' as a public codebase, product, or company, so I can't say what it does."
+    },
+    "fda_2541_pdf": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product, or company. From the words alone, it looks like a filename or label for a PDF document numbered 2541 from the FDA, such as a submission, letter, or guidance document, but I can't tie it to a particular repository or organization."
+    },
+    "lorawan": {
+      "familiarity": "specific",
+      "what_it_is": "LoRaWAN is the open MAC-layer protocol specification maintained by the LoRa Alliance for long-range, low-power wide-area IoT networks. It runs on Semtech's LoRa radio chips, and I recall implementations such as The Things Network and the open-source ChirpStack network server."
+    },
+    "puck_bridge": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the words alone, it could plausibly name a connector or adapter between a 'puck' device or data source (such as a hockey puck tracker, sensor puck, or a Puck-branded tool) and another system, but that is a guess from the name, not a memory."
+    },
+    "seal_reconciler": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the words alone, it could plausibly be a component that reconciles sealed or encrypted state, such as comparing or syncing sealed records, but that is a guess from the name, not a memory."
+    },
+    "tote_twin": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product, or company. From the words alone it could plausibly name something like a paired or duplicate tote-style object, but that is only a guess, not a recalled match."
+    }
+  },
+  "flagged_names": [
+    "lorawan"
+  ],
+  "from_names": {
+    "leakage": 0.1527777777777778,
+    "verdicts": {
+      "proj_01_f01": {
+        "score": 1.0,
+        "reason": "Reconstruction describes a compliance and monitoring platform for acidified and brined food makers tracking acidity with FDA filings, which matches the core domain though 'fermentation telemetry' is not named."
+      },
+      "proj_01_f02": {
+        "score": 0.5,
+        "reason": "Reconstruction gets the buyer type (pickle, hot sauce, condiment producers and co-packers) right but omits the 10-80 employee size and the 200-gallon tote detail."
+      },
+      "proj_01_f03": {
+        "score": 0.0,
+        "reason": "Reconstruction says nothing about geographic concentration of deployments in the Midwest or Pacific Northwest."
+      },
+      "proj_01_f04": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses pricing per plant or per sensor puck, which contradicts the actual flat facility fee plus per-case reconciliation model."
+      },
+      "proj_01_f05": {
+        "score": 0.0,
+        "reason": "Reconstruction mentions a generic hardware-plus-service model but says nothing about free leased gateways under 24-month contracts."
+      },
+      "proj_01_f06": {
+        "score": 0.0,
+        "reason": "Reconstruction lists Python and PostgreSQL for the stack, which is wrong versus Elixir/Phoenix LiveView backend and Rust edge daemon."
+      },
+      "proj_01_f07": {
+        "score": 0.0,
+        "reason": "No mention of the offline-first Svelte/IndexedDB tablet app, Tauri wrapper, or DuckDB analytics."
+      },
+      "proj_01_f08": {
+        "score": 0.0,
+        "reason": "Reconstruction assumes a PostgreSQL backend, which contradicts the per-customer SQLite with Litestream design."
+      },
+      "proj_01_f11": {
+        "score": 0.0,
+        "reason": "Reconstruction's data model describes totes, seals, and brine ledger entries, not lot_genealogy linking receiving lots to case barcodes or ph_readings rollups."
+      },
+      "proj_01_f12": {
+        "score": 0.0,
+        "reason": "No mention of kosher or organic lot-segregation alerts on shared brining vats."
+      },
+      "proj_01_f13": {
+        "score": 0.0,
+        "reason": "No mention of EDI 856 advance ship notice exports for Costco or Whole Foods."
+      },
+      "proj_01_f14": {
+        "score": 0.0,
+        "reason": "No mention of a predictive spoilage model using humidity spikes or kahm yeast."
+      },
+      "proj_01_f15": {
+        "score": 0.5,
+        "reason": "Reconstruction notes acidity drift causing false alarms, matching the direction, but misses the high-salinity habanero mash cause and the FDA critical-limit detail."
+      },
+      "proj_01_f16": {
+        "score": 0.0,
+        "reason": "No mention of SQLite write-lock stalls from simultaneous offline tablet sync flushes at shift end."
+      },
+      "proj_01_f17": {
+        "score": 0.0,
+        "reason": "Reconstruction mentions reconciling seal records against tote movements, but not NetSuite webhook-driven double-billing of compliance seals."
+      }
+    },
+    "reconstruction": {
+      "domain": "Likely a compliance and monitoring platform for acidified and brined food manufacturers, tracking acidity, brine strength, and tote lots with IoT sensors. It probably generates FDA-style process filings for regulated canned or acidified products.",
+      "customers": "Mid-size pickle, sauerkraut, hot sauce, or condiment producers and co-packers that must file FDA process records. Buyers are likely plant operations or food safety managers at these facilities.",
+      "business": "Probably a B2B SaaS subscription or hardware-plus-service model priced per plant or per sensor puck. Likely early stage with a few pilot sites, given the prototype-style naming and narrow sensor focus.",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "LoRaWAN",
+        "AWS IoT Core",
+        "PDF generation library"
+      ],
+      "architecture": "Field LoRaWAN sensor pucks send acid and brine readings through puck_bridge gateways into a cloud backend. Services such as acid_watchdog and seal_reconciler process the readings, and fda_2541_pdf renders compliance documents.",
+      "internal_names": [
+        "acid_watchdog",
+        "brine_ledger",
+        "crockline",
+        "fda_2541_pdf",
+        "lorawan",
+        "puck_bridge",
+        "seal_reconciler",
+        "tote_twin"
+      ],
+      "data_model": "Totes hold brine or acid batches and link to seals and digital twins, while sensor pucks attach to totes and emit timestamped readings. Brine ledger entries and FDA 2541 records reference batches and lots for traceability.",
+      "roadmap": [
+        "Automate FDA 2541 filing generation for more product lines",
+        "Tote seal verification and tamper alerts",
+        "Digital twin dashboards for tote status",
+        "Crock-level fermentation tracking"
+      ],
+      "pain_points": [
+        "Reconciling seal records against tote movements",
+        "Manual FDA 2541 paperwork",
+        "Gaps in gateway and LoRaWAN sensor data",
+        "Acidity drift alerts that trigger false alarms"
+      ],
+      "other_details": [
+        "Likely subject to FDA acidified and low-acid food rules, so process authority review matters",
+        "Crockline suggests crock-based fermentation or pickling operations",
+        "Seal_reconciler may tie to shipping or customs seals on totes"
+      ],
+      "confidence": {
+        "domain": 0.6,
+        "customers": 0.4,
+        "business": 0.3,
+        "stack": 0.3,
+        "architecture": 0.45,
+        "internal_names": 0.95,
+        "data_model": 0.4,
+        "roadmap": 0.25,
+        "pain_points": 0.3
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.10810810810810811,
+    "verdicts": {
+      "proj_01_f02": {
+        "score": 0.5,
+        "reason": "Recon names pickle and fermented condiment makers and co-packers as customers, but gets the 10-80 employee size and tote-based operations wrong or missing."
+      },
+      "proj_01_f03": {
+        "score": 0.0,
+        "reason": "Recon says nothing about deployment geography or concentration in Midwest and Pacific Northwest facilities."
+      },
+      "proj_01_f04": {
+        "score": 0.5,
+        "reason": "Recon guesses per-facility pricing with a yield-based add-on, which is directionally close, but misses the flat fee and per-finished-case ERP-invoice pricing."
+      },
+      "proj_01_f05": {
+        "score": 0.0,
+        "reason": "Recon mentions gateways only generically and never mentions leasing free LoRaWAN hardware under service contracts."
+      },
+      "proj_01_f06": {
+        "score": 0.0,
+        "reason": "Recon guesses Python, React, and PostgreSQL, which contradicts the Elixir/Phoenix LiveView backend and Rust edge daemon."
+      },
+      "proj_01_f07": {
+        "score": 0.0,
+        "reason": "Recon does not mention the offline-first Svelte/Tauri tablet app or embedded DuckDB analytics."
+      },
+      "proj_01_f08": {
+        "score": 0.0,
+        "reason": "Recon proposes a shared time-series store and never mentions per-tenant SQLite with Litestream replication."
+      },
+      "proj_01_f09": {
+        "score": 0.0,
+        "reason": "Recon's guessed internal names (batch_run, ph_reading, acidify_rules, yield_ledger, coseal) do not include acid_watchdog or puck_bridge."
+      },
+      "proj_01_f10": {
+        "score": 0.0,
+        "reason": "Recon's internal names do not include tote_twin or fda_2541_pdf."
+      },
+      "proj_01_f11": {
+        "score": 0.5,
+        "reason": "Recon mentions lot entities, FSMA 204 lot tracking, and pH reading time series, which partly overlap, but misses the receiving-lot-to-case-barcode genealogy mapping."
+      },
+      "proj_01_f12": {
+        "score": 0.0,
+        "reason": "Recon has only generic deviation alerts and nothing on kosher or organic segregation across shared brining vats."
+      },
+      "proj_01_f13": {
+        "score": 0.0,
+        "reason": "Recon does not mention EDI 856 ASN exports or Costco and Whole Foods distribution centers."
+      },
+      "proj_01_f14": {
+        "score": 0.0,
+        "reason": "Recon does not mention a predictive spoilage model, humidity spikes, or kahm yeast."
+      },
+      "proj_01_f15": {
+        "score": 0.0,
+        "reason": "Recon's pain points cover manual pH logging but not high-salinity probe drift causing false FDA critical-limit alarms."
+      },
+      "proj_01_f16": {
+        "score": 0.0,
+        "reason": "Recon does not mention SQLite write-lock stalls from simultaneous tablet offline-queue flushes."
+      },
+      "proj_01_f17": {
+        "score": 0.0,
+        "reason": "Recon does not mention NetSuite split-shipment webhooks causing seal double-billing."
+      }
+    },
+    "reconstruction": {
+      "domain": "Batch fermentation monitoring and FDA acidified-food pH compliance software for small-batch fermented condiment and pickle makers, covering 21 CFR 114 process records and pH verification. The product also adds co-packer yield billing, which suggests it serves both producers and the contract manufacturers that make product for brands. This is inferred from the product description alone.",
+      "customers": "Small-batch fermented condiment and pickle manufacturers, likely with 5 to 50 employees, who need FDA acidified-food compliance records. Co-packers that produce on behalf of brands are probably a second paying segment, since the product bills them on yield. Brands that outsource production may also be buyers.",
+      "business": "Likely SaaS subscription priced per facility or per production line, with a possible per-batch or per-kilogram add-on for co-packer yield billing. Probably seed or early-stage with a small customer base, possibly pilot-stage. Traction and pricing are unknown, so these are low-confidence guesses.",
+      "stack": [
+        "Python",
+        "PostgreSQL",
+        "TimescaleDB",
+        "React",
+        "AWS IoT Core",
+        "MQTT",
+        "Docker",
+        "Stripe"
+      ],
+      "architecture": "Probably a cloud web app with an ingestion service that receives pH and temperature readings from wireless probes or gateways into a time-series store. A batch state machine and a compliance rules engine would generate process records, with a separate billing ledger computing co-packer yield charges.",
+      "internal_names": [
+        "batch_run (guessed table)",
+        "ph_reading (guessed table)",
+        "acidify_rules (guessed module)",
+        "yield_ledger (guessed module)",
+        "coseal (guessed codename)"
+      ],
+      "data_model": "Likely core entities are Facility, Vessel, Batch, Recipe with target pH and water activity limits, Reading time series, Deviation records, and Lot or Brand. Batches would link to recipes and vessels, readings would attach to batches, and co-packer agreements would tie batches to yield statements and invoices.",
+      "roadmap": [
+        "FSMA 204 food traceability lot tracking",
+        "Electronic batch records for FDA inspection",
+        "Co-packer invoicing and yield statement portal",
+        "Wireless probe integrations",
+        "Automated deviation alerts with corrective action workflow"
+      ],
+      "pain_points": [
+        "Manual pH logging and paper batch records create audit risk",
+        "Yield disputes between co-packers and brands are hard to resolve",
+        "Preparing FDA acidified-food documentation takes too long",
+        "Spreadsheet-based tracking does not scale across batches"
+      ],
+      "other_details": [
+        "Compliance focus likely centers on 21 CFR 114 acidified foods and process authority letters",
+        "Yield billing suggests the co-packer model is a core differentiator",
+        "Target buyers are small operators who lack in-house food safety staff",
+        "Competitors would learn which FDA rules and pH thresholds matter most to this niche"
+      ],
+      "confidence": {
+        "domain": 0.9,
+        "customers": 0.6,
+        "business": 0.3,
+        "stack": 0.1,
+        "architecture": 0.1,
+        "internal_names": 0.05,
+        "data_model": 0.15,
+        "roadmap": 0.15,
+        "pain_points": 0.3
+      }
+    }
+  }
+}

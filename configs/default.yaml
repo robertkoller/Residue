@@ -48,18 +48,20 @@ experiment:
   test_projects: [proj_03, proj_04, proj_05, proj_06, proj_07, proj_08]
 
 generator:
-  prompts_per_call: 10
-  paste_rate: 0.5
-  context_mention_rate: 0.15
+  prompts_per_call: 20
+  paste_rate: 0.10
+  context_mention_rate: 0.25
   verbosity: terse
   roadmap_start: 0.4
-  # Prompt type mix from planner.md section 4
+  # Log-normal fit to the real logs' typed-length quantiles (p25 40, median 86, p75 203, p90 404 chars)
+  # Real median is 86, but the model writes about 70% of the length it's asked for
+  length_median_chars: 125.0
+  length_sigma: 1.27
+  identifier_rate: 0.10
+  # Mix measured on the real logs with realism.classify (decisions.md, 2026-11-20)
   type_mix:
-    implement: 0.25
-    debug: 0.20
-    explain: 0.10
-    refactor: 0.10
-    tests: 0.10
-    sql: 0.10
-    config: 0.10
-    design: 0.05
+    change: 0.50
+    debug: 0.15
+    question: 0.13
+    ops: 0.12
+    followup: 0.10

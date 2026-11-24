@@ -49,3 +49,10 @@ def test_import_filters_project_and_skips_commands(tmp_path):
     assert summary["skipped_commands"] == 1
     record = json.loads((tmp_path / "out" / "prompts.jsonl").read_text())
     assert record["prompt"] == "add a cache"
+
+
+def test_expand_pastes_reads_hashed_pastes_from_the_cache(tmp_path):
+    (tmp_path / "abc123.txt").write_text("panic: boom")
+    pasted = {"1": {"type": "text", "contentHash": "abc123"}, "2": {"type": "text", "contentHash": "pruned"}}
+    expanded = expand_pastes("getting [Pasted text #1 +1 lines] and [Pasted text #2 +9 lines]", pasted, tmp_path)
+    assert expanded == "getting panic: boom and [Pasted text #2 +9 lines]"

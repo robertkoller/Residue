@@ -91,11 +91,15 @@ class PromptRecord(BaseModel):
     source_file: str | None = None
     mentions_context: bool | None = None
     session_id: str | None = None
+    # Character range of pasted code or output inside prompt, only known for generated prompts
+    paste_span: list[int] | None = None
 
 
 class GeneratedPrompt(BaseModel):
     slot: int
-    prompt: str
+    typed: str
+    # Empty when the prompt has no paste
+    pasted: str
 
 
 class GeneratedPromptBatch(BaseModel):

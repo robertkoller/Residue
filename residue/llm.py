@@ -61,11 +61,19 @@ class LLMError(Exception):
     pass
 
 
-class LLMRefusal(LLMError):
+# Failed calls still bill their tokens, so these carry the counts for the usage log
+class PaidFailure(LLMError):
+    def __init__(self, message: str, input_tokens: int = 0, output_tokens: int = 0):
+        super().__init__(message)
+        self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
+
+
+class LLMRefusal(PaidFailure):
     pass
 
 
-class LLMTruncated(LLMError):
+class LLMTruncated(PaidFailure):
     pass
 
 
@@ -167,9 +175,14 @@ class AnthropicProvider:
         if message.stop_reason == "refusal":
             stop_details = getattr(message, "stop_details", None)
             category = getattr(stop_details, "category", None) if stop_details else None
-            raise LLMRefusal(f"{model_name} refused (category: {category}, request id: {message._request_id})")
+            raise LLMRefusal(
+                f"{model_name} refused (category: {category}, request id: {message._request_id})",
+                message.usage.input_tokens, message.usage.output_tokens,
+            )
         if message.stop_reason == "max_tokens":
-            raise LLMTruncated(f"{model_name} hit max_tokens={request.max_tokens}")
+            raise LLMTruncated(
+                f"{model_name} hit max_tokens={request.max_tokens}", message.usage.input_tokens, message.usage.output_tokens
+            )
 
         text = "".join(block.text for block in message.content if block.type == "text")
         return ProviderResponse(
@@ -190,10 +203,18 @@ class GeminiProvider:
 
         if not (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")):
             raise LLMError("GEMINI_API_KEY is not set. Add it to .env (see .env.example)")
-        # Without a timeout a stuck request waits forever
-        self.client = genai.Client(http_options=types.HttpOptions(timeout=180_000))
+        # Without a timeout a stuck request waits forever. Free-tier batch calls with thinking can take several minutes
+        self.client = genai.Client(http_options=types.HttpOptions(timeout=600_000))
         self.types = types
         self.errors = errors
+        # The SDK sends through httpx or httpx2 depending on version, and their timeouts are separate classes
+        transport_errors: list[type[Exception]] = [httpx.TransportError]
+        try:
+            import httpx2
+            transport_errors.append(httpx2.TransportError)
+        except ImportError:
+            pass
+        self.transport_errors = tuple(transport_errors)
         self.max_retries = max_retries
 
     def list_models(self) -> list[str]:
@@ -228,6 +249,10 @@ class GeminiProvider:
                     raise LLMError(f"{model_name} is out of its daily free-tier quota") from error
                 if error.code not in self.RETRYABLE_STATUS_CODES or attempt == self.max_retries:
                     raise LLMError(f"{model_name} failed with {error.code}: {error.message}") from error
+                time.sleep(2**attempt)
+            except self.transport_errors as error:
+                if attempt == self.max_retries:
+                    raise LLMError(f"{model_name} failed after {attempt + 1} tries: {type(error).__name__}") from error
                 time.sleep(2**attempt)
 
         candidate = response.candidates[0] if response.candidates else None
@@ -395,7 +420,20 @@ class LLMClient:
             raise BudgetExceeded(
                 f"Spent ${self.usage.total_spent:.2f} of the ${budget:.2f} budget. Raise llm.budget_usd to continue"
             )
-        response = self.provider(provider_name).complete(model_name, request)
+        try:
+            response = self.provider(provider_name).complete(model_name, request)
+        except PaidFailure as error:
+            if error.input_tokens or error.output_tokens:
+                self.usage.record(LLMResult(
+                    text="",
+                    model=request.model,
+                    served_model=request.model,
+                    input_tokens=error.input_tokens,
+                    output_tokens=error.output_tokens,
+                    cost_usd=estimate_cost(provider_name, model_name, error.input_tokens, error.output_tokens),
+                    stop_reason=type(error).__name__,
+                ), tag)
+            raise
 
         # Malformed JSON never reaches the cache, so a retry gets a fresh call
         if request.schema_:

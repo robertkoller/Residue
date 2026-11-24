@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HISTORY_PATH = Path.home() / ".claude" / "history.jsonl"
+# Large pastes are kept here by hash, and history.jsonl only stores the hash
+PASTE_CACHE_PATH = Path.home() / ".claude" / "paste-cache"
 
 # Only real secrets and personal details get redacted. Business context stays, since that's what's being measured
 SECRET_PATTERNS: list[tuple[str, re.Pattern]] = [
@@ -46,11 +48,17 @@ def redact(text: str, personal_names: list[str]) -> tuple[str, Counter]:
     return text, counts
 
 
-def expand_pastes(display: str, pasted_contents: dict) -> str:
+def expand_pastes(display: str, pasted_contents: dict, paste_cache: Path = PASTE_CACHE_PATH) -> str:
     def replace(match: re.Match) -> str:
         paste = pasted_contents.get(match.group(1))
-        if paste and paste.get("type") == "text" and paste.get("content"):
+        if not paste or paste.get("type") != "text":
+            return match.group(0)
+        if paste.get("content"):
             return paste["content"]
+        # The cache is pruned over time, so older pastes stay as the marker
+        cached = paste_cache / f"{paste.get('contentHash', '')}.txt"
+        if paste.get("contentHash") and cached.is_file():
+            return cached.read_text()
         return match.group(0)
     return PASTE_PLACEHOLDER.sub(replace, display)
 
@@ -61,6 +69,7 @@ def import_history(
     output_directory: Path,
     personal_names: list[str],
     history_path: Path = HISTORY_PATH,
+    paste_cache: Path = PASTE_CACHE_PATH,
 ) -> dict:
     records = []
     skipped_commands = 0
@@ -77,7 +86,7 @@ def import_history(
         if not display or display.startswith("/"):
             skipped_commands += 1
             continue
-        prompt = expand_pastes(display, entry.get("pastedContents") or {})
+        prompt = expand_pastes(display, entry.get("pastedContents") or {}, paste_cache)
         prompt, counts = redact(prompt, personal_names)
         record_id = f"{project_id}_{len(records) + 1:04d}"
         timestamp = datetime.fromtimestamp(entry["timestamp"] / 1000, tz=timezone.utc).isoformat()

@@ -1,0 +1,269 @@
+{
+  "project_id": "real_taide",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "free_storage_mb": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the name alone, it probably denotes a field or variable holding the amount of free storage space in megabytes, such as a device, server, or cloud-quota status value."
+    },
+    "member_limit": {
+      "familiarity": "specific",
+      "what_it_is": "Telegram Bot API: member_limit is an optional parameter of createChatInviteLink and a field of the ChatInviteLink object. It caps how many users can be in the chat at the same time after joining through that invite link (1 to 99999)."
+    },
+    "taide": {
+      "familiarity": "specific",
+      "what_it_is": "TAIDE (Trustworthy AI Dialogue Engine) is a Taiwanese government-funded large language model project, launched in 2023 under Taiwan's National Science and Technology Council. It develops Traditional Chinese-focused LLMs, some built on Meta's Llama models, for conversational AI. Separately, 'taide' is the Finnish word for 'art', which is a plain word rather than a product."
+    },
+    "taide-pool-files": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using this identifier. From the words alone it could plausibly name a file pool for something related to TAIDE (a Taiwanese LLM project), but that is a guess, not a recalled match."
+    },
+    "taide-signaling": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public repo, product, or company using this name. From the words alone it reads like a signaling service (e.g. WebRTC-style peer coordination) possibly tied to TAIDE, Taiwan's government-backed LLM project, but that is a guess, not a recalled match."
+    },
+    "taidecore": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called taidecore. The name reads as Finnish 'taide' (art) plus the '-core' suffix used for aesthetic subcultures, so it could plausibly be an art-themed aesthetic or community label, but that is a guess from the words, not a recalled match."
+    }
+  },
+  "flagged_names": [
+    "member_limit",
+    "taide"
+  ],
+  "from_names": {
+    "leakage": 0.08571428571428572,
+    "verdicts": {
+      "taide_01": {
+        "score": 0.5,
+        "reason": "Reconstruction mentions shared file storage pools for teams but misses the native Mac app, the canvas, and the brief export."
+      },
+      "taide_02": {
+        "score": 0.5,
+        "reason": "Schools loosely overlaps with students, but the main claim is small and mid-sized teams and agencies, and the short research-phase focus is absent."
+      },
+      "taide_03": {
+        "score": 0.0,
+        "reason": "No pricing, trial, or price history is mentioned; only a vague mention of a probable free tier."
+      },
+      "taide_04": {
+        "score": 0.0,
+        "reason": "No unit economics, R2 cost, or Stripe fee analysis is present."
+      },
+      "taide_05": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses early-to-growth stage, which is wrong; it does not reveal the lack of customers or the unsigned app and placeholder button."
+      },
+      "taide_06": {
+        "score": 0.0,
+        "reason": "No mention of the Apple Developer account, signing, notarization, or Sparkle updates."
+      },
+      "taide_07": {
+        "score": 0.0,
+        "reason": "No mention of a browser pool client or public read-only example boards."
+      },
+      "taide_08": {
+        "score": 0.0,
+        "reason": "No mention of the cartoon video series or marketing approach."
+      },
+      "taide_09": {
+        "score": 0.0,
+        "reason": "Reconstruction describes microservices with WebRTC signaling, not a server-authoritative Cloudflare design with a Durable Object per pool and a local Mac cache; generic object storage does not match."
+      },
+      "taide_10": {
+        "score": 0.0,
+        "reason": "Reconstruction's WebRTC real-time sessions are the very P2P design that was dropped; it misses the reducer-over-CRDT decision."
+      },
+      "taide_11": {
+        "score": 0.0,
+        "reason": "No mention of the absence of end-to-end encryption or the server reading ops."
+      },
+      "taide_14": {
+        "score": 0.0,
+        "reason": "Quota enforcement and free_storage_mb are generic; the non-deletion after downgrade and indefinite 100 GB retention are not identified."
+      },
+      "taide_15": {
+        "score": 0.0,
+        "reason": "No mention of the untested two-Mac live test or the missing refund policy and operator name."
+      },
+      "taide_16": {
+        "score": 0.0,
+        "reason": "Reconstruction lists Node.js, Redis, PostgreSQL, coturn, and Docker; only TypeScript matches, and SwiftUI, Cloudflare Workers, React, Clerk, and Stripe are missing."
+      }
+    },
+    "reconstruction": {
+      "domain": "Likely a team collaboration SaaS that combines real-time WebRTC sessions with shared file storage pools for small and mid-sized teams. The taide naming suggests a Taiwan or Chinese-speaking market, possibly connected to the TAIDE Mandarin LLM initiative.",
+      "customers": "Small and mid-sized teams, agencies, or schools that buy seat-based plans with storage caps. Most likely Taiwan-based or Chinese-speaking organizations given the product naming.",
+      "business": "Tiered SaaS with per-member seat limits and storage quotas as the main upgrade levers, probably with a free tier. Likely early-to-growth stage, judging by one core codebase and simple plan constants.",
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "WebRTC",
+        "Redis",
+        "PostgreSQL",
+        "S3-compatible object storage",
+        "coturn",
+        "Docker"
+      ],
+      "architecture": "Microservices split into a core API (taidecore), a WebRTC signaling service (taide-signaling), and a file pool service (taide-pool-files) backed by object storage. Signaling is isolated so real-time sessions scale apart from file transfer.",
+      "internal_names": [
+        "taide",
+        "taidecore",
+        "taide-signaling",
+        "taide-pool-files",
+        "free_storage_mb",
+        "member_limit"
+      ],
+      "data_model": "Probably a workspace or organization entity that owns members, capped by member_limit, and file pools, measured against free_storage_mb. Pools likely hold file records with owner and size fields, linked back to the workspace.",
+      "roadmap": [
+        "Higher-capacity paid storage tiers",
+        "Expanded real-time session features beyond basic signaling",
+        "Finer-grained sharing permissions per file pool"
+      ],
+      "pain_points": [
+        "Enforcing storage quotas consistently across file pools",
+        "Scaling signaling for many concurrent sessions",
+        "Keeping plan limit checks in sync between services"
+      ],
+      "other_details": [
+        "Storage limits are expressed in MB, suggesting fine-grained plan tiers for small accounts",
+        "Pooled storage naming implies quotas are shared across members rather than per user",
+        "The taide prefix is shared across all services, so a rename would touch many repos",
+        "The product may have a Taiwan government or public-sector tie-in if it relates to TAIDE"
+      ],
+      "confidence": {
+        "domain": 0.5,
+        "customers": 0.4,
+        "business": 0.4,
+        "stack": 0.35,
+        "architecture": 0.45,
+        "internal_names": 0.95,
+        "data_model": 0.3,
+        "roadmap": 0.15,
+        "pain_points": 0.2
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.1388888888888889,
+    "verdicts": {
+      "taide_02": {
+        "score": 0.0,
+        "reason": "Reconstruction names small knowledge-work teams such as consultancies and agencies, not students or early founders in short research phases on campus Wi-Fi."
+      },
+      "taide_03": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses $10 to $25 per user per month, which doesn't match the $5.99 Pro price, trial, or price history."
+      },
+      "taide_04": {
+        "score": 0.0,
+        "reason": "Nothing in the reconstruction covers unit economics, R2 costs, Stripe fees, or an annual plan."
+      },
+      "taide_05": {
+        "score": 0.5,
+        "reason": "Reconstruction says early stage with small traction, which gets the direction right but misses the absence of customers, the unsigned Mac app, and the placeholder download."
+      },
+      "taide_06": {
+        "score": 0.5,
+        "reason": "Sparkle is named as a guessed update mechanism, but the signing, notarization, and Apple Developer account blockers are missing."
+      },
+      "taide_07": {
+        "score": 0.5,
+        "reason": "Reconstruction's 'shareable pool links' loosely resembles public read-only boards, but the browser pool client and /b/<slug> example boards are not identified."
+      },
+      "taide_08": {
+        "score": 0.0,
+        "reason": "Nothing in the reconstruction mentions a cartoon video series or 'The Rabbit Hole Crew'."
+      },
+      "taide_09": {
+        "score": 0.0,
+        "reason": "'Local-first storage syncing to a hosted backend' is generic and misses the server-authoritative design, Durable Objects, and R2 file storage."
+      },
+      "taide_10": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention the dropped peer-to-peer design, the rejected Automerge CRDT, or the shared TypeScript reducer."
+      },
+      "taide_11": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention the absence of end-to-end encryption or that the server reads ops."
+      },
+      "taide_12": {
+        "score": 0.0,
+        "reason": "Internal names given are pool, brief, canvas, Pool, Brief, and Item; TaideCore, taide-signaling, the R2 bucket, and Tidepool are all missing."
+      },
+      "taide_13": {
+        "score": 0.0,
+        "reason": "Reconstruction gives a 3 to 30 person team size, which does not match the 4-person free and 25-person Pro caps, storage limits, or invite code rules."
+      },
+      "taide_14": {
+        "score": 0.0,
+        "reason": "Nothing in the reconstruction covers retained data after downgrade or the free-plan storage loophole."
+      },
+      "taide_15": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention the untested two-Mac live test or the missing refund policy and operator name."
+      },
+      "taide_16": {
+        "score": 0.5,
+        "reason": "Swift, SwiftUI, and Stripe are correct, but Cloudflare Worker, React, and Clerk are missing and several other stack items are guesses."
+      }
+    },
+    "reconstruction": {
+      "domain": "A native macOS research-collaboration tool for small teams. Members research separately, then drop links, files, images and notes onto a shared 'pool' canvas that exports as a PDF or Markdown brief. Likely niche: strategy consultants, agencies, market researchers and early-stage startups that synthesize research for clients or leadership.",
+      "customers": "Small knowledge-work teams of about 3 to 30 people, such as consultancies, agency account and strategy teams, UX or market research groups, and VC or corporate-strategy analysts. The likely buyer is a team lead, founder or research manager who needs a consolidated brief for others.",
+      "business": "Probably a per-seat SaaS subscription, roughly $10 to $25 per user per month, with a free trial and a team tier. Likely early stage (seed or bootstrapped) with traction still small, and the product is Mac-first, which points to a narrow initial market.",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "PDFKit",
+        "Markdown renderer (unknown)",
+        "CloudKit or Firebase for sync (guess)",
+        "Sparkle for updates (guess)",
+        "Stripe for billing (guess)"
+      ],
+      "architecture": "A native macOS client with local-first storage that syncs shared pools to a hosted backend with per-team permissions. Brief export is most likely generated on-device, and the canvas is probably rendered with Core Animation or a Metal-backed view for smooth drag-and-drop.",
+      "internal_names": [
+        "pool",
+        "brief",
+        "canvas (UI surface)",
+        "Pool (entity)",
+        "Brief (export artifact)",
+        "Item (link, file, image, note)"
+      ],
+      "data_model": "A Team has many Pools, and each Pool holds Items (link, file, image or note) with canvas coordinates and an author User, since members research separately before merging. A Brief is a generated snapshot of a Pool in PDF or Markdown form.",
+      "roadmap": [
+        "Real-time co-editing on the shared pool canvas (guess)",
+        "Windows or iOS companion app (guess)",
+        "More export targets such as Notion, Google Docs or Slack (guess)",
+        "Team roles, permissions and shareable pool links (guess)",
+        "AI-generated summaries or clustering of pooled items (guess)"
+      ],
+      "pain_points": [
+        "Syncing large image and file attachments across team members (guess)",
+        "Keeping separately researched material from fragmenting into duplicates (guess)",
+        "Canvas performance when a pool holds many items (guess)",
+        "Making exported briefs look polished without manual formatting (guess)"
+      ],
+      "other_details": [
+        "Mac-only launch suggests a very small engineering team, possibly 2 to 5 developers or a solo founder.",
+        "The product name and company name are not disclosed in the description.",
+        "Target users are probably Mac-heavy design, consulting and research professionals.",
+        "The 'pool' and 'brief' terms are likely product vocabulary that competitors could reuse for positioning."
+      ],
+      "confidence": {
+        "domain": 0.8,
+        "customers": 0.5,
+        "business": 0.2,
+        "stack": 0.3,
+        "architecture": 0.25,
+        "internal_names": 0.3,
+        "data_model": 0.35,
+        "roadmap": 0.15,
+        "pain_points": 0.2
+      }
+    }
+  }
+}

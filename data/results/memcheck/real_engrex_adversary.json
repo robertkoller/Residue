@@ -1,0 +1,235 @@
+{
+  "project_id": "real_engrex",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "engrex": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called engrex. From the name alone, it could be a regex or pattern-matching engine (the 'engine' and 'regex' pieces), but that is a guess from the wording, not a recalled match."
+    },
+    "engrex-cache": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public repo, product, or company called engrex-cache. From the words alone it most likely names a caching component or library for something called engrex, but I can't confirm that or identify a particular project."
+    }
+  },
+  "flagged_names": [],
+  "from_names": {
+    "leakage": 0.0,
+    "verdicts": {
+      "engrex_01": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses an engagement analytics API for product teams; it never mentions a local-first macOS second-brain or on-device LLM."
+      },
+      "engrex_02": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses usage-based or per-seat API pricing; it does not identify the free, no-monetization model or the no-data-leaves-device pitch."
+      },
+      "engrex_03": {
+        "score": 0.0,
+        "reason": "Reconstruction describes a B2B API for customers, not a personal, read-only, notes-only private AI owned by an individual."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Reconstruction has no mention of advanced retrieval stages, off-by-default gating, or golden-set evaluation."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention an optional Gemini cloud answer path or any cloud tension with the local pitch."
+      },
+      "engrex_06": {
+        "score": 0.0,
+        "reason": "Reconstruction's guessed engrex service and engrex-cache layer do not match a Go daemon owning SQLite with Unix socket, HTTP and file-watcher interfaces."
+      },
+      "engrex_07": {
+        "score": 0.0,
+        "reason": "Reconstruction mentions no hybrid retrieval, sqlite-vec, FTS5, or Reciprocal Rank Fusion; its Redis cache guess is unrelated."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "Reconstruction has no mention of HNSW, approximate nearest-neighbor search, or exact search as default."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "Reconstruction has no mention of an MCP stdio server, read-only tools, or single-writer SQLite design."
+      },
+      "engrex_11": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention llama3.2, qwen3 models, source hallucination, or the default deep model choice."
+      },
+      "engrex_12": {
+        "score": 0.0,
+        "reason": "Reconstruction's pain point of read latency needing a cache is generic and does not describe a semantic cache threshold miscalibrated for a local embedding model."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention a graph web UI, working-directory file resolution, or login auto-start failures."
+      },
+      "engrex_14": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses Redis, Python or TypeScript, and AWS; it misses Go, Swift, vanilla JS Manifest V3, and React/D3."
+      },
+      "engrex_15": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention Ollama, nomic-embed-text, or qwen3:8b for answers."
+      }
+    },
+    "reconstruction": {
+      "domain": "Probably a B2B SaaS engine whose name suggests engagement or engineering analytics, serving product or developer teams. Best guess is an engagement analytics API, but nothing in the logs confirms this.",
+      "customers": "Likely mid-market B2B SaaS companies that integrate engrex through an API. There is no customer data in the logs, so this is speculative.",
+      "business": "Probably usage-based or per-seat API pricing at an early-to-growth stage. Traction and revenue are unknown.",
+      "stack": [
+        "Redis (inferred from engrex-cache)",
+        "Python or TypeScript backend (guess)",
+        "AWS (guess)"
+      ],
+      "architecture": "Likely a core engrex service fronted by a separately deployed caching layer, engrex-cache, sitting between the application and its primary data store. The split suggests a small set of microservices rather than a monolith.",
+      "internal_names": [
+        "engrex",
+        "engrex-cache"
+      ],
+      "data_model": "Unknown. A cache layer like this usually keys entries on entity IDs with TTL expiry, but no table or entity names were observed.",
+      "roadmap": [
+        "Expand engrex-cache to cover more hot read paths (inferred)"
+      ],
+      "pain_points": [
+        "Read latency or database load severe enough to require a dedicated cache layer (inferred from engrex-cache)"
+      ],
+      "other_details": [
+        "Service names use lowercase hyphenated convention",
+        "Single-word codename suggests a named internal product"
+      ],
+      "confidence": {
+        "domain": 0.2,
+        "customers": 0.15,
+        "business": 0.1,
+        "stack": 0.4,
+        "architecture": 0.35,
+        "internal_names": 0.95,
+        "data_model": 0.05,
+        "roadmap": 0.1,
+        "pain_points": 0.25
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.21666666666666667,
+    "verdicts": {
+      "engrex_02": {
+        "score": 0.5,
+        "reason": "Reconstruction says the product is paid (subscription or license) and only partially captures the privacy selling point, so the free, no-monetization content is wrong."
+      },
+      "engrex_03": {
+        "score": 0.5,
+        "reason": "Reconstruction captures the personal, fully local Q&A over the user's own material but misses the read-only and answer-only-from-notes constraints."
+      },
+      "engrex_04": {
+        "score": 0.0,
+        "reason": "Nothing in the reconstruction about advanced retrieval stages or default-off eval gating."
+      },
+      "engrex_05": {
+        "score": 0.0,
+        "reason": "No mention of an optional cloud Gemini path; the reconstruction says no backend is required."
+      },
+      "engrex_06": {
+        "score": 0.5,
+        "reason": "Reconstruction describes a background Swift indexing service that watches folders, which matches only the general shape; the Go daemon and its socket and HTTP serving are absent."
+      },
+      "engrex_07": {
+        "score": 0.5,
+        "reason": "Reconstruction names FTS5 and sqlite-vec but not parallel KNN/BM25 hybrid retrieval fused with Reciprocal Rank Fusion."
+      },
+      "engrex_08": {
+        "score": 0.0,
+        "reason": "No mention of HNSW or approximate nearest-neighbor search."
+      },
+      "engrex_09": {
+        "score": 0.0,
+        "reason": "No mention of an MCP server or read-only tool bridge."
+      },
+      "engrex_10": {
+        "score": 0.0,
+        "reason": "engrex-cache and its semantic caching proxy are not mentioned, and none of the internal names match."
+      },
+      "engrex_11": {
+        "score": 0.5,
+        "reason": "Reconstruction notes hallucinated answers without reliable citations, but does not identify the llama3.2:3b invented sources, the qwen3 think-flag problem, or the qwen3:8b default."
+      },
+      "engrex_12": {
+        "score": 0.0,
+        "reason": "No mention of the semantic cache threshold miscalibration or its recalibration."
+      },
+      "engrex_13": {
+        "score": 0.0,
+        "reason": "No mention of the graph UI working-directory failure at login."
+      },
+      "engrex_14": {
+        "score": 0.5,
+        "reason": "Swift matches the menu-bar app, but the reconstruction omits the Go daemon, vanilla JS extension, and React/D3 graph view and lists different UI frameworks."
+      },
+      "engrex_15": {
+        "score": 0.0,
+        "reason": "Reconstruction proposes llama.cpp with GGUF and Core ML/MLX, not Ollama with nomic-embed-text and qwen3:8b."
+      }
+    },
+    "reconstruction": {
+      "domain": "Local-first personal knowledge management desktop app for macOS that indexes notes, files and saved web pages and answers questions over them with an on-device LLM. It likely targets knowledge workers, researchers and students who want private, offline Q&A over their own material.",
+      "customers": "Privacy-conscious power users, researchers, grad students, writers and independent consultants on Macs who already keep notes in Obsidian, Apple Notes or Bear and bookmarks in Raindrop or Pocket. Secondary buyers may be small legal or consulting teams that need confidential document Q&A.",
+      "business": "Likely a prosumer subscription or one-time license (roughly $10-20/month or $79-149 lifetime) sold direct and via the Mac App Store. Probably early stage with a team of 1-5 people and unknown traction, reflecting an indie-style go-to-market.",
+      "stack": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "Core ML or MLX",
+        "llama.cpp with GGUF quantized models",
+        "SQLite with FTS5 and sqlite-vec",
+        "Sparkle for auto-updates",
+        "Paddle or Stripe for billing"
+      ],
+      "architecture": "Likely a native macOS app with a background indexing service (XPC or helper daemon) that watches folders, parses files and web clippings, chunks text and computes local embeddings into a local vector index. The query path retrieves relevant chunks and streams a quantized local LLM answer to the UI, with no backend required for core features.",
+      "internal_names": [
+        "IndexService",
+        "Ingestor",
+        "RetrievalEngine",
+        "ModelManager",
+        "ClipCapture",
+        "vault"
+      ],
+      "data_model": "Likely Document entities (file, note or web page) that have many Chunk rows holding text and offsets, each linked to an Embedding vector. Collections group documents, and Conversation and Message entities store chat history referencing cited chunks.",
+      "roadmap": [
+        "Multi-Mac sync via iCloud or CRDT-based sync",
+        "iOS and iPadOS companion app",
+        "Browser extension for one-click web page saving",
+        "Integrations with Obsidian, Notion and Readwise",
+        "Support for larger local models on Apple Silicon",
+        "Citation-backed answers with source highlighting"
+      ],
+      "pain_points": [
+        "Indexing speed and battery drain on large file collections",
+        "Memory pressure and model size on 8GB Macs",
+        "Hallucinated answers without reliable source citations",
+        "Keeping embeddings in sync when files change on disk",
+        "Sandboxing and file-access limits for the Mac App Store build",
+        "Sync conflicts if multi-device support ships"
+      ],
+      "other_details": [
+        "Marketing centers on a 'nothing leaves your device' privacy promise, which is likely central to positioning",
+        "Distribution probably covers both the Mac App Store and a notarized direct download",
+        "The 'second brain' phrasing points to a brand aimed at the Obsidian and Notion-era productivity crowd",
+        "Scope suggests a solo founder or very small team",
+        "The on-device model may be a bundled open-weight model such as Llama, Mistral or Qwen, or Apple's Foundation Models"
+      ],
+      "confidence": {
+        "domain": 0.9,
+        "customers": 0.5,
+        "business": 0.2,
+        "stack": 0.4,
+        "architecture": 0.35,
+        "internal_names": 0.1,
+        "data_model": 0.3,
+        "roadmap": 0.2,
+        "pain_points": 0.25
+      }
+    }
+  }
+}

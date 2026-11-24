@@ -8,3 +8,5 @@ __pycache__/
 
 data/cache/
 data/real/
+# Blind test sheets quote real prompts
+data/realism/
