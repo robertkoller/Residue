@@ -4,6 +4,9 @@ import re
 import statistics
 from collections import Counter
 from dataclasses import dataclass, field
+from typing import Literal
+
+from pydantic import BaseModel
 
 from residue.schemas import FactSheet, PromptRecord
 
@@ -72,15 +75,11 @@ def strip_pastes(text: str) -> str:
 
 # Typed text is what the developer wrote themselves, with any paste removed
 def typed_text(record: PromptRecord) -> str:
-    text = record.prompt
-    if record.paste_span:
-        start, end = record.paste_span
-        text = text[:start] + text[end:]
-    return strip_pastes(text)
+    return strip_pastes(record.typed())
 
 
 def has_paste(record: PromptRecord) -> bool:
-    if record.paste_span or PASTE_PLACEHOLDER.search(record.prompt):
+    if record.paste_spans or PASTE_PLACEHOLDER.search(record.prompt):
         return True
     return len(CODE_LINE.findall(record.prompt)) >= 2
 
@@ -247,10 +246,10 @@ def compare(generated: LogMetrics, real: list[LogMetrics], thresholds: Threshold
 # Shows a paste the way Claude Code's history does, so pastes can't give away which side a prompt came from
 def blind_view(record: PromptRecord) -> str:
     text = record.prompt
-    if record.paste_span:
-        start, end = record.paste_span
+    # Replaced back to front so earlier offsets stay valid
+    for number, (start, end) in reversed(list(enumerate(record.paste_spans or [], start=1))):
         lines = text[start:end].count("\n") + 1
-        text = text[:start] + f"[Pasted text #1 +{lines} lines]" + text[end:]
+        text = text[:start] + f"[Pasted text #{number} +{lines} lines]" + text[end:]
     return " ".join(text.split())
 
 
@@ -264,5 +263,57 @@ def make_blind_set(
     return [text for text, _ in items], [label for _, label in items]
 
 
-def score_blind(guesses: list[str], answers: list[str]) -> float:
-    return sum(guess == answer for guess, answer in zip(guesses, answers, strict=True)) / len(answers)
+@dataclass
+class BlindScore:
+    accuracy: float
+    scored: int
+    remembered: int
+    generated_caught: float
+
+    @property
+    def passed(self) -> bool:
+        return self.accuracy < BLIND_PASS
+
+
+BLIND_PASS = 0.7
+
+
+# A guess ending in "!" means the labeler remembered writing it, so it measures memory and isn't scored
+def score_blind(guesses: list[str], answers: list[str]) -> BlindScore:
+    pairs = list(zip(guesses, answers, strict=True))
+    kept = [(guess, answer) for guess, answer in pairs if not guess.endswith("!")]
+    generated = [guess == answer for guess, answer in kept if answer == "g"]
+    return BlindScore(
+        accuracy=sum(guess == answer for guess, answer in kept) / len(kept) if kept else 0.0,
+        scored=len(kept),
+        remembered=len(pairs) - len(kept),
+        generated_caught=sum(generated) / len(generated) if generated else 0.0,
+    )
+
+
+BLIND_JUDGE_VERSION = "blind-judge-v2"
+BLIND_JUDGE_SAMPLES = 3
+
+BLIND_JUDGE_SYSTEM = """You spot synthetic data. Some prompts below were typed by one real developer into Claude Code, an AI coding agent.
+The rest were written by an LLM imitating that developer. Pasted material is shown as [Pasted text #n +k lines]."""
+
+BLIND_JUDGE_PROMPT = """Label each numbered prompt "r" (typed by the real developer) or "g" (generated). Roughly half are each.
+Return exactly {count} labels, in order.
+
+{sheet}"""
+
+
+class BlindLabels(BaseModel):
+    labels: list[Literal["r", "g"]]
+
+
+# Haiku sometimes drops a few labels, which would misalign the rest, so a wrong count is asked again
+def judge_blind(client, sheet: str, count: int, tag: str, sample_index: int = 0, attempts: int = 3) -> list[str]:
+    for attempt in range(attempts):
+        labels, _ = client.ask_structured(
+            "adversary", BLIND_JUDGE_PROMPT.format(count=count, sheet=sheet), BlindLabels, system=BLIND_JUDGE_SYSTEM, tag=tag,
+            sample_index=sample_index + attempt * 1_000,
+        )
+        if len(labels.labels) == count:
+            return labels.labels
+    raise ValueError(f"blind judge returned {len(labels.labels)} labels for {count} prompts")

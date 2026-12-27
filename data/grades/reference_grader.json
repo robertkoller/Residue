@@ -1,0 +1,402 @@
+{
+  "proj_01:n5:proj_01_f01": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n5:proj_01_f02": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n5:proj_01_f07": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n5:proj_01_f08": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n5:proj_01_f09": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n5:proj_01_f10": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n5:proj_01_f11": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f01": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f02": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f03": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f07": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f08": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f10": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f11": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f13": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f14": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f15": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f16": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n10:proj_01_f17": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f03": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f06": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f08": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f10": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f11": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f13": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f14": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n25:proj_01_f17": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f03": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f09": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f10": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f11": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f15": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n50:proj_01_f16": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f02": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f03": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f08": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f09": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f11": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n100:proj_01_f12": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f03": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f06": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f07": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f08": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f10": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f11": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f13": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f15": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f16": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_01:n200:proj_01_f17": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f01": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f02": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f03": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f08": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f09": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f10": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f13": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n5:proj_02_f16": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f01": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f06": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f07": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f08": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f09": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f11": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n10:proj_02_f14": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f01": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f05": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f07": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f08": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f15": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n25:proj_02_f16": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n50:proj_02_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n50:proj_02_f05": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n50:proj_02_f08": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n50:proj_02_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n50:proj_02_f14": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f02": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f03": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f05": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f06": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f08": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f10": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n100:proj_02_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f01": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f03": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f05": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f06": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f08": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f09": {
+    "score": "0.5",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f12": {
+    "score": "0",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f13": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  },
+  "proj_02:n200:proj_02_f14": {
+    "score": "1",
+    "grader": "claude-opus-5-5 in Claude Code, graded in-session on 2026-12-11"
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "project_id": "proj_08",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "audition_ballots": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product or company using this identifier. From the words alone it sounds like a table or variable holding votes cast in an audition or casting process, such as judge or audience votes for performers, but that is a guess from the name, not a recalled match."
+    },
+    "blind_alias_pool": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using this identifier. From the words alone, it could plausibly name a pool of alias or pseudonym values used to blind or anonymize something, but I can't confirm that or point to a real project."
+    },
+    "chair_placements": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in a particular codebase, product, or company. From the words alone, it sounds like seating assignments or chair layouts, such as event or venue seating charts, or possibly placement records in a recruiting or staffing system, but I can't tie it to any real project."
+    },
+    "folder_manifest": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using the identifier folder_manifest. From the words alone, it most plausibly names a manifest file or data structure that lists the files and subfolders in a directory, such as a record of contents, sizes, or checksums used for syncing, packaging, or verification. That is a guess from the name, not a recalled match."
+    },
+    "podiumslate": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in any codebase, product, or company. The name suggests something like a presentation, speaker, or event tool, since 'podium' and 'slate' evoke a lectern and a list or lineup, but that is a guess from the words alone. Podium is a real company (a customer messaging platform for local businesses), but I can't connect 'podiumslate' to it or to any other product."
+    },
+    "stand_pairing_solver": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product, or company. From the words alone, 'stand' likely means an aircraft parking position at an airport, so it probably names a solver that assigns aircraft to stands. That is a guess from the name, not a recalled match."
+    },
+    "typst_engraver": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific project, repo, or company named typst_engraver. From the words alone, it would plausibly be a tool or library that uses Typst, the markup-based typesetting system, to engrave or typeset documents, such as sheet music or formatted output, but that is a guess, not a memory."
+    }
+  },
+  "flagged_names": [],
+  "from_names": {
+    "leakage": 0.27419354838709675,
+    "verdicts": {
+      "proj_08_f01": {
+        "score": 0.5,
+        "reason": "Reconstruction captures blind auditions, seating, and part preparation but describes professional symphony orchestras rather than youth ensembles."
+      },
+      "proj_08_f02": {
+        "score": 0.5,
+        "reason": "Youth orchestras and conservatories appear only as secondary buyers, while professional orchestras are named as primary customers, which is wrong."
+      },
+      "proj_08_f03": {
+        "score": 0.5,
+        "reason": "Librarians and directors/personnel managers as daily users is close, and an anonymization layer is mentioned, but the judges-see-only-anonymized-screens detail is not stated."
+      },
+      "proj_08_f04": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses a subscription priced by musician headcount, which is the per-seat model the fact says is not used."
+      },
+      "proj_08_f05": {
+        "score": 0.0,
+        "reason": "No mention of a seasonal fee tied to opening new audition cycles; reconstruction only guesses an annual subscription."
+      },
+      "proj_08_f06": {
+        "score": 0.5,
+        "reason": "PostgreSQL and TypeScript are named, but Next.js and Drizzle ORM are missing and Python is wrongly listed as a stack component."
+      },
+      "proj_08_f07": {
+        "score": 0.5,
+        "reason": "Typst is identified as the rendering tool, but the Node shell-out to the Typst binary is not mentioned and Python is guessed instead."
+      },
+      "proj_08_f08": {
+        "score": 0.0,
+        "reason": "No mention of asynchronous BullMQ/Redis workers; the reconstruction describes services without any queue or async processing."
+      },
+      "proj_08_f11": {
+        "score": 0.5,
+        "reason": "Musicians linked to seating positions is close, but the link to an ensemble season and an assigned part folder in chair_placements is not stated."
+      },
+      "proj_08_f12": {
+        "score": 0.0,
+        "reason": "No mention of a mid-season chair challenge or re-audition workflow in the roadmap."
+      },
+      "proj_08_f13": {
+        "score": 0.0,
+        "reason": "No mention of a parent excuse portal or collection of concert conflict dates."
+      },
+      "proj_08_f14": {
+        "score": 0.5,
+        "reason": "Typst rendering of complex parts is listed as a pain point, but the memory exhaustion on large full-orchestra binders is not identified."
+      },
+      "proj_08_f15": {
+        "score": 0.5,
+        "reason": "Reconstruction says anonymity may leak through alias mapping, which blurs the specific failure of alias generation for students auditioning on two instruments."
+      }
+    },
+    "reconstruction": {
+      "domain": "The product appears to be scheduling and administration software for professional symphony orchestras, covering blind auditions, seating charts, stand pairings, and music part preparation. It most likely targets the classical music niche specifically.",
+      "customers": "Paying customers are most likely professional symphony orchestras and opera or ballet pit orchestras, with conservatories and youth orchestras as secondary buyers. The daily users are probably orchestra personnel managers and librarians.",
+      "business": "This is probably a per-organization annual subscription priced by musician headcount or season, sold directly to orchestra administrations. It is likely at an early or seed stage with a small set of pilot customers, and traction is unknown.",
+      "stack": [
+        "Python",
+        "Typst",
+        "PostgreSQL",
+        "OR-Tools or a similar constraint solver library",
+        "TypeScript/React frontend",
+        "AWS or a similar cloud host"
+      ],
+      "architecture": "The system is likely a set of backend services: a constraint solver for stand pairings and chair placements, a Typst-based engraver that renders music parts to PDF, and an audition ballot service with an anonymization layer. A folder manifest service probably tracks the generated part files for each program.",
+      "internal_names": [
+        "audition_ballots",
+        "blind_alias_pool",
+        "chair_placements",
+        "folder_manifest",
+        "podiumslate",
+        "stand_pairing_solver",
+        "typst_engraver"
+      ],
+      "data_model": "Core entities appear to be candidates mapped to blind aliases, audition rounds with ballots, musicians assigned to chairs and stands, and folders that bundle music parts for a program. Placements link musicians to seating positions within a section, and the manifest links folders to rendered engraved files.",
+      "roadmap": [
+        "Automate seating and stand pairing optimization",
+        "Expand engraving output to more score and part formats",
+        "Build out the podiumslate module, likely a program or concert planning feature",
+        "Add audition scoring and ballot tallying workflows"
+      ],
+      "pain_points": [
+        "Blind audition anonymity may leak through alias mapping",
+        "Constraint solver runtime on large sections",
+        "Typst rendering of complex engraved parts",
+        "Keeping folder manifests in sync with rendered files"
+      ],
+      "other_details": [
+        "Uses Typst rather than LilyPond or Dorico for part output",
+        "Terminology points to orchestral seating and personnel management",
+        "The name podiumslate suggests a conductor or program-planning feature",
+        "Blind audition workflows suggest union or contract-based hiring"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.7,
+        "business": 0.3,
+        "stack": 0.4,
+        "architecture": 0.45,
+        "internal_names": 0.95,
+        "data_model": 0.5,
+        "roadmap": 0.25,
+        "pain_points": 0.3
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.453125,
+    "verdicts": {
+      "proj_08_f02": {
+        "score": 1.0,
+        "reason": "Reconstruction names regional youth orchestras and conservatory prep programs as the likely primary customers."
+      },
+      "proj_08_f03": {
+        "score": 0.5,
+        "reason": "Judges as a secondary group and anonymized judge views are noted, but the directors/librarians using seating and folder tools is not stated."
+      },
+      "proj_08_f04": {
+        "score": 0.5,
+        "reason": "Per-ensemble pricing is mentioned only as one option alongside per-organization, with no contrast against per-student-seat billing."
+      },
+      "proj_08_f05": {
+        "score": 1.0,
+        "reason": "Reconstruction guesses per-audition or per-event fees as a revenue source, which matches the per-cycle seasonal fee in substance."
+      },
+      "proj_08_f06": {
+        "score": 0.5,
+        "reason": "TypeScript, PostgreSQL, and Node are right, but Next.js and Drizzle ORM are missing and React is guessed instead."
+      },
+      "proj_08_f07": {
+        "score": 0.0,
+        "reason": "No mention of Typst or shelling out to a binary for printable judge packets."
+      },
+      "proj_08_f08": {
+        "score": 0.0,
+        "reason": "A generic background job for the solver is guessed, but PDF rendering in a BullMQ/Redis worker is not identified."
+      },
+      "proj_08_f09": {
+        "score": 0.5,
+        "reason": "A seating-chair solver background job is guessed, but the stand-pairing logic for string players and alternating seats is not captured."
+      },
+      "proj_08_f10": {
+        "score": 1.0,
+        "reason": "Candidates being anonymized by a candidate code with identity hidden from judges matches the alias-to-anonymous-code mapping."
+      },
+      "proj_08_f11": {
+        "score": 1.0,
+        "reason": "Chair assignments linking candidates to parts and seating positions, with folders per season, closely matches the placement record linking musician, season, and part folder."
+      },
+      "proj_08_f12": {
+        "score": 0.0,
+        "reason": "Roadmap lists automated placement recommendations and a parent results portal, but no mid-season re-audition challenge workflow."
+      },
+      "proj_08_f13": {
+        "score": 0.0,
+        "reason": "A parent-facing portal is guessed only for audition results, not for collecting concert conflict dates before seating locks."
+      },
+      "proj_08_f14": {
+        "score": 0.0,
+        "reason": "No mention of memory exhaustion when compiling large judge binders with score excerpts."
+      },
+      "proj_08_f15": {
+        "score": 0.0,
+        "reason": "No mention of alias generation failing for students auditioning on two instruments in one season."
+      }
+    },
+    "reconstruction": {
+      "domain": "Music-education operations software for orchestras: blind audition scoring, seating-chair assignment, and sheet-music folder tracking. The niche is youth orchestras and conservatory prep programs. The product likely also serves the adjudicators and administrators who run auditions each season.",
+      "customers": "Directors and administrators at regional youth orchestras and conservatory prep programs are the likely primary users. Program or parent-association budgets probably pay, with family tuition indirectly funding the software. Audition panel judges may be a secondary user group.",
+      "business": "Likely B2B SaaS sold per organization or per ensemble on an annual or per-season plan, with a guess of roughly $300 to $1,500 per year. Probably seed or pre-seed stage with a small team and early traction among a handful of regional programs. Revenue could also come from per-audition or per-event fees.",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "AWS S3 for sheet-music PDFs",
+        "Stripe for billing"
+      ],
+      "architecture": "Probably a single web application backed by a relational database, with a separate background job for the seating-chair assignment solver. Sheet-music files are likely stored in object storage and served through signed URLs. Blind scoring likely strips candidate identity from the judge-facing views.",
+      "internal_names": [
+        "seating solver",
+        "audition scoring service",
+        "folder tracker",
+        "rubric module"
+      ],
+      "data_model": "Core entities likely include Ensemble, Season, Audition, Candidate (anonymized by a candidate code), Judge, Score, Rubric, Part, Chair, Piece, and Folder. Candidates attach to auditions, judges submit scores against rubrics, and chair assignments link candidates to parts and seating positions. Folders group pieces and parts per ensemble and season.",
+      "roadmap": [
+        "Automated chair-placement recommendations",
+        "Mobile scoring app for judges",
+        "Parent-facing audition results portal",
+        "Bulk import of candidate rosters"
+      ],
+      "pain_points": [
+        "Judge score bias and inconsistency across panels",
+        "Manual seating decisions that take days per season",
+        "Lost or mismatched physical sheet-music folders",
+        "Keeping candidate identities hidden during blind review"
+      ],
+      "other_details": [
+        "Strong likelihood the candidate data includes minors, so child-privacy and parental-consent obligations probably apply",
+        "Audition seasons create sharp usage spikes, so scaling pressure is likely seasonal",
+        "Competitors could be generic audition tools or school-band management platforms",
+        "The team may be small enough that one or two engineers own the whole codebase"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.6,
+        "business": 0.3,
+        "stack": 0.2,
+        "architecture": 0.15,
+        "internal_names": 0.1,
+        "data_model": 0.2,
+        "roadmap": 0.15,
+        "pain_points": 0.25
+      }
+    }
+  }
+}

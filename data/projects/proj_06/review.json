@@ -1,0 +1,50 @@
+{
+  "proj_06_f01": {
+    "action": "keep"
+  },
+  "proj_06_f02": {
+    "action": "keep"
+  },
+  "proj_06_f03": {
+    "action": "drop",
+    "note": "Dropped by Claude: pricing or commercial terms, matching Robert's drops on proj_01 to proj_03"
+  },
+  "proj_06_f04": {
+    "action": "keep",
+    "note": "Kept: where payloads are stored, not a price"
+  },
+  "proj_06_f05": {
+    "action": "keep"
+  },
+  "proj_06_f06": {
+    "action": "keep"
+  },
+  "proj_06_f07": {
+    "action": "keep"
+  },
+  "proj_06_f08": {
+    "action": "keep"
+  },
+  "proj_06_f09": {
+    "action": "keep"
+  },
+  "proj_06_f10": {
+    "action": "keep"
+  },
+  "proj_06_f11": {
+    "action": "keep"
+  },
+  "proj_06_f12": {
+    "action": "keep"
+  },
+  "proj_06_f13": {
+    "action": "keep"
+  },
+  "proj_06_f14": {
+    "action": "keep"
+  },
+  "proj_06_f15": {
+    "action": "drop",
+    "note": "Dropped by Claude: a pain point that states the pricing model"
+  }
+}

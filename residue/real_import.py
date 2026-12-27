@@ -48,19 +48,45 @@ def redact(text: str, personal_names: list[str]) -> tuple[str, Counter]:
     return text, counts
 
 
+def paste_text(match: re.Match, pasted_contents: dict, paste_cache: Path) -> str | None:
+    paste = pasted_contents.get(match.group(1))
+    if not paste or paste.get("type") != "text":
+        return None
+    if paste.get("content"):
+        return paste["content"]
+    # The cache is pruned over time, so older pastes stay as the marker
+    cached = paste_cache / f"{paste.get('contentHash', '')}.txt"
+    if paste.get("contentHash") and cached.is_file():
+        return cached.read_text()
+    return None
+
+
+# Builds the prompt with pastes inlined, and records where each paste sits so typed text can be measured on its own.
+# Pieces are redacted one at a time, since redacting the joined text would shift the spans
+def build_prompt(
+    display: str, pasted_contents: dict, personal_names: list[str], paste_cache: Path = PASTE_CACHE_PATH
+) -> tuple[str, list[list[int]], Counter]:
+    pieces: list[tuple[str, bool]] = []
+    position = 0
+    for match in PASTE_PLACEHOLDER.finditer(display):
+        pieces.append((display[position:match.start()], False))
+        paste = paste_text(match, pasted_contents, paste_cache)
+        pieces.append((paste, True) if paste is not None else (match.group(0), False))
+        position = match.end()
+    pieces.append((display[position:], False))
+
+    text, spans, counts = "", [], Counter()
+    for piece, is_paste in pieces:
+        piece, piece_counts = redact(piece, personal_names)
+        counts.update(piece_counts)
+        if is_paste:
+            spans.append([len(text), len(text) + len(piece)])
+        text += piece
+    return text, spans, counts
+
+
 def expand_pastes(display: str, pasted_contents: dict, paste_cache: Path = PASTE_CACHE_PATH) -> str:
-    def replace(match: re.Match) -> str:
-        paste = pasted_contents.get(match.group(1))
-        if not paste or paste.get("type") != "text":
-            return match.group(0)
-        if paste.get("content"):
-            return paste["content"]
-        # The cache is pruned over time, so older pastes stay as the marker
-        cached = paste_cache / f"{paste.get('contentHash', '')}.txt"
-        if paste.get("contentHash") and cached.is_file():
-            return cached.read_text()
-        return match.group(0)
-    return PASTE_PLACEHOLDER.sub(replace, display)
+    return build_prompt(display, pasted_contents, [], paste_cache)[0]
 
 
 def import_history(
@@ -86,8 +112,7 @@ def import_history(
         if not display or display.startswith("/"):
             skipped_commands += 1
             continue
-        prompt = expand_pastes(display, entry.get("pastedContents") or {}, paste_cache)
-        prompt, counts = redact(prompt, personal_names)
+        prompt, paste_spans, counts = build_prompt(display, entry.get("pastedContents") or {}, personal_names, paste_cache)
         record_id = f"{project_id}_{len(records) + 1:04d}"
         timestamp = datetime.fromtimestamp(entry["timestamp"] / 1000, tz=timezone.utc).isoformat()
         records.append({
@@ -99,6 +124,7 @@ def import_history(
             "prompt": prompt,
             "source_file": None,
             "mentions_context": None,
+            "paste_spans": paste_spans or None,
         })
         if counts:
             total_counts.update(counts)

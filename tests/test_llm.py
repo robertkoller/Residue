@@ -167,6 +167,8 @@ def make_anthropic_provider(message, refusal_fallback: bool) -> tuple[AnthropicP
     provider = object.__new__(AnthropicProvider)
     provider.anthropic = anthropic
     provider.refusal_fallback = refusal_fallback
+    provider.max_retries = 0
+    provider.transport_errors = ()
     provider.client = SimpleNamespace(
         messages=SimpleNamespace(stream=stream),
         beta=SimpleNamespace(messages=SimpleNamespace(stream=stream)),
@@ -280,3 +282,44 @@ def test_truncated_calls_still_count_toward_spend(tmp_path):
     assert client.usage.total_spent > 0
     with pytest.raises(LLMTruncated):
         client.ask("adversary", "hi")
+
+
+def test_anthropic_stream_retries_a_stalled_read(monkeypatch):
+    import httpx
+    from residue.llm import AnthropicProvider, ProviderResponse
+
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    provider = AnthropicProvider(max_retries=2, refusal_fallback=False)
+    calls = []
+
+    def stream_once(model_name, request, parameters):
+        calls.append(model_name)
+        if len(calls) == 1:
+            raise httpx.ReadTimeout("stalled")
+        return ProviderResponse(text="ok", served_model=model_name, input_tokens=1, output_tokens=1, stop_reason="end_turn")
+
+    monkeypatch.setattr(provider, "stream_once", stream_once)
+    request = LLMRequest(model="claude-haiku-5-5", messages=[Message(role="user", content="hi")], max_tokens=10)
+    assert provider.complete("claude-haiku-5-5", request).text == "ok"
+    assert len(calls) == 2
+
+
+def test_every_effort_has_a_gemini_thinking_level():
+    from typing import get_args
+    from residue.config import Effort
+    from residue.llm import GEMINI_THINKING_LEVELS
+    assert set(GEMINI_THINKING_LEVELS) == set(get_args(Effort))
+
+
+def test_gemini_has_its_own_budget(tmp_path):
+    configuration = make_configuration(tmp_path)
+    configuration.roles["generator"] = RoleSettings(model="gemini:gemini-4-hydrogen")
+    configuration.llm.budget_usd = 100.0
+    configuration.llm.gemini_budget_usd = 0.001
+    gemini, anthropic_provider = FakeProvider(["a", "b"]), FakeProvider(["c"])
+    client = LLMClient(configuration, providers={"gemini": gemini, "anthropic": anthropic_provider})
+    client.ask("generator", "one")
+    with pytest.raises(BudgetExceeded):
+        client.ask("generator", "two")
+    assert client.ask("adversary", "three").text == "c"
+    assert estimate_cost("gemini", "gemini-4-hydrogen", 1_000_000, 0) == pytest.approx(0.90)

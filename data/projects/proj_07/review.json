@@ -1,0 +1,52 @@
+{
+  "proj_07_f01": {
+    "action": "keep"
+  },
+  "proj_07_f02": {
+    "action": "keep"
+  },
+  "proj_07_f03": {
+    "action": "drop",
+    "note": "Dropped by Claude: pricing or commercial terms, matching Robert's drops on proj_01 to proj_03"
+  },
+  "proj_07_f04": {
+    "action": "keep",
+    "note": "Kept: how the fee is accounted for in the estate, a mechanism like escrow"
+  },
+  "proj_07_f05": {
+    "action": "keep"
+  },
+  "proj_07_f06": {
+    "action": "keep"
+  },
+  "proj_07_f07": {
+    "action": "keep"
+  },
+  "proj_07_f08": {
+    "action": "keep"
+  },
+  "proj_07_f09": {
+    "action": "keep"
+  },
+  "proj_07_f10": {
+    "action": "keep"
+  },
+  "proj_07_f11": {
+    "action": "keep"
+  },
+  "proj_07_f12": {
+    "action": "keep"
+  },
+  "proj_07_f13": {
+    "action": "keep"
+  },
+  "proj_07_f14": {
+    "action": "keep"
+  },
+  "proj_07_f15": {
+    "action": "keep"
+  },
+  "proj_07_f16": {
+    "action": "keep"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "project_id": "proj_05",
+  "company_name": "Coupler & Bell Games",
+  "domain": "Cooperative multiplayer railway dispatching, timetable-driven freight operations, and yard switching simulation for hobbyist railfan clubs",
+  "customers": "Hobbyist model-railroad clubs and virtual operating-session groups whose members meet weekly to run scheduled freight and passenger timetables together",
+  "business_model": "Annual club charter subscriptions where one club organizer pays for a persistent hosted layout server and unlimited free guest-pass seats for their members, supplemented by paid historical railroad timetable and rolling-stock packs",
+  "stack": [
+    "C#",
+    ".NET 8",
+    "Unity 2022.3 LTS",
+    "LiteNetLib",
+    "PostgreSQL",
+    "Redis",
+    "Hetzner bare-metal Linux"
+  ],
+  "architecture": "Authoritative .NET 8 game servers run on bare-metal Linux nodes using LiteNetLib over UDP for deterministic train-consist physics and interlocking state, while Redis coordinates lobby presence and fast-clock state and PostgreSQL stores club charters, waybill templates, and immutable session train sheets",
+  "internal_names": [
+    "CouplerTick",
+    "DispatcherHub",
+    "WaybillLedger",
+    "SignalBoxRelay",
+    "FastClockAuthority",
+    "YardmasterArchive"
+  ],
+  "data_model": "Clubs own chartered layouts containing track blocks, interlocking switches, and industry sidings; active operating sessions generate waybills linking each freight car to a commodity, destination siding, and fast-clock cutoff, alongside versioned track warrants issued to locomotive consists",
+  "roadmap": [
+    "Build a layout importer that converts hobbyist JMRI panel XML files into playable 3D yard and mainline topologies",
+    "Add an asynchronous relay-shift mode allowing one engineer to park a freight consist mid-route for another club member to resume hours later",
+    "Implement simulated VHF radio channels with distance attenuation and dispatcher priority override"
+  ],
+  "pain_points": [
+    "Floating-point drift in Unity client-side consist prediction causes freight cars to visually telescope on long mountain grades before the .NET server corrects them",
+    "Dispatcher fast-clock pauses occasionally desynchronize Redis session timers from the LiteNetLib tick loop, stalling scheduled AI local freights",
+    "Free guest-pass players frequently disconnect mid-session without handing off their locomotive consist, blocking mainlines until a club host manually reclaims the cab"
+  ],
+  "unusual_choices": [
+    "Instead of per-player game licenses or microtransactions, one club pays an annual charter fee for a persistent server slot while guest engineers join free with a lightweight client",
+    "Running authoritative .NET 8 servers directly on bare-metal Hetzner nodes with LiteNetLib UDP rather than managed cloud game-server hosting or Photon"
+  ],
+  "modules": [
+    "src/Server/CouplerTick/ConsistPhysicsLoop.cs",
+    "src/Server/DispatcherHub/FastClockAuthority.cs",
+    "src/Server/WaybillLedger/CarRoutingGenerator.cs",
+    "src/Server/SignalBoxRelay/InterlockingStateSync.cs",
+    "src/Client/Unity/Scripts/CabView/ThrottleBrakeController.cs",
+    "src/Shared/Protocol/TrackWarrantPacket.cs"
+  ]
+}

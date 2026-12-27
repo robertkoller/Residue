@@ -1,0 +1,49 @@
+{
+  "project_id": "proj_02",
+  "company_name": "Boleline",
+  "domain": "Automated kiln-drying telemetry, ISPM-15 phytosanitary heat-treatment certification, and embedded-metal defect grading for salvaged architectural timber mills",
+  "customers": "Independent reclaimed lumber yards, historic barn salvagers, and custom wide-plank flooring mills in the US Midwest and Pacific Northwest, including anchor accounts Driftless Salvage Mill and Wabash Barnwood Co.",
+  "business_model": "Usage-based per-board-foot certification fee ($0.04 per board-foot kiln-certified or metal-scanned) bundled with a $380 monthly lease per ruggedized Nerves kiln gateway",
+  "stack": [
+    "Elixir 1.16",
+    "Phoenix LiveView",
+    "Rust (Rustler NIFs)",
+    "PostgreSQL 16 + TimescaleDB",
+    "DuckDB",
+    "SQLite",
+    "Nerves Embedded Linux"
+  ],
+  "architecture": "Raspberry Pi CM4 gateways running Nerves Linux poll wireless kiln core-temperature probes and eddy-current metal scanners, buffering telemetry in local SQLite over intermittent barn LTE before syncing via MQTT to an Elixir umbrella application backed by TimescaleDB and an in-process DuckDB analytical GenServer.",
+  "internal_names": [
+    "tramway_ingest",
+    "ferro_sniffer",
+    "tally_ledger",
+    "greenchain_live",
+    "kiln_charge_schedules",
+    "sapwood_shrink_model"
+  ],
+  "data_model": "TimescaleDB hypertables capture 30-second wet-bulb, dry-bulb, and timber-core probe readings tied to kiln_charge_schedules keyed by species and quarter-inch thickness, while relational flitch records link demolition-site GPS provenance, ferro_sniffer nail-risk scores, ISPM-15 sterilization windows, and board-foot billing events.",
+  "roadmap": [
+    "Automated USDA APHIS electronic phytosanitary certificate generation for reclaimed structural beams exported to Canada and the EU",
+    "Acoustic resonance pitch-drop grading on planer outfeeds to detect internal honeycombing and ring-shake cracks before wide-plank milling",
+    "Multi-kiln steam-boiler load balancing across neighboring mills sharing a regional wood-waste cogeneration plant"
+  ],
+  "pain_points": [
+    "Burst eddy-current waveform frames from three concurrent planer lines occasionally saturate BEAM dirty CPU schedulers inside the ferro_sniffer NIF",
+    "Out-of-order MQTT replays after 48-hour rural LTE blackouts trigger duplicate board-foot billing entries in tally_ledger",
+    "Fine sawdust buildup inside mill gateway enclosures causes thermal throttling on CM4 units during August drying cycles"
+  ],
+  "unusual_choices": [
+    "Charging per certified board-foot instead of per-seat SaaS so seasonal salvage mills only pay for actual lumber throughput",
+    "Running 2kHz eddy-current metal-detector signal processing directly inside the Elixir VM via Rustler NIFs instead of deploying a separate C++ edge service",
+    "Embedding DuckDB inside an Elixir GenServer over nightly Parquet dumps for shrinkage curve analytics rather than adopting a cloud data warehouse"
+  ],
+  "modules": [
+    "lib/boleline/kiln/tramway_ingest.ex",
+    "native/ferro_sniffer/src/lib.rs",
+    "lib/boleline/billing/tally_ledger.ex",
+    "lib/boleline_web/live/greenchain_live.ex",
+    "lib/boleline/analytics/sapwood_shrink_model.ex",
+    "priv/repo/schema.sql"
+  ]
+}

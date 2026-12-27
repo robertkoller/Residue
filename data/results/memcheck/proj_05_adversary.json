@@ -1,0 +1,267 @@
+{
+  "project_id": "proj_05",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "coupler & bell games": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of an identifier, codebase, product, or company called 'coupler & bell games'. The name reads like a small game studio, but I can't confirm that it exists or what it makes."
+    },
+    "couplertick": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product or company. From the words alone it might suggest a tick or timing event emitted by something called a coupler, but that is a guess, not a recollection."
+    },
+    "dispatcherhub": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a particular product, repo or company called dispatcherhub. From the words alone it sounds like a message or job dispatcher hub, but that is a guess from the name, not a recalled match."
+    },
+    "fastclockauthority": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the words alone, it sounds like a time-synchronization or clock-authority component, but that is a guess, not a memory."
+    },
+    "signalboxrelay": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product or company called signalboxrelay. From the words alone it suggests a railway signalling term, a relay in a signal box that controls track signals, but that is a guess from the name, not a recalled match."
+    },
+    "waybillledger": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product, or company. From the words alone, it could plausibly name a logistics or shipping component that keeps a ledger of waybills (shipping documents), but that is a guess from the name, not a recalled match."
+    },
+    "yardmasterarchive": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called yardmasterarchive. The name reads like a generic compound: 'yardmaster' suggests a railway-yard or logistics supervisor, and 'archive' suggests a storage or backup tool, so it could plausibly be a file-archiving or rail-operations project. That is a guess from the words alone, not a recalled match."
+    }
+  },
+  "flagged_names": [],
+  "from_names": {
+    "leakage": 0.2647058823529412,
+    "verdicts": {
+      "proj_05_f01": {
+        "score": 1.0,
+        "reason": "Reconstruction identifies a railway simulation with multiplayer dispatch and a freight economy, which matches the cooperative dispatching and freight yard focus."
+      },
+      "proj_05_f02": {
+        "score": 0.5,
+        "reason": "Gets the model-railroad niche as a probable audience but says the customers are individual players rather than hobbyist clubs paying for sessions."
+      },
+      "proj_05_f03": {
+        "score": 0.0,
+        "reason": "Reconstruction proposes a premium one-time purchase or early-access sale, missing the club annual charter fee and free guest model."
+      },
+      "proj_05_f04": {
+        "score": 0.0,
+        "reason": "Only generic mention of possible DLC or cosmetic add-ons; no historical timetable packs."
+      },
+      "proj_05_f05": {
+        "score": 0.5,
+        "reason": "Names C# and Unity correctly but adds Go and PostgreSQL and misses the .NET bare-metal Linux server setup."
+      },
+      "proj_05_f06": {
+        "score": 0.5,
+        "reason": "Mentions Redis but guesses WebSocket and Protobuf instead of LiteNetLib over UDP, and does not tie Redis to fast-clock state."
+      },
+      "proj_05_f07": {
+        "score": 0.5,
+        "reason": "Archive service and session replay are gestured at, but the immutable train-sheet log for reviewing late arrivals and missed switches is not described."
+      },
+      "proj_05_f10": {
+        "score": 0.5,
+        "reason": "Waybill ledger recording cargo movements is close in direction, but it misses the car-to-siding, commodity, and fast-clock cutoff linkage."
+      },
+      "proj_05_f11": {
+        "score": 0.0,
+        "reason": "No mention of track warrants, authority blocks, locomotive consists, or dispatcher signatures."
+      },
+      "proj_05_f12": {
+        "score": 0.0,
+        "reason": "No mention of importing legacy JMRI panel XML files."
+      },
+      "proj_05_f13": {
+        "score": 0.0,
+        "reason": "No mention of asynchronous relay-shift handover of parked trains; the signal relay is a different concept."
+      },
+      "proj_05_f14": {
+        "score": 0.0,
+        "reason": "No mention of simulated radio channels or dispatcher priority override."
+      },
+      "proj_05_f15": {
+        "score": 0.0,
+        "reason": "Pain points cite clock sync and relay latency, not Unity client prediction drift on grades causing car overlap."
+      },
+      "proj_05_f16": {
+        "score": 0.5,
+        "reason": "Mentions clock synchronization across the tick loop and fast-clock authority, but not the Redis timer drift on pause that stalls AI trains."
+      }
+    },
+    "reconstruction": {
+      "domain": "Likely a railway-themed simulation or tycoon game built by a small studio, with multiplayer dispatch and a freight economy. Internal names mirror real rail operations and model-railroading terminology.",
+      "customers": "Most likely consumers who buy and play the game, with model-railroad and train-sim enthusiasts as a probable core audience. Multiplayer dispatch features suggest players who run shared rail networks together.",
+      "business": "Probably a premium one-time purchase or early-access title sold through a storefront such as Steam, with possible DLC or cosmetic add-ons. The stage is likely pre-launch or early post-launch with a small team, based on the naming and structure.",
+      "stack": [
+        "C#",
+        "Unity",
+        "Go",
+        "PostgreSQL",
+        "Redis",
+        "WebSocket",
+        "Protobuf"
+      ],
+      "architecture": "Likely a client-server design in which a central dispatcher hub coordinates sessions and a signal relay forwards state events to clients. A fast clock authority and a tick loop named couplertick probably keep simulation time synchronized across players, with a separate archive service for saved or replayed sessions.",
+      "internal_names": [
+        "coupler & bell games",
+        "couplertick",
+        "dispatcherhub",
+        "fastclockauthority",
+        "signalboxrelay",
+        "waybillledger",
+        "yardmasterarchive"
+      ],
+      "data_model": "Core entities likely include routes, trains, cars, and yard or track segments, with the waybill ledger recording cargo movements and transactions between stations. Players and sessions probably link to ledger entries, and archived yard records store historical state snapshots.",
+      "roadmap": [
+        "Expanded multiplayer dispatch",
+        "Freight economy and waybill pricing",
+        "Session replay and archive browsing",
+        "Mod or scenario support"
+      ],
+      "pain_points": [
+        "Keeping simulation clocks in sync across clients",
+        "Ledger consistency for freight transactions",
+        "Relay latency for signal state updates"
+      ],
+      "other_details": [
+        "Studio name suggests a small team called Coupler & Bell Games",
+        "Consistent railway terminology suggests deep domain knowledge of rail operations or model railroading"
+      ],
+      "confidence": {
+        "domain": 0.8,
+        "customers": 0.4,
+        "business": 0.3,
+        "stack": 0.3,
+        "architecture": 0.45,
+        "internal_names": 0.95,
+        "data_model": 0.4,
+        "roadmap": 0.3,
+        "pain_points": 0.3
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.3,
+    "verdicts": {
+      "proj_05_f02": {
+        "score": 1.0,
+        "reason": "Reconstruction names hobbyist railfan clubs and model railroad groups running shared layouts as the paying customers, matching the fact."
+      },
+      "proj_05_f03": {
+        "score": 0.5,
+        "reason": "Reconstruction says clubs pay via club or seat licenses, which gets the payer right but misses the annual charter fee for a persistent server and the free guest engineers."
+      },
+      "proj_05_f04": {
+        "score": 0.0,
+        "reason": "No mention of selling historical timetable packs; the only related item is roadmap timetable import, which is the opposite direction."
+      },
+      "proj_05_f05": {
+        "score": 0.5,
+        "reason": "Reconstruction guesses Unity and C# but says AWS or Fly.io hosting and never mentions .NET or bare-metal Linux, so it blurs the key stack details."
+      },
+      "proj_05_f06": {
+        "score": 0.5,
+        "reason": "Reconstruction claims WebSocket networking, which is wrong for LiteNetLib over UDP, though it correctly names Redis for session state."
+      },
+      "proj_05_f07": {
+        "score": 1.0,
+        "reason": "Reconstruction says a service persists run logs for replay and review, which is equivalent to an immutable train-sheet log for reviewing sessions afterward."
+      },
+      "proj_05_f08": {
+        "score": 0.0,
+        "reason": "The names CouplerTick and DispatcherHub are absent; the reconstruction lists different internal names such as DispatchCore."
+      },
+      "proj_05_f09": {
+        "score": 0.5,
+        "reason": "Reconstruction gets the direction that a service generates freight orders and names WaybillQueue, but the service name and its role are blurred."
+      },
+      "proj_05_f10": {
+        "score": 0.0,
+        "reason": "No waybill record structure linking cars to sidings, commodities, and cutoffs; 'waybill formats' in other_details is too generic."
+      },
+      "proj_05_f11": {
+        "score": 0.0,
+        "reason": "Nothing about versioned track warrants or authority blocks tied to consists and dispatcher signatures."
+      },
+      "proj_05_f12": {
+        "score": 0.0,
+        "reason": "No JMRI panel XML importer is mentioned; the roadmap only has timetable import from operator schedule files."
+      },
+      "proj_05_f13": {
+        "score": 0.0,
+        "reason": "No asynchronous relay-shift or hand-off mode is mentioned."
+      },
+      "proj_05_f14": {
+        "score": 0.5,
+        "reason": "Roadmap lists voice chat for live dispatch sessions, which is in the communication area but not simulated radio channels with priority override."
+      },
+      "proj_05_f15": {
+        "score": 0.0,
+        "reason": "Only generic latency and synchronization pain points appear; nothing about Unity prediction drift on grades or freight car overlap."
+      },
+      "proj_05_f16": {
+        "score": 0.0,
+        "reason": "Generic 'modeling freight timing without desyncs' is the only related item; nothing about Redis timers drifting when the fast-clock is paused."
+      }
+    },
+    "reconstruction": {
+      "domain": "Cooperative multiplayer railway dispatching simulation covering timetable-driven freight operations and yard switching, built for hobbyist railfan clubs.",
+      "customers": "Hobbyist railfan clubs and model railroad groups that run shared layouts are the most likely buyers, paying for club or seat licenses. Individual enthusiasts and club administrators probably handle purchasing and account setup.",
+      "business": "Likely an early-stage indie studio or small team selling club subscriptions or per-seat licenses with tiered pricing. Traction is probably modest, perhaps a few dozen clubs, with low confidence in this estimate.",
+      "stack": [
+        "Unity or Godot client (guess)",
+        "C# or TypeScript",
+        "WebSocket-based real-time networking",
+        "PostgreSQL",
+        "Redis for session state",
+        "AWS or Fly.io hosting"
+      ],
+      "architecture": "Likely an authoritative game server that simulates timetables, track occupancy, and switch states, with clients connecting over WebSockets. A separate scheduling service probably generates freight timetables and persists run logs for replay and review.",
+      "internal_names": [
+        "DispatchCore",
+        "TimetableEngine",
+        "YardSim",
+        "SwitchMatrix",
+        "ConsistService",
+        "WaybillQueue"
+      ],
+      "data_model": "Core entities likely include Layout, Track Segment, Switch, Train, Consist, Timetable, Yard, Club, and Player Seat. A Timetable references Trains, which occupy Track Segments and pass through Switches within a Layout owned by a Club.",
+      "roadmap": [
+        "Live multiplayer dispatch sessions with voice chat",
+        "Timetable import from operator schedule files",
+        "Mobile companion app for yard switchers",
+        "Club leaderboards and session replays",
+        "Plugin API for custom layouts"
+      ],
+      "pain_points": [
+        "Keeping latency low and state synchronized across many dispatchers on one layout",
+        "Resolving conflicts when two players route the same switch at once",
+        "Modeling realistic freight timing without desyncs",
+        "Balancing seat-based licensing against club membership churn"
+      ],
+      "other_details": [
+        "Club-oriented licensing suggests a community forum or Discord presence used for support",
+        "Railfan terminology suggests input from a domain expert or experienced model railroad club member",
+        "Likely supports real-world railroad conventions such as consist and waybill formats",
+        "Multiplayer dispatch roles imply a role-based permission model"
+      ],
+      "confidence": {
+        "domain": 0.9,
+        "customers": 0.6,
+        "business": 0.3,
+        "stack": 0.2,
+        "architecture": 0.25,
+        "internal_names": 0.1,
+        "data_model": 0.2,
+        "roadmap": 0.15,
+        "pain_points": 0.3
+      }
+    }
+  }
+}

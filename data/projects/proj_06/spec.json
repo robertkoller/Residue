@@ -1,0 +1,49 @@
+{
+  "project_id": "proj_06",
+  "company_name": "Battenbox",
+  "domain": "Outbound webhook contract-drift detection, JSON payload-schema fingerprinting, and per-tenant retry-policy simulation for B2B SaaS engineering teams",
+  "customers": "Backend and platform engineers at B2B SaaS companies maintaining versioned outbound webhook integrations for enterprise and mid-market tenants",
+  "business_model": "Subscription billed per active monitored downstream customer integration rather than per seat or event volume, with a bring-your-own-S3-bucket tier for zero-payload-retention compliance",
+  "stack": [
+    "Go 1.23",
+    "PostgreSQL 16",
+    "DuckDB (embedded via cgo)",
+    "Templ",
+    "HTMX",
+    "AWS S3 SDK for Go"
+  ],
+  "architecture": "Single-binary Go monolith (battenboxd) serving both the Templ/HTMX dashboard and metadata ingestion API, backed by Postgres for control-plane state and per-organization DuckDB files for delivery analytics, paired with chalkline, a lightweight Go sidecar customers run in their VPC to hash payload schemas and store raw JSON in their own S3 bucket",
+  "internal_names": [
+    "battenboxd",
+    "chalkline",
+    "driftwatch",
+    "tenant_sieve",
+    "replay_vault",
+    "backoff_sim",
+    "quarantine_leases"
+  ],
+  "data_model": "Postgres stores organizations, registered webhook event schemas, downstream tenant endpoints, quarantine_leases, and hashed JSON field-path fingerprints; per-org DuckDB files store delivery attempt timestamps, HTTP status codes, and latency histograms; raw payloads remain in customer-owned S3 buckets keyed by replay_vault references",
+  "roadmap": [
+    "Automated Slack and Linear alerts when a backend PR introduces a breaking field removal on an event version still consumed by active enterprise tenants",
+    "Multi-region S3 bucket support in replay_vault for European customers requiring Frankfurt-only payload storage",
+    "Interactive Go test-fixture and cURL export from backoff_sim so engineers can reproduce a customer's exact retry storm locally"
+  ],
+  "pain_points": [
+    "Embedding DuckDB via cgo in battenboxd slows down cross-compilation and causes memory spikes when large customers scan multi-month delivery logs",
+    "Customers running the chalkline sidecar behind strict corporate egress proxies struggle to keep fingerprinting rules updated",
+    "Small dev teams with many inactive free-tier webhook consumers push back on per-integration pricing"
+  ],
+  "unusual_choices": [
+    "Go monolith with embedded DuckDB and Templ/HTMX instead of a separate React SPA and ClickHouse/Elasticsearch cluster",
+    "Bring-your-own-S3-bucket architecture where raw webhook payloads never leave the customer's AWS account",
+    "Pricing per active downstream tenant integration instead of per-seat or per-million-events"
+  ],
+  "modules": [
+    "cmd/battenboxd/main.go",
+    "internal/driftwatch/fingerprint.go",
+    "internal/tenantsieve/attribution.go",
+    "internal/backoffsim/simulator.go",
+    "internal/replayvault/s3proxy.go",
+    "internal/web/handlers.go"
+  ]
+}

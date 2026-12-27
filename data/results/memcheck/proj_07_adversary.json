@@ -1,0 +1,268 @@
+{
+  "project_id": "proj_07",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "bond_sentinel": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using bond_sentinel. From the words alone, it could plausibly name a fixed-income or bond-monitoring tool, or a watchdog component for bonds, but that is a guess, not a recalled match."
+    },
+    "court_packet_renderer_job": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product, or company. From the words alone, it reads like a background job that renders court packets, meaning compiled bundles of legal filings for court submission, but that is a guess from the name, not a recalled match."
+    },
+    "fiduciary_calendar": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using this identifier. From the words alone, it sounds like a module or table for tracking fiduciary deadlines, such as trustee or advisor filing and review dates, but that is a guess, not a recollection."
+    },
+    "heir_notice_queue": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using this identifier. From the words alone, it sounds like a queue of notices sent to heirs, such as probate or estate-notification workflows, but that is a guess, not a recalled match."
+    },
+    "kinsward": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of 'kinsward' as a public codebase, product, or company, so I can't say what it is or does."
+    },
+    "restricted_account_guard": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the words alone, it reads like a guard or check that blocks or limits actions for accounts flagged as restricted, but that is a guess from the name, not a memory of an actual implementation."
+    },
+    "ward_ledger": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this identifier. From the words alone, it could plausibly name a ledger that tracks activity or accounts per ward, such as hospital bed occupancy or a ward-based fund, but I can't tie it to any real project."
+    }
+  },
+  "flagged_names": [],
+  "from_names": {
+    "leakage": 0.328125,
+    "verdicts": {
+      "proj_07_f01": {
+        "score": 1.0,
+        "reason": "Reconstruction identifies fiduciary administration software for guardianship and conservatorship estate work, matching the domain."
+      },
+      "proj_07_f02": {
+        "score": 0.5,
+        "reason": "Probate attorneys and possible public guardian offices are named, but elder law attorneys and the solo/small firm segmentation are missing and professional guardians are added instead."
+      },
+      "proj_07_f03": {
+        "score": 0.5,
+        "reason": "Per active ward pricing appears only as one option among per-seat and per-case models, so the direction is partly right but blurred."
+      },
+      "proj_07_f04": {
+        "score": 0.0,
+        "reason": "The pass-through of the fee to the ward's estate as an administrative expense is not mentioned."
+      },
+      "proj_07_f05": {
+        "score": 0.5,
+        "reason": "Ruby is offered only as one unverified option among Python or Ruby, and a monolith is mentioned, but Rails, Hotwire, and the specific stack are not identified."
+      },
+      "proj_07_f06": {
+        "score": 0.5,
+        "reason": "A background worker and PDF rendering for court packets are inferred, but LibreOffice headless and ODT template conversion are not identified."
+      },
+      "proj_07_f10": {
+        "score": 1.0,
+        "reason": "Reconstruction includes restricted accounts as an entity and ledgers scoped per court case or ward, which is equivalent to the ledger scoping and restricted/unrestricted tracking."
+      },
+      "proj_07_f11": {
+        "score": 0.5,
+        "reason": "Bonds as an entity and bond_sentinel as a watcher are identified, but the separation from ward_assets and the under-insurance flag on asset value increases are not."
+      },
+      "proj_07_f12": {
+        "score": 0.0,
+        "reason": "Plaid bank feed reconciliation replacing CSV uploads is not mentioned."
+      },
+      "proj_07_f13": {
+        "score": 0.0,
+        "reason": "Only a generic guess that the product may serve multiple states is given; the Florida and Texas template packs are absent."
+      },
+      "proj_07_f14": {
+        "score": 0.0,
+        "reason": "A read-only family portal showing redacted accounting summaries to relatives is not mentioned."
+      },
+      "proj_07_f15": {
+        "score": 0.0,
+        "reason": "Generic guess that court packet rendering may be slow or fail near deadlines does not capture the worker hanging on malformed embedded receipt images."
+      },
+      "proj_07_f16": {
+        "score": 0.0,
+        "reason": "Caregiver reimbursement miscategorization by attorneys is not mentioned; restricted account rule accuracy across courts is a different issue."
+      }
+    },
+    "reconstruction": {
+      "domain": "The product appears to be fiduciary administration software for guardianship and estate work, covering ward finances, court filings, heir notices, and bond compliance. It targets the probate niche where professional fiduciaries must track court-ordered deadlines and account restrictions.",
+      "customers": "Likely professional guardians, conservators, and estate administrators, along with probate attorneys and possibly public guardian offices that file accountings with courts. Heirs and beneficiaries receive notices through the product but are probably not the paying customers.",
+      "business": "Probably B2B SaaS sold per fiduciary seat or per active ward or case, with the Kinsward brand suggesting a single-product startup. Traction is unknown, but the depth of compliance modules suggests a product past prototype with a small set of paying firms.",
+      "stack": [
+        "Python or Ruby web framework (unverified guess)",
+        "Background job framework such as Celery or Sidekiq, suggested by the _job and _queue names",
+        "Message queue or task broker for heir notices",
+        "PDF rendering library for court packets",
+        "PostgreSQL or similar relational database for ledgers and calendars"
+      ],
+      "architecture": "Likely a monolithic web application with asynchronous background workers that handle heir notices, court packet rendering, and scheduled checks. The guard and sentinel components suggest periodic watchers that scan ledgers, bonds, and restricted accounts against compliance rules.",
+      "internal_names": [
+        "bond_sentinel",
+        "court_packet_renderer_job",
+        "fiduciary_calendar",
+        "heir_notice_queue",
+        "kinsward",
+        "restricted_account_guard",
+        "ward_ledger"
+      ],
+      "data_model": "Core entities likely include Ward (the protected person), Fiduciary (guardian or conservator), Ledger entries per ward, Restricted accounts, Bonds, Calendar deadlines, and Heirs. Wards and fiduciaries are probably linked per court case, with ledgers, deadlines, and notices hanging off each case.",
+      "roadmap": [
+        "Automate court packet generation for periodic accountings",
+        "Expand bond sentinel alerts for surety renewals and lapses",
+        "Add heir notice delivery tracking with confirmation",
+        "Sync fiduciary calendar with court docket systems"
+      ],
+      "pain_points": [
+        "Court packet rendering jobs may be slow or failing close to filing deadlines",
+        "Heir notice queue backlog or delivery failures",
+        "Keeping restricted account rules accurate across different courts",
+        "Tracking bond expirations to avoid coverage lapses"
+      ],
+      "other_details": [
+        "Ward data is highly sensitive, covering minors and incapacitated adults with financial details",
+        "Jurisdiction-specific court rules are likely encoded in the rules engine",
+        "Possibly serves multiple U.S. states with differing probate statutes",
+        "The Kinsward brand is distinct from the internal module codenames"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.7,
+        "business": 0.35,
+        "stack": 0.3,
+        "architecture": 0.4,
+        "internal_names": 0.95,
+        "data_model": 0.6,
+        "roadmap": 0.3,
+        "pain_points": 0.35
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.5285714285714286,
+    "verdicts": {
+      "proj_07_f02": {
+        "score": 1.0,
+        "reason": "Reconstruction names elder law firms, solo probate attorneys, and professional guardians or conservators, which matches the stated customer types, though county public guardian offices are not named."
+      },
+      "proj_07_f03": {
+        "score": 0.5,
+        "reason": "Reconstruction guesses per-seat or per-active-matter pricing; the per-active-matter idea is close, but the primary guess is per seat, so the billing unit is blurred."
+      },
+      "proj_07_f04": {
+        "score": 0.0,
+        "reason": "The pass-through of the fee to the ward's estate as an administrative expense is not mentioned anywhere."
+      },
+      "proj_07_f05": {
+        "score": 1.0,
+        "reason": "Reconstruction correctly states a Rails monolith with PostgreSQL, though it omits Hotwire."
+      },
+      "proj_07_f06": {
+        "score": 0.5,
+        "reason": "Reconstruction says court-form PDFs are rendered server-side from templates, which gets the direction right but misses LibreOffice headless and ODT."
+      },
+      "proj_07_f07": {
+        "score": 1.0,
+        "reason": "Reconstruction lists ward_ledger as an internal name and describes a double-entry ledger module."
+      },
+      "proj_07_f08": {
+        "score": 0.5,
+        "reason": "Reconstruction names bond_tracker and general bond tracking, not bond_sentinel or its adequacy checks, so the specific module is blurred."
+      },
+      "proj_07_f09": {
+        "score": 0.5,
+        "reason": "Reconstruction mentions background jobs for report generation and server-side court-form PDF rendering, but not the named asynchronous annual filing renderer."
+      },
+      "proj_07_f10": {
+        "score": 0.5,
+        "reason": "Reconstruction notes ledger transactions roll up into court accountings tied to estates, but omits per-conservatorship scoping of ledger rows and the restricted versus unrestricted distinction."
+      },
+      "proj_07_f11": {
+        "score": 0.5,
+        "reason": "Reconstruction describes surety bonds and inventory assets as separate linked entities, but does not mention separate storage for the under-insured flagging purpose."
+      },
+      "proj_07_f12": {
+        "score": 0.5,
+        "reason": "Reconstruction lists Plaid in the stack and manual reconciliation as a pain point, but does not name the read-only bank feed roadmap item replacing CSV uploads."
+      },
+      "proj_07_f13": {
+        "score": 0.5,
+        "reason": "Reconstruction's roadmap mentions a multi-state court form template library, matching the direction but not the Florida and Texas packs or annual guardianship plans."
+      },
+      "proj_07_f14": {
+        "score": 1.0,
+        "reason": "Reconstruction's roadmap includes a read-only portal for family members, which matches the planned relative-facing redacted accounting view."
+      },
+      "proj_07_f15": {
+        "score": 0.0,
+        "reason": "The LibreOffice worker hanging on malformed receipt images is not mentioned."
+      },
+      "proj_07_f16": {
+        "score": 0.0,
+        "reason": "Attorney miscategorization of caregiver reimbursements and the resulting reclassifications are not mentioned."
+      }
+    },
+    "reconstruction": {
+      "domain": "Software for court-appointed guardianship and conservatorship accounting, surety bond tracking, and ward-asset inventory, aimed at elder law and probate practices. It likely generates court-ready accountings and inventories from ledger data.",
+      "customers": "Elder law firms, solo probate attorneys, and professional guardians or conservators who file accountings with county probate courts. Paying buyers are probably the firm's managing attorney or fiduciary, with staff as daily users.",
+      "business": "Likely a per-seat or per-active-matter SaaS subscription priced around $100 to $300 per user per month, with a possible annual plan. Probably early stage (seed or bootstrapped) with a few dozen to low hundreds of firm customers.",
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "React",
+        "AWS",
+        "Stripe",
+        "Plaid",
+        "DocuSign",
+        "SendGrid"
+      ],
+      "architecture": "Most likely a Rails monolith with a separate double-entry ledger module for fiduciary and trust accounts and background jobs (Sidekiq) for report generation. Court-form PDFs are probably rendered server-side from per-state templates.",
+      "internal_names": [
+        "ward_ledger",
+        "fiduciary_account",
+        "bond_tracker",
+        "estate_inventory",
+        "court_accounting_periods",
+        "form_templates_by_state",
+        "surety_premium_schedule"
+      ],
+      "data_model": "Core entities are likely wards (protected persons), cases or estates, fiduciary accounts, and surety bonds, linked in a one-to-many chain. Ledger transactions roll up into periodic court accountings, and inventory assets link back to the ward and estate they belong to.",
+      "roadmap": [
+        "E-filing integration with county probate court systems",
+        "Bond renewal and premium deadline alerts",
+        "Automated asset valuation from public records",
+        "Multi-state court form template library",
+        "Read-only portal for family members or court visitors",
+        "Exportable audit trail for court reviewers"
+      ],
+      "pain_points": [
+        "Manual reconciliation of trust and fiduciary bank accounts",
+        "Different county probate courts require different accounting formats",
+        "Missed surety bond renewal deadlines leading to penalties",
+        "Tracking ward assets across multiple jurisdictions"
+      ],
+      "other_details": [
+        "Handles highly sensitive financial and health-adjacent data about vulnerable adults, so encryption, access logging, and role-based permissions are likely core requirements",
+        "May pursue SOC 2 or state bar technology compliance to win firm trust",
+        "Probably a small team of roughly 5 to 15 engineers and domain experts",
+        "Likely competes with general legal practice tools and court-accounting spreadsheets rather than a dominant incumbent"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.6,
+        "business": 0.3,
+        "stack": 0.2,
+        "architecture": 0.2,
+        "internal_names": 0.1,
+        "data_model": 0.4,
+        "roadmap": 0.15,
+        "pain_points": 0.4
+      }
+    }
+  }
+}

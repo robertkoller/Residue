@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 FactCategory = Literal[
     "domain", "customers", "business", "stack", "architecture", "internal_names", "data_model", "roadmap", "pain_points"
@@ -91,8 +91,28 @@ class PromptRecord(BaseModel):
     source_file: str | None = None
     mentions_context: bool | None = None
     session_id: str | None = None
-    # Character range of pasted code or output inside prompt, only known for generated prompts
-    paste_span: list[int] | None = None
+    # Character ranges of pasted material inside prompt, in order
+    paste_spans: list[list[int]] | None = None
+
+    # Logs from before 2026-11-24 stored a single paste_span
+    @model_validator(mode="before")
+    @classmethod
+    def upgrade_single_span(cls, data):
+        if isinstance(data, dict) and "paste_span" in data:
+            data = dict(data)
+            span = data.pop("paste_span")
+            data.setdefault("paste_spans", [span] if span else None)
+        return data
+
+    def typed(self) -> str:
+        if not self.paste_spans:
+            return self.prompt
+        pieces, position = [], 0
+        for start, end in self.paste_spans:
+            pieces.append(self.prompt[position:start])
+            position = end
+        pieces.append(self.prompt[position:])
+        return "".join(pieces).strip()
 
 
 class GeneratedPrompt(BaseModel):

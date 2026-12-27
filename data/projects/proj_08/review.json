@@ -1,0 +1,49 @@
+{
+  "proj_08_f01": {
+    "action": "keep"
+  },
+  "proj_08_f02": {
+    "action": "keep"
+  },
+  "proj_08_f03": {
+    "action": "keep"
+  },
+  "proj_08_f04": {
+    "action": "drop",
+    "note": "Dropped by Claude: pricing or commercial terms, matching Robert's drops on proj_01 to proj_03"
+  },
+  "proj_08_f05": {
+    "action": "drop",
+    "note": "Dropped by Claude: pricing or commercial terms, matching Robert's drops on proj_01 to proj_03"
+  },
+  "proj_08_f06": {
+    "action": "keep"
+  },
+  "proj_08_f07": {
+    "action": "keep"
+  },
+  "proj_08_f08": {
+    "action": "keep"
+  },
+  "proj_08_f09": {
+    "action": "keep"
+  },
+  "proj_08_f10": {
+    "action": "keep"
+  },
+  "proj_08_f11": {
+    "action": "keep"
+  },
+  "proj_08_f12": {
+    "action": "keep"
+  },
+  "proj_08_f13": {
+    "action": "keep"
+  },
+  "proj_08_f14": {
+    "action": "keep"
+  },
+  "proj_08_f15": {
+    "action": "keep"
+  }
+}

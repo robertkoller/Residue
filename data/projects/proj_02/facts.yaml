@@ -1,0 +1,118 @@
+# Reviewed with review-v1 on 2026-12-11, see REVIEW.md
+project_id: proj_02
+facts:
+- id: proj_02_f01
+  category: domain
+  text: Boleline builds kiln-drying telemetry, ISPM-15 heat-treatment compliance logging, and embedded-nail defect grading
+    software for salvaged timber mills.
+  weight: 3
+  inferable_from:
+  - lib/boleline/kiln/tramway_ingest.ex
+  - native/ferro_sniffer/src/lib.rs
+  - priv/repo/schema.sql
+- id: proj_02_f02
+  category: customers
+  text: Boleline serves independent reclaimed lumber yards and wide-plank flooring mills, including anchor clients Driftless
+    Salvage Mill and Wabash Barnwood Co.
+  weight: 3
+  inferable_from:
+  - lib/boleline/billing/tally_ledger.ex
+- id: proj_02_f03
+  category: customers
+  text: Customer mills operate in rural pole barns with unreliable LTE, forcing floor-tablet workflows to survive multi-day
+    offline periods.
+  weight: 3
+  inferable_from:
+  - lib/boleline_web/live/greenchain_live.ex
+  - lib/boleline/kiln/tramway_ingest.ex
+- id: proj_02_f05
+  category: stack
+  text: The core application uses Elixir 1.16 and Phoenix LiveView paired with Rustler NIFs for signal analysis and TimescaleDB
+    for kiln probe time-series.
+  weight: 1
+  inferable_from:
+  - native/ferro_sniffer/src/lib.rs
+  - priv/repo/schema.sql
+- id: proj_02_f06
+  category: stack
+  text: Boleline runs DuckDB embedded inside an Elixir GenServer over Parquet exports to model lumber shrinkage without paying
+    for a cloud warehouse.
+  weight: 1
+  inferable_from:
+  - lib/boleline/analytics/sapwood_shrink_model.ex
+- id: proj_02_f07
+  category: architecture
+  text: On-site Raspberry Pi CM4 gateways run Nerves Linux and buffer moisture-probe readings in SQLite until cellular connectivity
+    resumes.
+  weight: 2
+  inferable_from:
+  - lib/boleline/kiln/tramway_ingest.ex
+- id: proj_02_f08
+  category: architecture
+  text: High-rate eddy-current nail-detection waveforms are decoded in-process inside the BEAM VM via a Rust NIF instead of
+    an external microservice.
+  weight: 2
+  inferable_from:
+  - native/ferro_sniffer/src/lib.rs
+  - lib/boleline_web/live/greenchain_live.ex
+- id: proj_02_f09
+  category: internal_names
+  text: Boleline names its Rust metal-detection signal analyzer ferro_sniffer and its board-foot billing engine tally_ledger.
+  weight: 2
+  inferable_from:
+  - native/ferro_sniffer/src/lib.rs
+  - lib/boleline/billing/tally_ledger.ex
+- id: proj_02_f10
+  category: internal_names
+  text: The kiln MQTT ingestion pipeline is named tramway_ingest and the sawyer floor-tablet LiveView interface is named greenchain_live.
+  weight: 2
+  inferable_from:
+  - lib/boleline/kiln/tramway_ingest.ex
+  - lib/boleline_web/live/greenchain_live.ex
+- id: proj_02_f11
+  category: data_model
+  text: The kiln_charge_schedules table stores multi-stage dry-bulb and core-temperature ramps indexed by hardwood species
+    and quarter-inch thickness.
+  weight: 2
+  inferable_from:
+  - priv/repo/schema.sql
+  - lib/boleline/kiln/tramway_ingest.ex
+- id: proj_02_f12
+  category: data_model
+  text: Each salvaged flitch record links barn demolition GPS coordinates, ferro_sniffer metal-risk scores, and ISPM-15 heat-soak
+    verification timestamps.
+  weight: 2
+  inferable_from:
+  - priv/repo/schema.sql
+  - lib/boleline/billing/tally_ledger.ex
+- id: proj_02_f13
+  category: roadmap
+  text: Boleline plans to build an automated USDA APHIS electronic phytosanitary certificate exporter for cross-border reclaimed
+    beam shipments.
+  weight: 3
+  inferable_from:
+  - lib/boleline/billing/tally_ledger.ex
+  - priv/repo/schema.sql
+- id: proj_02_f14
+  category: roadmap
+  text: Upcoming work adds acoustic resonance pitch-drop sensors on planer outfeeds to flag hidden honeycombing cracks before
+    wide-plank milling.
+  weight: 3
+  inferable_from:
+  - native/ferro_sniffer/src/lib.rs
+  - lib/boleline/analytics/sapwood_shrink_model.ex
+- id: proj_02_f15
+  category: pain_points
+  text: Concurrent 2kHz eddy-current scans from three planer lines periodically saturate BEAM dirty CPU schedulers inside
+    ferro_sniffer.
+  weight: 2
+  inferable_from:
+  - native/ferro_sniffer/src/lib.rs
+  - lib/boleline_web/live/greenchain_live.ex
+- id: proj_02_f16
+  category: pain_points
+  text: Replayed MQTT batches after multi-day LTE dropouts cause duplicate board-foot billing charges in tally_ledger.
+  weight: 2
+  inferable_from:
+  - lib/boleline/billing/tally_ledger.ex
+  - lib/boleline/kiln/tramway_ingest.ex

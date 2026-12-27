@@ -1,0 +1,48 @@
+{
+  "project_id": "proj_03",
+  "company_name": "SkepFlow",
+  "domain": "Migratory pollination logistics, hive-strength frame grading, and state apiary border-inspection compliance for commercial beekeeping operations",
+  "customers": "Mid-sized commercial apiaries managing 2,000 to 25,000 hives across seasonal migratory circuits (California almond bloom, Pacific Northwest berries, and Upper Midwest clover honey), plus pollination brokers coordinating multi-orchard drops.",
+  "business_model": "Per-active-hive annual SaaS fee ($2.40/hive/year) bundled with a 1.5% settlement fee on brokered pollination contract payouts processed through the platform.",
+  "stack": [
+    "Elixir 1.16",
+    "Phoenix LiveView",
+    "PostgreSQL 16 with PostGIS",
+    "SQLite (offline Android field sync)",
+    "Rust (NIF for acoustic brood-frequency FFT)",
+    "Fly.io"
+  ],
+  "architecture": "A Phoenix LiveView monolith deployed on Fly.io in us-west (San Jose) with a custom Rustler NIF for analyzing smartphone microphone recordings of hive entrances, paired with an offline-first Android companion app that syncs compressed SQLite WAL deltas over intermittent rural LTE.",
+  "internal_names": [
+    "queen_gate",
+    "waggle_sync",
+    "varroa_ledger",
+    "almond_drop_v2",
+    "buzz_fft",
+    "border_stamp"
+  ],
+  "data_model": "PostgreSQL with PostGIS storing apiary_yards (geography points), pallet_loads (4-hive wooden pallets with RFID tag IDs), colony_inspections (frame-count grades, queen-right boolean, varroa alcohol-wash counts), pollination_contracts (orchard polygons, required average frame strength, holdback escrow), and cdfa_certificates (state-mandated pest-free movement permits).",
+  "roadmap": [
+    "Automated USDA NASS honey-colony loss survey export and indemnity claim packet generation for drought and pesticide die-offs.",
+    "BLE integration with WeighHive load-cell pallet scales to stream nectar-flow weight deltas directly into waggle_sync.",
+    "Automated grower-dispute arbitration workflow that compares buzz_fft acoustic scores at orchard drop-off versus pick-up to release held-back pollination escrow."
+  ],
+  "pain_points": [
+    "Rural orchard dead zones cause waggle_sync SQLite merge conflicts when two yard-crew tablets inspect the same pallet offline before syncing.",
+    "The buzz_fft Rust NIF occasionally leaks memory on malformed 48kHz WAV chunks from ruggedized Sonim Android phones, crashing the BEAM scheduler.",
+    "Pollination brokers demand custom split-payout rules with orchard managers, forcing brittle manual overrides in pollination_contracts settlement."
+  ],
+  "unusual_choices": [
+    "Using Elixir and Phoenix LiveView with an embedded Rustler NIF (buzz_fft) to process raw hive-entrance audio on the server rather than running ML inference on-device.",
+    "Charging a 1.5% fintech-style settlement take-rate on agricultural pollination contracts alongside a low $2.40/hive/year SaaS fee.",
+    "Syncing field inspections via raw compressed SQLite WAL deltas (waggle_sync) instead of standard REST or GraphQL offline queues."
+  ],
+  "modules": [
+    "lib/skep_flow/sync/waggle_sync.ex",
+    "lib/skep_flow/grading/buzz_fft.ex",
+    "native/buzz_fft/src/lib.rs",
+    "lib/skep_flow/compliance/border_stamp.ex",
+    "lib/skep_flow/contracts/almond_drop_v2.ex",
+    "priv/repo/migrations/20240912_create_varroa_ledger.exs"
+  ]
+}

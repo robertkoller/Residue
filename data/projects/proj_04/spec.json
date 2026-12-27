@@ -1,0 +1,50 @@
+{
+  "project_id": "proj_04",
+  "company_name": "Batten",
+  "domain": "Pre-operative clearance tracking, surgeon block-time allocation, and sterile-tray turnaround scheduling for independent multi-specialty ambulatory surgery centers",
+  "customers": "Independent, physician-owned outpatient ambulatory surgery centers with a small number of operating rooms performing orthopedic, ophthalmology, and GI procedures",
+  "business_model": "Monthly per-operating-room SaaS subscription paid by the surgery center, plus a flat per-case fee when clinics enable automated outbound fax chasing for missing pre-op clearances",
+  "stack": [
+    "Python 3.12",
+    "Django 5.0",
+    "Django REST Framework",
+    "React 18",
+    "TypeScript",
+    "PostgreSQL",
+    "Redis",
+    "Celery",
+    "WeasyPrint"
+  ],
+  "architecture": "Modular Django monolith with a React TypeScript SPA, backed by PostgreSQL and Celery workers for scheduled fax-chasing jobs, using PostgreSQL LISTEN/NOTIFY piped through Django Server-Sent Events for the live operating-room turnover board",
+  "internal_names": [
+    "ClearanceChase",
+    "BlockLedger",
+    "TrayCycle",
+    "BoardCast",
+    "FaxPacket",
+    "AnesthesiaHold"
+  ],
+  "data_model": "Core entities center on SurgicalCase linked to a SurgeonBlock, a ProcedureTemplate, and multiple ClearanceRequirement rows; InstrumentTray bookings attach to cases via TrayCycle slots with minimum autoclave cooldown windows, and AnesthesiaHold flags prevent unapproved cases from entering the final day-of-surgery schedule",
+  "roadmap": [
+    "Automated surgeon block-time auto-release that opens unused morning slots to waitlist surgeons at a configurable cutoff before surgery",
+    "HL7 lab-result ingestion to automatically mark pre-op lab clearance requirements as satisfied when results arrive",
+    "Multi-center float-pool view allowing regional nurse managers to share anesthesia and scrub-tech schedules across sister clinics"
+  ],
+  "pain_points": [
+    "Inbound fax OCR frequently misreads handwritten cardiologist clearance checkboxes, forcing nursing coordinators to manually triage the review queue",
+    "Surgeon block-time utilization reports time out for high-volume ophthalmology centers because turnover-gap calculations run unindexed loops over daily schedules",
+    "The SSE live-board connection drops silently behind clinic corporate proxies, leaving hallway wallboard TVs showing stale room statuses until refreshed"
+  ],
+  "unusual_choices": [
+    "Uses PostgreSQL LISTEN/NOTIFY with Server-Sent Events instead of Django Channels and WebSockets to push live operating-room turnover updates to hallway wallboards",
+    "Bills per physical operating room with a per-case add-on for automated outbound fax chasing rather than per-seat user licensing"
+  ],
+  "modules": [
+    "backend/apps/clearance/chase_engine.py",
+    "backend/apps/scheduling/block_ledger.py",
+    "backend/apps/sterile/tray_cycle.py",
+    "backend/apps/liveboard/board_cast.py",
+    "frontend/src/features/or_board/TurnoverTimeline.tsx",
+    "frontend/src/features/clearance/PacketBuilder.tsx"
+  ]
+}

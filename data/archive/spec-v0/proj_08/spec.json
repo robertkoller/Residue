@@ -1,0 +1,47 @@
+{
+  "project_id": "proj_08",
+  "company_name": "KierFlux",
+  "domain": "Spectrophotometer dye-lot delta-E drift tracking, ZDHC MRSL chemical-inventory compliance, and roll-level shrinkage-allowance billing for independent commission textile dye houses and technical fabric finishers",
+  "customers": "Independent commission textile dye houses operating 10 to 60 dye vats that finish small-batch technical fabrics such as ripstop nylon, Cordura, and merino blends for boutique outdoor apparel brands",
+  "business_model": "Per-dyed-kilogram throughput fee with unlimited zero-cost operator tablet seats, paired with an automated re-dye SLA rebate credit whenever a software-adjusted recipe yields a batch exceeding delta-E 1.2",
+  "stack": [
+    "OCaml 5.1 (Dream, Caqti)",
+    "PostgreSQL 16 (TimescaleDB)",
+    "Python 3.11 (NumPy, SciPy)",
+    "TypeScript (Preact, wa-sqlite)",
+    "Modbus TCP / OPC-UA",
+    "Tailscale + systemd on bare-metal plant NUC"
+  ],
+  "architecture": "Each dye house runs an on-premise Intel NUC hosting a monolithic OCaml 5 Dream API server, a local PostgreSQL 16 database with TimescaleDB for vat temperature and pressure curves, and a Python Kubelka-Munk solver sidecar communicating over Unix sockets, while syncing anonymized batch billing summaries nightly to an AWS aggregator",
+  "internal_names": [
+    "kier_oracle",
+    "crock_vault",
+    "jet_spindle",
+    "shade_triage",
+    "greige_intake",
+    "re_dye_ledger"
+  ],
+  "data_model": "Core tables include greige_rolls (incoming raw fabric lots with yardage and moisture regain), dye_batches (greige rolls assigned to a specific jet vat and shade standard), bath_recipes (gram-per-liter dye and auxiliary chemical formulas), spectro_readings (L*a*b* and delta-E measurements from X-Rite spectrophotometers), and mrsl_cert_lots (ZDHC chemical drum lot certificates)",
+  "roadmap": [
+    "Automated water-hardness titration feed from inline Hach probes to dynamically adjust sequestering agent dosing in bath_recipes",
+    "Direct EDI-856 ASN integration with three boutique outdoor apparel brands so finished roll packouts auto-trigger customer ERP receipts",
+    "Multi-plant shade-memory transfer that maps a proven recipe from an atmospheric beck vat at one mill to a high-temperature jet vat at a sister mill"
+  ],
+  "pain_points": [
+    "Wet-floor operators wearing nitrile gloves frequently trigger accidental double-taps on the wa-sqlite tablet UI, causing duplicate chemical dispense events before background sync reconciles",
+    "Spectrophotometer USB-serial drivers on Windows 10 QC workstations randomly drop D65 illuminant metadata, forcing manual re-scans in shade_triage",
+    "The Python Kubelka-Munk solver times out on four-color heather melange blends when optical brighteners fluoresce under UV light"
+  ],
+  "unusual_choices": [
+    "Pairing an OCaml 5 Dream backend with a local-first wa-sqlite WebAssembly frontend for steamy, intermittent-Wi-Fi dye bays and a Python NumPy sidecar for colorant physics",
+    "Charging per dyed kilogram with an automated SLA rebate credit if the software's own recipe adjustment misses the delta-E 1.2 color tolerance"
+  ],
+  "modules": [
+    "src/kier_flux/jet_spindle.ml",
+    "src/kier_flux/re_dye_ledger.ml",
+    "src/kier_flux/crock_vault.ml",
+    "solver/kier_oracle/kubelka_munk.py",
+    "ui/floor_tablet/src/shade_triage.ts",
+    "db/schema.sql"
+  ]
+}

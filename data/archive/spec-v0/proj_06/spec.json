@@ -1,0 +1,47 @@
+{
+  "project_id": "proj_06",
+  "company_name": "PomeGrid Systems",
+  "domain": "Controlled-atmosphere (CA) cold-storage room seal-decay modeling, ethylene and CO2 scrubber telemetry, and grower packout grade-out settlement for independent Pacific Northwest apple and pear packinghouses.",
+  "customers": "34 independent family-owned and cooperative apple, pear, and cherry packinghouses across the Yakima, Wenatchee, and Hood River valleys operating 6 to 40 CA storage rooms each.",
+  "business_model": "Annual SaaS subscription priced at $1.40 per 900-lb bin of licensed CA storage capacity, plus a 0.15% clearing fee when packinghouses disburse automated ACH grower packout settlements through the platform.",
+  "stack": [
+    "Elixir / Phoenix LiveView",
+    "Zig",
+    "PostgreSQL + TimescaleDB",
+    "DuckDB",
+    "Svelte 5"
+  ],
+  "architecture": "A Phoenix umbrella monolith deployed on bare-metal Hetzner US-West servers communicates over WireGuard tunnels with Zig edge daemons on BeagleBone Black gateways in each packinghouse compressor room, buffering Modbus and BACnet sensor frames in local SQLite during rural WAN outages.",
+  "internal_names": [
+    "ca_seal_watcher",
+    "scrubber_cadence",
+    "bin_lot_ledger",
+    "gala_brix_oracle",
+    "gateway_ziggurat",
+    "packout_splitter"
+  ],
+  "data_model": "A PostgreSQL and TimescaleDB schema centered on ca_rooms, orchard_lots, bin_lot_ledger, telemetry_frames (a hypertable partitioned into 7-day chunks), seal_decay_tests, and grower_settlement_runs, where every forklift bin movement appends an immutable ledger entry before updating room inventory.",
+  "roadmap": [
+    "Automated USDA and WSDA phytosanitary cold-treatment audit packet generation for export containers bound for Taiwan and India.",
+    "Direct ingestion of optical sorter defect-camera CSV streams from Compac and Aweta packing lines into packout_splitter to replace manual grade-out entry.",
+    "Predictive ammonia-evaporator defrost scheduling aligned with off-peak Grant County PUD hydroelectric tariff windows."
+  ],
+  "pain_points": [
+    "BeagleBone Black eMMC flash storage is wearing out prematurely at 11 packinghouses due to high-frequency SQLite WAL writes during prolonged rural DSL outages.",
+    "TimescaleDB continuous aggregates on telemetry_frames stall during the October harvest peak when 180,000 bins are loaded within three weeks and O2 pull-down runs concurrently.",
+    "Growers dispute packout_splitter cull-weight deductions when apples lose 2 to 4 percent moisture weight over nine months in CA storage, requiring custom shrink-allocation rules per cooperative."
+  ],
+  "unusual_choices": [
+    "Deploying a custom Zig daemon on aging BeagleBone Black boards over WireGuard instead of containerized cloud IoT agents to survive multi-day fiber cuts in eastern Washington.",
+    "Combining Phoenix LiveView for packinghouse superintendents with a separate offline-first Svelte 5 PWA tailored for forklift operators wearing freezer gloves.",
+    "Pricing per physical 900-lb bin of storage capacity plus a micro-fee on grower ACH settlements rather than per-seat licensing due to high seasonal workforce turnover."
+  ],
+  "modules": [
+    "apps/core/lib/pome_grid/ca_seal_watcher.ex",
+    "apps/core/lib/pome_grid/packout_splitter.ex",
+    "apps/telemetry/lib/pome_grid/scrubber_cadence.ex",
+    "edge/gateway_ziggurat/src/modbus_poller.zig",
+    "apps/scanner_pwa/src/lib/bin_lot_sync.svelte.ts",
+    "priv/repo/schema.sql"
+  ]
+}

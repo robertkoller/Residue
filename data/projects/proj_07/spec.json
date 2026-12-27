@@ -1,0 +1,46 @@
+{
+  "project_id": "proj_07",
+  "company_name": "Kinsward",
+  "domain": "Court-appointed guardianship and conservatorship accounting, surety bond tracking, and ward-asset inventory software for elder law and probate firms",
+  "customers": "Solo elder law attorneys, boutique probate practices, and county public guardian offices managing court-supervised estates for incapacitated adults",
+  "business_model": "Law firms pay a monthly fee per active ward estate that is billed back to the estate as an administrative expense, plus a flat fee per generated annual court accounting packet",
+  "stack": [
+    "Ruby on Rails 7.2",
+    "PostgreSQL",
+    "Hotwire / Turbo",
+    "Sidekiq",
+    "Redis",
+    "LibreOffice headless"
+  ],
+  "architecture": "Monolithic Rails application with Sidekiq background workers for bank-statement CSV normalization and a local LibreOffice headless worker that populates state-specific ODT court-form templates into PDFs",
+  "internal_names": [
+    "ward_ledger",
+    "bond_sentinel",
+    "court_packet_renderer_job",
+    "restricted_account_guard",
+    "fiduciary_calendar",
+    "heir_notice_queue"
+  ],
+  "data_model": "Core tables for firms, attorneys, wards, conservatorships, surety_bonds, ward_assets, ledger_entries, court_deadlines, and accounting_packets, with double-entry ledger_entries scoped to each conservatorship",
+  "roadmap": [
+    "Automated Plaid read-only bank feed reconciliation to replace manual CSV uploads for ward checking accounts",
+    "Multi-state court form template pack for Florida and Texas annual guardianship plans",
+    "Read-only family portal where approved relatives can view redacted annual accounting summaries"
+  ],
+  "pain_points": [
+    "LibreOffice headless worker occasionally hangs on malformed ward receipt images embedded in ODT templates, stalling the Sidekiq PDF queue",
+    "County probate courts change local PDF form layouts mid-year without notice, breaking ODT template field mappings",
+    "Solo practitioners frequently miscategorize caregiver reimbursements versus ward personal allowances, requiring manual ledger reclassifications before court filing"
+  ],
+  "unusual_choices": [
+    "Uses LibreOffice headless with hand-authored ODT templates instead of HTML-to-PDF so generated filings match legacy county court forms",
+    "Bills per active ward estate rather than per attorney seat so firms can pass the software cost directly onto the estate accounting"
+  ],
+  "modules": [
+    "app/models/conservatorship.rb",
+    "app/services/ward_ledger/accounting_rollup.rb",
+    "app/jobs/court_packet_renderer_job.rb",
+    "app/services/bond_sentinel/coverage_checker.rb",
+    "app/controllers/ledger_entries_controller.rb"
+  ]
+}

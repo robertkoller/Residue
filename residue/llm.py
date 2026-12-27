@@ -101,6 +101,11 @@ ANTHROPIC_PRICES: dict[str, tuple[float, float]] = {
     "claude-haiku-5-5": (0.10, 0.50),
 }
 HAIKU_LONG_PROMPT_PRICES = (0.50, 2.50)
+# Fitted from AI Studio billing on 2026-12-08, not a published price: $1.64 for 134k in and 167k out, then $0.46 for 106k in and 40k out.
+# Output includes thinking tokens
+GEMINI_PRICES: dict[str, tuple[float, float]] = {
+    "gemini-4-hydrogen": (0.90, 9.00),
+}
 HAIKU_LONG_PROMPT_THRESHOLD = 100_000
 
 # Claude models that accept the server-side refusal fallback
@@ -118,12 +123,26 @@ def split_model_spec(spec: str) -> tuple[str, str]:
 def estimate_cost(provider: str, model_name: str, input_tokens: int, output_tokens: int) -> float | None:
     if provider == "ollama":
         return 0.0
+    if provider == "gemini" and model_name in GEMINI_PRICES:
+        input_price, output_price = GEMINI_PRICES[model_name]
+        return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
     if provider != "anthropic" or model_name not in ANTHROPIC_PRICES:
         return None
     input_price, output_price = ANTHROPIC_PRICES[model_name]
     if model_name == "claude-haiku-5-5" and input_tokens > HAIKU_LONG_PROMPT_THRESHOLD:
         input_price, output_price = HAIKU_LONG_PROMPT_PRICES
     return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
+
+
+# The SDKs send through httpx or httpx2 depending on version, and their timeouts are separate classes
+def transport_error_types() -> tuple[type[Exception], ...]:
+    transport_errors: list[type[Exception]] = [httpx.TransportError]
+    try:
+        import httpx2
+        transport_errors.append(httpx2.TransportError)
+    except ImportError:
+        pass
+    return tuple(transport_errors)
 
 
 class AnthropicProvider:
@@ -133,6 +152,8 @@ class AnthropicProvider:
         self.anthropic = anthropic
         self.client = anthropic.Anthropic(max_retries=max_retries)
         self.refusal_fallback = refusal_fallback
+        self.max_retries = max_retries
+        self.transport_errors = transport_error_types() + (anthropic.APIConnectionError,)
 
     def complete(self, model_name: str, request: LLMRequest) -> ProviderResponse:
         output_config: dict[str, Any] = {}
@@ -155,6 +176,17 @@ class AnthropicProvider:
         if output_config:
             parameters["output_config"] = output_config
 
+        # A stream that stalls mid-response raises the raw transport error, which the SDK's own retries don't cover
+        for attempt in range(self.max_retries + 1):
+            try:
+                return self.stream_once(model_name, request, parameters)
+            except self.transport_errors:
+                if attempt == self.max_retries:
+                    raise
+                time.sleep(2 ** attempt)
+        raise AssertionError("unreachable")
+
+    def stream_once(self, model_name: str, request: LLMRequest, parameters: dict[str, Any]) -> ProviderResponse:
         # Streaming keeps long adversary calls clear of HTTP timeouts
         if self.refusal_fallback and model_name.startswith(FALLBACK_MODEL_PREFIXES):
             stream_context = self.client.beta.messages.stream(
@@ -194,6 +226,10 @@ class AnthropicProvider:
         )
 
 
+# Gemini has no max level, so max maps to its highest
+GEMINI_THINKING_LEVELS = {"low": "LOW", "medium": "MEDIUM", "high": "HIGH", "xhigh": "XHIGH", "max": "XHIGH"}
+
+
 class GeminiProvider:
     RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
@@ -207,14 +243,7 @@ class GeminiProvider:
         self.client = genai.Client(http_options=types.HttpOptions(timeout=600_000))
         self.types = types
         self.errors = errors
-        # The SDK sends through httpx or httpx2 depending on version, and their timeouts are separate classes
-        transport_errors: list[type[Exception]] = [httpx.TransportError]
-        try:
-            import httpx2
-            transport_errors.append(httpx2.TransportError)
-        except ImportError:
-            pass
-        self.transport_errors = tuple(transport_errors)
+        self.transport_errors = transport_error_types()
         self.max_retries = max_retries
 
     def list_models(self) -> list[str]:
@@ -235,6 +264,8 @@ class GeminiProvider:
             max_output_tokens=request.max_tokens,
             response_mime_type="application/json" if request.schema_ else None,
             response_json_schema=request.schema_,
+            # Thinking was most of each generator call's output and cost, so effort caps it
+            thinking_config=types.ThinkingConfig(thinking_level=GEMINI_THINKING_LEVELS[request.effort]) if request.effort else None,
         )
 
         for attempt in range(self.max_retries + 1):
@@ -358,12 +389,20 @@ class UsageLog:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.path = path
         self.lock = threading.Lock()
-        self.total_spent = 0.0
+        self.spent_by_provider: dict[str, float] = {}
         if path.exists():
             for line in path.read_text().splitlines():
                 entry = json.loads(line)
                 if not entry["cached"] and entry["cost_usd"]:
-                    self.total_spent += entry["cost_usd"]
+                    self.add_spend(entry["model"], entry["cost_usd"])
+
+    def add_spend(self, model: str, cost: float) -> None:
+        provider_name = split_model_spec(model)[0]
+        self.spent_by_provider[provider_name] = self.spent_by_provider.get(provider_name, 0.0) + cost
+
+    @property
+    def total_spent(self) -> float:
+        return sum(self.spent_by_provider.values())
 
     def record(self, result: LLMResult, tag: str | None) -> None:
         entry = {
@@ -379,7 +418,7 @@ class UsageLog:
         with self.lock, open(self.path, "a") as file:
             file.write(json.dumps(entry) + "\n")
             if entry["cost_usd"]:
-                self.total_spent += entry["cost_usd"]
+                self.add_spend(entry["model"], entry["cost_usd"])
 
 
 class LLMClient:
@@ -415,11 +454,13 @@ class LLMClient:
 
         provider_name, model_name = split_model_spec(request.model)
         # Checked before each paid call, so the overshoot is at most one call
-        budget = self.configuration.llm.budget_usd
-        if provider_name != "ollama" and budget is not None and self.usage.total_spent >= budget:
-            raise BudgetExceeded(
-                f"Spent ${self.usage.total_spent:.2f} of the ${budget:.2f} budget. Raise llm.budget_usd to continue"
-            )
+        # Gemini runs on Google credits, so it has its own budget apart from the Anthropic one
+        if provider_name == "gemini":
+            budget, spent, setting = self.configuration.llm.gemini_budget_usd, self.usage.spent_by_provider.get("gemini", 0.0), "gemini_budget_usd"
+        else:
+            budget, spent, setting = self.configuration.llm.budget_usd, self.usage.spent_by_provider.get("anthropic", 0.0), "budget_usd"
+        if provider_name != "ollama" and budget is not None and spent >= budget:
+            raise BudgetExceeded(f"Spent ${spent:.2f} of the ${budget:.2f} {provider_name} budget. Raise llm.{setting} to continue")
         try:
             response = self.provider(provider_name).complete(model_name, request)
         except PaidFailure as error:

@@ -1,0 +1,71 @@
+name: PomeGrid CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  elixir-umbrella:
+    runs-on: ubuntu-24.04
+    services:
+      timescaledb:
+        image: timescale/timescaledb:2.14.2-pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pome_grid_test
+        ports:
+          - 5432:5432
+        options: >- 
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.17.2"
+          otp-version: "27.0"
+      - name: Restore Mix deps
+        uses: actions/cache@v4
+        with:
+          path: |
+            deps
+            _build
+          key: ${{ runner.os }}-mix-${{ hashFiles('**/mix.lock') }}
+      - run: mix deps.get
+      - run: mix compile --warnings-as-errors
+      - run: psql postgres://postgres:postgres@localhost:5432/pome_grid_test -f priv/repo/schema.sql
+      - run: mix test
+        env:
+          MIX_ENV: test
+
+  gateway-ziggurat:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.13.0
+      - name: Run Zig unit tests
+        working-directory: edge/gateway_ziggurat
+        run: zig test src/modbus_poller.zig
+      - name: Cross-compile for BeagleBone Black (ARMv7)
+        working-directory: edge/gateway_ziggurat
+        run: zig build-exe src/modbus_poller.zig -target arm-linux-musleabihf -O ReleaseSafe
+
+  scanner-pwa:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/scanner_pwa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build

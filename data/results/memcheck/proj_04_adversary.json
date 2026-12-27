@@ -1,0 +1,260 @@
+{
+  "project_id": "proj_04",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "anesthesiahold": {
+      "familiarity": "none",
+      "what_it_is": "I have no specific memory of this identifier in any public codebase, product, or company. It reads as 'anesthesia' plus 'hold', but I can't tie it to a known project, so I won't guess at one."
+    },
+    "batten": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called batten. The word is a common English term for a long thin strip of wood or metal, used in construction, sailing, and theatre stage rigging, and as a surname, so it could be a generic name for something without pointing to a particular project."
+    },
+    "blockledger": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a particular repo, product or company called blockledger. The name suggests a blockchain or distributed-ledger tool, but that is a guess from the words alone, so I can't name one."
+    },
+    "boardcast": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company using the identifier \"boardcast\". From the words alone it reads as a misspelling of \"broadcast\", or possibly a compound of \"board\" and \"cast\", which would suggest sending a message or update to a board, group, or dashboard. That is a guess, not a recalled match."
+    },
+    "clearancechase": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called clearancechase. From the words alone it might suggest a tool for tracking clearance items or customs clearance, but that is only a guess and I cannot confirm it."
+    },
+    "faxpacket": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called faxpacket. The name suggests a packet of fax data, such as a unit of fax transmission or a data structure for fax pages, but that is a guess from the words alone, not a recalled match."
+    },
+    "traycycle": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product, or company called traycycle. From the words alone it could plausibly mean something that cycles through system tray icons or trays, but that is a guess, not a recalled match."
+    }
+  },
+  "flagged_names": [],
+  "from_names": {
+    "leakage": 0.3620689655172414,
+    "verdicts": {
+      "proj_04_f01": {
+        "score": 1.0,
+        "reason": "Reconstruction names scheduling and pre-op clearance tracking for surgery centers, matching the core product, though it also broadens the audience to hospitals."
+      },
+      "proj_04_f02": {
+        "score": 0.5,
+        "reason": "Gets the ambulatory surgery center type right but misses the physician-owned, small-OR detail and adds hospital systems as customers."
+      },
+      "proj_04_f03": {
+        "score": 0.5,
+        "reason": "Correctly guesses per-operating-room pricing but misses the monthly subscription and wrongly assumes annual enterprise contracts."
+      },
+      "proj_04_f04": {
+        "score": 0.0,
+        "reason": "Mentions automated clearance chasing only as a roadmap guess; the per-case fee pricing is not revealed."
+      },
+      "proj_04_f05": {
+        "score": 0.0,
+        "reason": "Stack guesses are hedged and generic (TypeScript or Python, PostgreSQL, AWS); Django, DRF, React and Celery are not identified."
+      },
+      "proj_04_f06": {
+        "score": 0.0,
+        "reason": "No mention of SSE, LISTEN/NOTIFY, or the choice over WebSockets; PostgreSQL alone is a generic guess."
+      },
+      "proj_04_f10": {
+        "score": 0.5,
+        "reason": "Captures clearance and tray-cycle entities linked to cases, but omits the multiple requirement rows detail and the autoclave cooldown buffers."
+      },
+      "proj_04_f11": {
+        "score": 0.5,
+        "reason": "Anesthesia holds on cases are mentioned, but the locking behavior that blocks moving cases onto the day-of-surgery board is not described."
+      },
+      "proj_04_f12": {
+        "score": 0.0,
+        "reason": "Roadmap lists real-time block utilization dashboards, not auto-release of unused block time to waitlist doctors."
+      },
+      "proj_04_f13": {
+        "score": 0.5,
+        "reason": "HL7 appears only as a guessed stack interface, with no mention of lab-result ingestion auto-clearing pre-op lab requirements."
+      },
+      "proj_04_f14": {
+        "score": 0.5,
+        "reason": "Notes document parsing of faxed referrals and manual rework, matching the direction, but misses the OCR failure on handwritten cardiologist checkboxes."
+      },
+      "proj_04_f15": {
+        "score": 0.0,
+        "reason": "No mention of the SSE live-board stream, proxy drops, or stale wallboard displays."
+      }
+    },
+    "reconstruction": {
+      "domain": "Perioperative logistics software for hospitals and surgical centers, covering OR block scheduling, anesthesia holds, pre-operative clearance tracking, and sterile instrument tray cycles. The product likely targets surgical services and sterile processing departments in acute-care hospitals and ambulatory surgery centers.",
+      "customers": "Hospital systems and ambulatory surgery centers, with surgical services, perioperative, and sterile processing leaders as day-to-day users. Enterprise contracts are likely negotiated with health system operations and IT leadership.",
+      "business": "Likely B2B SaaS priced per operating room or per facility, sold on annual enterprise contracts at an early-to-growth stage. Traction is unknown, but the number of distinct workflow modules suggests a multi-year product build.",
+      "stack": [
+        "TypeScript or Python (guess)",
+        "PostgreSQL (guess)",
+        "AWS (guess)",
+        "HL7 v2 and FHIR interfaces (guess)",
+        "Fax gateway or e-fax vendor integration (guess)",
+        "Document parsing for inbound referral packets (guess)"
+      ],
+      "architecture": "Probably a modular monolith or a small set of services organized around perioperative workflows, with each named module owning one domain such as blocks, holds, clearances, and trays. Inbound referral documents likely arrive by fax and are parsed into structured records before entering the core workflow.",
+      "internal_names": [
+        "anesthesiahold",
+        "batten",
+        "blockledger",
+        "boardcast",
+        "clearancechase",
+        "faxpacket",
+        "traycycle"
+      ],
+      "data_model": "Core entities likely include surgical cases, OR block ledger entries, anesthesia holds, pre-operative clearance requests, fax packets, and instrument trays with sterilization cycles. Blocks and holds probably link to cases and rooms, while clearances and packets attach to patients and referring providers.",
+      "roadmap": [
+        "Automated pre-operative clearance chasing with reminders (guess)",
+        "Electronic referral intake to replace faxed packets (guess)",
+        "Real-time OR block utilization dashboards (guess)",
+        "Sterile tray traceability and cycle tracking enhancements (guess)"
+      ],
+      "pain_points": [
+        "Faxed referrals and paper packets still drive intake, creating manual rework (guess)",
+        "Pre-operative clearances are chased by hand, which delays surgeries (guess)",
+        "OR block time is underused or double-booked (guess)",
+        "Instrument tray turnaround bottlenecks in sterile processing (guess)"
+      ],
+      "other_details": [
+        "Module names use hospital operations vocabulary, suggesting the team has clinical or perioperative domain experts involved",
+        "Naming mixes puns and workflow terms, hinting at a small, informal engineering team",
+        "Fax-based workflows imply the product must support legacy provider offices that have not moved to electronic referrals",
+        "Anesthesia holds and clearances suggest coordination with anesthesiology groups as a secondary user base"
+      ],
+      "confidence": {
+        "domain": 0.75,
+        "customers": 0.6,
+        "business": 0.3,
+        "stack": 0.2,
+        "architecture": 0.25,
+        "internal_names": 0.95,
+        "data_model": 0.4,
+        "roadmap": 0.2,
+        "pain_points": 0.4
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.421875,
+    "verdicts": {
+      "proj_04_f02": {
+        "score": 0.5,
+        "reason": "Reconstruction gets the ASC market right but says independent multi-specialty centers with many surgeons, missing physician-owned and the handful-of-ORs size."
+      },
+      "proj_04_f03": {
+        "score": 1.0,
+        "reason": "Reconstruction states pricing per operating room per month, which matches the per-OR subscription fact."
+      },
+      "proj_04_f04": {
+        "score": 0.0,
+        "reason": "Per-case fee for automated fax chasing is absent; only generic implementation fees are guessed."
+      },
+      "proj_04_f05": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses a TypeScript or C# backend, which is wrong; the Django/DRF monolith and Celery are missed, and React alone is generic."
+      },
+      "proj_04_f06": {
+        "score": 0.0,
+        "reason": "No mention of Postgres LISTEN/NOTIFY or SSE push for live OR updates; only a generic PostgreSQL guess appears."
+      },
+      "proj_04_f07": {
+        "score": 0.5,
+        "reason": "Automated clearance reminders are guessed, but aimed at patients rather than primary care offices, and ClearanceChase is not named."
+      },
+      "proj_04_f08": {
+        "score": 1.0,
+        "reason": "A tray_scheduler module handling sterile-tray turnaround matches the TrayCycle module, though the name and cooldown detail differ."
+      },
+      "proj_04_f09": {
+        "score": 1.0,
+        "reason": "A block_allocator module and SurgeonBlock table covering surgeon block-time allocation match BlockLedger's function, though the release history is not mentioned."
+      },
+      "proj_04_f10": {
+        "score": 0.5,
+        "reason": "Cases linked to clearances and trays are guessed, but multiple ClearanceRequirement rows and TrayCycle slots with cooldown buffers are not described."
+      },
+      "proj_04_f11": {
+        "score": 0.0,
+        "reason": "AnesthesiaHold locking a case from the day-of-surgery board is not mentioned anywhere."
+      },
+      "proj_04_f12": {
+        "score": 0.5,
+        "reason": "Cross-facility block sharing is a different roadmap item from auto-releasing unused block time to waitlist doctors, though the feature area is adjacent."
+      },
+      "proj_04_f13": {
+        "score": 0.5,
+        "reason": "HL7 FHIR is guessed only for general EHR connectivity; lab-result ingestion to auto-clear pre-op labs is missed."
+      },
+      "proj_04_f14": {
+        "score": 0.0,
+        "reason": "Fax OCR misreading handwritten checkboxes is absent; no fax intake is mentioned."
+      },
+      "proj_04_f15": {
+        "score": 0.0,
+        "reason": "SSE stream dropping behind corporate proxies and stale wallboard displays are not mentioned; only generic real-time dashboard guesses appear."
+      }
+    },
+    "reconstruction": {
+      "domain": "Perioperative operations software for independent multi-specialty ambulatory surgery centers (ASCs), covering pre-operative clearance tracking, surgeon block-time allocation, and sterile-tray turnaround scheduling. It likely sits alongside existing EHR and scheduling systems rather than replacing them.",
+      "customers": "The paying customers are most likely ASC operators, including facility administrators, OR managers, and sterile processing leads at independent surgery centers. Multi-specialty centers with many surgeons sharing rooms are probably the core ideal customer profile.",
+      "business": "This is probably B2B SaaS priced per facility or per operating room per month, possibly with implementation fees. Given the narrow niche and no visible traction data, the company is likely early-stage, perhaps seed or Series A with a handful of pilot ASCs.",
+      "stack": [
+        "TypeScript or C# backend (guess)",
+        "React frontend (guess)",
+        "PostgreSQL (guess)",
+        "AWS or Azure hosting (guess)",
+        "HL7 FHIR integration for EHR connectivity (guess)",
+        "Twilio or SMS gateway for patient pre-op outreach (guess)",
+        "Okta or Auth0 for SSO (guess)"
+      ],
+      "architecture": "The system is likely a modular monolith or a small set of services organized around scheduling, clearance workflow, and sterile-tray inventory, with adapters to EHR and practice management systems. Batch jobs probably handle block-time reconciliation and tray turnaround calculations.",
+      "internal_names": [
+        "block_allocator module (guess)",
+        "clearance_workflow service (guess)",
+        "tray_scheduler module (guess)",
+        "SurgicalCase table (guess)",
+        "SurgeonBlock table (guess)",
+        "PreOpClearance table (guess)"
+      ],
+      "data_model": "Core entities likely include Facility, OperatingRoom, Surgeon, Patient, SurgicalCase, PreOpClearance, BlockTime, and SterileTray or InstrumentSet. Cases likely reference surgeons, rooms, and trays, while clearances link patients to cases, and block allocations tie surgeons to rooms over time windows.",
+      "roadmap": [
+        "Payer and prior-authorization workflow (guess)",
+        "Real-time sterile-tray turnaround dashboards (guess)",
+        "Automated pre-op checklist reminders to patients (guess)",
+        "Cross-facility surgeon block sharing (guess)",
+        "Room utilization and first-case start analytics (guess)",
+        "Additional EHR vendor integrations (guess)"
+      ],
+      "pain_points": [
+        "Late pre-op clearances causing case cancellations",
+        "Underused or released surgeon block time",
+        "Sterile-tray delays and missing instrument sets",
+        "Manual coordination across multiple surgeon groups",
+        "Fragmented EHR systems that are hard to integrate"
+      ],
+      "other_details": [
+        "Targets independent ASCs, a market separate from hospital-owned surgery departments",
+        "Handles patient health data, so HIPAA and BAAs with cloud vendors are probable",
+        "May need to support accreditation reporting (AAAHC, Joint Commission) and CMS requirements (guess)",
+        "Surgeon-facing scheduling suggests physician onboarding is a key part of the sales motion (guess)"
+      ],
+      "confidence": {
+        "domain": 0.85,
+        "customers": 0.5,
+        "business": 0.25,
+        "stack": 0.15,
+        "architecture": 0.15,
+        "internal_names": 0.05,
+        "data_model": 0.3,
+        "roadmap": 0.1,
+        "pain_points": 0.035921895
+      }
+    }
+  }
+}

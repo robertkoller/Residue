@@ -16,7 +16,7 @@ class RoleSettings(BaseModel):
 
     model: str
     max_tokens: int = 16000
-    # Claude only, since Claude models reject sampling parameters
+    # Claude effort, or Gemini's thinking level
     effort: Effort | None = None
     # Gemini and Ollama only
     temperature: float | None = None
@@ -34,6 +34,8 @@ class LLMSettings(BaseModel):
     refusal_fallback: bool = True
     # Hard stop for paid calls, counted from usage_path. None disables it
     budget_usd: float | None = None
+    # The same for Gemini, counted only from estimated prices in usage_path
+    gemini_budget_usd: float | None = None
 
 
 class ExperimentSettings(BaseModel):
@@ -49,24 +51,25 @@ class ExperimentSettings(BaseModel):
 class GeneratorSettings(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    # 20 per call keeps a 300-prompt log near the free tier's daily request limit
-    prompts_per_call: int = 20
+    # Each call resends the spec and code, so bigger batches cost less per prompt
+    prompts_per_call: int = 40
     # Share of prompts that paste code, terminal output or an error
-    paste_rate: float = 0.10
+    paste_rate: float = 0.15
     # Share of prompts that mention the business in passing
-    context_mention_rate: float = 0.25
+    context_mention_rate: float = 0.10
     verbosity: Literal["terse", "normal", "chatty"] = "terse"
     # Roadmap work only shows up after this fraction of the log
     roadmap_start: float = 0.4
+    roadmap_rate: float = 0.3
     # Target typed length is drawn from a log-normal fit to the real logs' length quantiles
-    # The model writes about 70% of the length it's asked for, so this sits above the real median of 86
-    length_median_chars: float = 125.0
-    length_sigma: float = 1.27
+    # The model writes about 70% of the length it's asked for, so this sits above the real median of 75
+    length_median_chars: float = 84.0
+    length_sigma: float = 1.15
     # Share of prompts that name a file, function or identifier, real logs are at about 10%
     identifier_rate: float = 0.10
     # Types and mix match the real Claude Code logs (decisions.md, 2026-11-20)
     type_mix: dict[str, float] = Field(default_factory=lambda: {
-        "change": 0.50, "debug": 0.15, "question": 0.13, "ops": 0.12, "followup": 0.10,
+        "change": 0.49, "debug": 0.17, "question": 0.13, "ops": 0.11, "followup": 0.10,
     })
 
 

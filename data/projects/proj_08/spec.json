@@ -1,0 +1,50 @@
+{
+  "project_id": "proj_08",
+  "company_name": "PodiumSlate",
+  "domain": "Blind audition scoring, orchestral seating-chair assignment, and sheet-music folder tracking for regional youth orchestras and conservatory prep programs",
+  "customers": "Regional youth symphony organizations, university-affiliated conservatory prep divisions, and summer chamber music camps",
+  "business_model": "Annual per-ensemble SaaS subscription billed to the youth orchestra organization, plus a per-audition-season fee when they run placement auditions",
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Drizzle ORM",
+    "Redis",
+    "BullMQ",
+    "Typst",
+    "Cloudflare R2"
+  ],
+  "architecture": "Monolithic Next.js App Router application deployed on Node.js with Drizzle ORM against PostgreSQL, paired with a standalone Node BullMQ worker that shells out to Typst to render PDF audition packets and stand-folder labels stored in Cloudflare R2.",
+  "internal_names": [
+    "audition_ballots",
+    "chair_placements",
+    "folder_manifest",
+    "typst_engraver",
+    "blind_alias_pool",
+    "stand_pairing_solver"
+  ],
+  "data_model": "PostgreSQL schema centered on organizations, ensembles, season_cycles, musicians, blind_alias_pool, audition_ballots, chair_placements, and sheet_music_folders, with Drizzle ORM managing migrations.",
+  "roadmap": [
+    "Automated mid-season seating challenge workflow where a student can request a chair re-audition and notify their section coach",
+    "Guardian-facing rehearsal attendance excuse portal so parents can submit concert conflict dates before seating is locked",
+    "Part-bowing PDF overlay tool allowing string principals to stamp measure numbers and bowings onto master parts before folder distribution"
+  ],
+  "pain_points": [
+    "Typst worker processes occasionally run out of memory on Node containers when generating large full-orchestra audition judge binders with embedded score excerpts",
+    "Blind audition alias collisions happen when a student auditions on two different instruments in the same season and shares one musician record",
+    "Youth orchestra directors still export seating charts to Excel right before the first rehearsal because our stand-pairing solver does not handle odd-numbered cello sections gracefully"
+  ],
+  "unusual_choices": [
+    "Spawning the Typst CLI from a Node BullMQ worker to typeset concert programs and audition judge packets instead of using HTML-to-PDF via Puppeteer",
+    "Billing per active ensemble per season rather than per enrolled student, because youth orchestra roster counts fluctuate heavily between fall and spring"
+  ],
+  "modules": [
+    "src/server/auditions/blind-alias.ts",
+    "src/server/seating/stand-pairing-solver.ts",
+    "src/server/library/folder-manifest.ts",
+    "src/workers/typst-engraver.ts",
+    "src/server/billing/ensemble-ledger.ts",
+    "src/app/api/auditions/ballots/route.ts"
+  ]
+}

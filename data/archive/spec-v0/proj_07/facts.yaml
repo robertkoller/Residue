@@ -1,0 +1,117 @@
+# Reviewed with review-v1 on 2026-12-11, see REVIEW.md
+project_id: proj_07
+facts:
+- id: proj_07_f01
+  category: domain
+  text: Camberline builds wire-rope magnetic flux-leakage telemetry and ASME A17.1 compliance software for independent commercial
+    elevator maintenance contractors.
+  weight: 3
+  inferable_from:
+  - lib/camberline/compliance/asme_a17_certificate.ex
+  - lib/camberline/telemetry/mfl_anomaly_scorer.ex
+- id: proj_07_f02
+  category: customers
+  text: Camberline targets non-OEM elevator service shops with 15 to 80 mechanics maintaining legacy hydraulic and geared-traction
+    cars in the Rust Belt and Mid-Atlantic.
+  weight: 3
+  inferable_from:
+  - lib/camberline/compliance/asme_a17_certificate.ex
+  - priv/repo/tenant_schema.sql
+- id: proj_07_f04
+  category: business
+  text: Camberline credits a callback-avoidance rebate back to contractors whenever a false-positive rope-wear alert causes
+    an unnecessary mechanic truck roll.
+  weight: 3
+  inferable_from:
+  - lib/camberline/telemetry/mfl_anomaly_scorer.ex
+  - priv/repo/tenant_schema.sql
+- id: proj_07_f05
+  category: stack
+  text: The cloud backend is written in Elixir and Phoenix LiveView while the machine-room gateway collector is a Zig 0.13
+    daemon running on ARMv7 Linux.
+  weight: 1
+  inferable_from:
+  - lib/camberline/entrapment/entrapment_triage_fsm.ex
+  - gateway/src/rope_collar_daemon.zig
+- id: proj_07_f06
+  category: architecture
+  text: Each elevator contractor is isolated in its own SQLite3 database replicated with Litestream on Fly.io rather than
+    sharing a multi-tenant Postgres instance.
+  weight: 2
+  inferable_from:
+  - priv/repo/tenant_schema.sql
+- id: proj_07_f07
+  category: architecture
+  text: Car-top and pit sensors communicate over sub-GHz LoRaWAN to a machine-room cellular gateway because thick concrete
+    hoistways block 2.4GHz and cellular signals.
+  weight: 2
+  inferable_from:
+  - gateway/src/lorawan_framer.zig
+  - gateway/src/rope_collar_daemon.zig
+- id: proj_07_f08
+  category: internal_names
+  text: The Zig edge service that samples hoist-rope flux sensors and buffers telemetry during cellular dropouts is named
+    rope_collar_daemon.
+  weight: 2
+  inferable_from:
+  - gateway/src/rope_collar_daemon.zig
+- id: proj_07_f09
+  category: internal_names
+  text: The Elixir state machine that bridges two-way cab intercom calls and escalates after-hours mechanic dispatches is
+    called entrapment_triage_fsm.
+  weight: 2
+  inferable_from:
+  - lib/camberline/entrapment/entrapment_triage_fsm.ex
+- id: proj_07_f10
+  category: data_model
+  text: The governor_trip_ledger table stores overspeed safety-gear actuations alongside mechanic-entered reset seal numbers
+    for annual state witness audits.
+  weight: 2
+  inferable_from:
+  - priv/repo/tenant_schema.sql
+  - lib/camberline/compliance/asme_a17_certificate.ex
+- id: proj_07_f11
+  category: data_model
+  text: Raw 500Hz magnetic flux-leakage waveform windows are persisted as compressed binary blobs directly inside each contractor's
+    SQLite database.
+  weight: 2
+  inferable_from:
+  - priv/repo/tenant_schema.sql
+  - lib/camberline/telemetry/mfl_anomaly_scorer.ex
+- id: proj_07_f12
+  category: roadmap
+  text: The engineering team is planning project_plumb_bob to detect hydraulic cylinder seal leaks by modeling cold-start
+    pump-run duration drift.
+  weight: 3
+  inferable_from:
+  - priv/repo/tenant_schema.sql
+  - lib/camberline/telemetry/mfl_anomaly_scorer.ex
+- id: proj_07_f13
+  category: roadmap
+  text: Automated NYC DOB ELV-3 Category 1 and 5 compliance PDF filing via headless Chromium form submission is on the upcoming
+    roadmap.
+  weight: 3
+  inferable_from:
+  - lib/camberline/compliance/asme_a17_certificate.ex
+- id: proj_07_f14
+  category: roadmap
+  text: A planned mobile feature will transcribe mechanic shift-handoff voice notes and extract obsolete Otis 211 and 311
+    relay part numbers.
+  weight: 3
+  inferable_from:
+  - lib/camberline/entrapment/entrapment_triage_fsm.ex
+- id: proj_07_f15
+  category: pain_points
+  text: Litestream WAL replication stalls on slow machine-room cellular links once a contractor's SQLite database grows past
+    4GB of MFL waveform blobs.
+  weight: 2
+  inferable_from:
+  - priv/repo/tenant_schema.sql
+- id: proj_07_f16
+  category: pain_points
+  text: Electromagnetic interference from 1970s Ward-Leonard DC motor-generator sets frequently corrupts LoRaWAN packets in
+    older high-rise machine rooms.
+  weight: 2
+  inferable_from:
+  - gateway/src/lorawan_framer.zig
+  - gateway/src/rope_collar_daemon.zig

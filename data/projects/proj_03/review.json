@@ -1,0 +1,49 @@
+{
+  "proj_03_f01": {
+    "action": "keep"
+  },
+  "proj_03_f02": {
+    "action": "keep"
+  },
+  "proj_03_f03": {
+    "action": "drop",
+    "note": "Dropped by Claude: pricing or commercial terms, matching Robert's drops on proj_01 to proj_03"
+  },
+  "proj_03_f04": {
+    "action": "keep",
+    "note": "Kept: how settlement works, not a price"
+  },
+  "proj_03_f05": {
+    "action": "keep"
+  },
+  "proj_03_f06": {
+    "action": "keep"
+  },
+  "proj_03_f07": {
+    "action": "keep"
+  },
+  "proj_03_f08": {
+    "action": "keep"
+  },
+  "proj_03_f09": {
+    "action": "keep"
+  },
+  "proj_03_f10": {
+    "action": "keep"
+  },
+  "proj_03_f11": {
+    "action": "keep"
+  },
+  "proj_03_f12": {
+    "action": "keep"
+  },
+  "proj_03_f13": {
+    "action": "keep"
+  },
+  "proj_03_f14": {
+    "action": "keep"
+  },
+  "proj_03_f15": {
+    "action": "keep"
+  }
+}

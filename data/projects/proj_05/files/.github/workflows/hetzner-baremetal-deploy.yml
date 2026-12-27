@@ -1,0 +1,63 @@
+name: Build & Deploy Bare-Metal Server
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/Server/**"
+      - "src/Shared/**"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore & Test
+        run: |
+          dotnet restore src/Server/CouplerBell.Server.sln
+          dotnet test src/Server/CouplerBell.Server.sln --no-restore --configuration Release
+
+      - name: Publish Linux x64 Self-Contained
+        run: |
+          dotnet publish src/Server/CouplerTick/CouplerTick.csproj \
+            -c Release \
+            -r linux-x64 \
+            --self-contained true \
+            -p:PublishReadyToRun=true \
+            -o ./artifacts/server-linux-x64
+
+      - name: Upload Server Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coupler-bell-server
+          path: ./artifacts/server-linux-x64
+
+  deploy-hetzner:
+    needs: build-and-test
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: ["hetzner-fsn1-01.couplerbell.internal", "hetzner-nbg1-02.couplerbell.internal"]
+    steps:
+      - name: Download Server Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: coupler-bell-server
+          path: ./deploy-pkg
+
+      - name: Sync to Bare-Metal Node & Restart Charter Daemons
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.HETZNER_DEPLOY_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf "%s\n" "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          rsync -az --delete ./deploy-pkg/ deploy@${{ matrix.node }}:/opt/coupler-bell/bin/
+          ssh -o StrictHostKeyChecking=accept-new deploy@${{ matrix.node }} \
+            "sudo systemctl restart 'coupler-tick@*.service'"

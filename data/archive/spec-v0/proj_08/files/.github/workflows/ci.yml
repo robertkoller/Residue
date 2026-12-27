@@ -1,0 +1,62 @@
+name: KierFlux Plant Stack CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  ocaml-api:
+    runs-on: ubuntu-24.04
+    services:
+      timescaledb:
+        image: timescale/timescaledb:latest-pg16
+        env:
+          POSTGRES_USER: kierflux
+          POSTGRES_PASSWORD: devpassword
+          POSTGRES_DB: kierflux_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply PostgreSQL + TimescaleDB schema
+        run: |
+          PGPASSWORD=devpassword psql -h localhost -U kierflux -d kierflux_test -f db/schema.sql
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 5.1.x
+      - name: Install opam deps and build
+        run: |
+          opam install . --deps-only --with-test -y
+          opam exec -- dune build
+          opam exec -- dune runtest
+
+  python-oracle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test Kubelka-Munk solver
+        run: |
+          pip install numpy scipy pytest
+          pytest solver/kier_oracle
+
+  floor-tablet-ui:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Typecheck Preact + wa-sqlite UI
+        working-directory: ui/floor_tablet
+        run: |
+          npm ci
+          npx tsc --noEmit

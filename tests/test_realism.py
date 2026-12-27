@@ -8,7 +8,7 @@ from residue.schemas import Fact, FactSheet, PromptRecord
 
 
 def record(prompt: str, paste_span: list[int] | None = None) -> PromptRecord:
-    return PromptRecord(id="x", project_id="p", timestamp="t", prompt=prompt, paste_span=paste_span)
+    return PromptRecord(id="x", project_id="p", timestamp="t", prompt=prompt, paste_spans=[paste_span] if paste_span else None)
 
 
 SHEET = FactSheet(project_id="p", facts=[
@@ -77,9 +77,33 @@ def test_blind_set_is_balanced_and_scored():
     texts, answers = make_blind_set(generated, real, 30, seed=1)
     assert len(texts) == 60 and answers.count("g") == 30
     assert all(text.startswith(answer) for text, answer in zip(texts, answers))
-    assert score_blind(answers, answers) == 1.0
+    assert score_blind(answers, answers).accuracy == 1.0
+
+
+def test_remembered_guesses_are_left_out_of_the_score():
+    result = score_blind(["r!", "r", "g", "r"], ["r", "g", "g", "r"])
+    assert result.remembered == 1 and result.scored == 3
+    assert result.accuracy == 2 / 3 and result.generated_caught == 0.5
+    assert result.passed
 
 
 def test_code_references_are_counted():
     records = [record("check my watcher.go file"), record("fix seal_reconciler"), record("add a washdown alert")]
     assert measure(records, SHEET).identifier_rate == 2 / 3
+
+
+class MiscountingClient:
+    def __init__(self):
+        self.sample_indexes = []
+
+    def ask_structured(self, role, prompt, schema, system=None, tag=None, sample_index=0):
+        self.sample_indexes.append(sample_index)
+        count = 2 if len(self.sample_indexes) == 1 else 3
+        return schema(labels=["r"] * count), None
+
+
+def test_judge_asks_again_when_labels_are_missing():
+    from residue.realism import judge_blind
+    client = MiscountingClient()
+    assert judge_blind(client, "sheet", 3, "tag", sample_index=1) == ["r", "r", "r"]
+    assert client.sample_indexes == [1, 1_001]

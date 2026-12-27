@@ -1,0 +1,92 @@
+# Reviewed with review-v1 on 2026-12-11, see REVIEW.md
+project_id: proj_08
+facts:
+- id: proj_08_f01
+  category: domain
+  text: Our software manages blind audition scoring, chair seating, and sheet-music folder tracking for youth ensembles.
+  weight: 3
+  inferable_from:
+  - src/server/auditions/blind-alias.ts
+  - src/server/seating/stand-pairing-solver.ts
+  - src/server/library/folder-manifest.ts
+- id: proj_08_f02
+  category: customers
+  text: Regional youth orchestras and conservatory prep programs are our primary paying organizations.
+  weight: 3
+  inferable_from:
+  - schema.sql
+  - src/server/billing/ensemble-ledger.ts
+- id: proj_08_f03
+  category: customers
+  text: Music directors and librarians use the seating and folder tools, while judges only see anonymized audition screens.
+  weight: 3
+  inferable_from:
+  - src/server/auditions/blind-alias.ts
+  - src/app/api/auditions/ballots/route.ts
+- id: proj_08_f06
+  category: stack
+  text: The web app runs on Next.js with TypeScript and uses Drizzle ORM over PostgreSQL.
+  weight: 1
+  inferable_from:
+  - src/app/api/auditions/ballots/route.ts
+  - schema.sql
+- id: proj_08_f07
+  category: stack
+  text: We shell out to the Typst binary from Node to render printable judge packets and folder labels.
+  weight: 1
+  inferable_from:
+  - src/workers/typst-engraver.ts
+- id: proj_08_f08
+  category: architecture
+  text: PDF rendering and score excerpt assembly run asynchronously in a BullMQ worker backed by Redis.
+  weight: 2
+  inferable_from:
+  - src/workers/typst-engraver.ts
+- id: proj_08_f09
+  category: internal_names
+  text: The stand_pairing_solver module groups string players onto shared music stands and alternates inside and outside seats.
+  weight: 2
+  inferable_from:
+  - src/server/seating/stand-pairing-solver.ts
+- id: proj_08_f10
+  category: internal_names
+  text: Our blind_alias_pool table maps student profiles to anonymous audition codes so judges cannot see names.
+  weight: 2
+  inferable_from:
+  - src/server/auditions/blind-alias.ts
+  - schema.sql
+- id: proj_08_f11
+  category: data_model
+  text: Each chair_placements record links an ensemble season, a musician, and an assigned part folder.
+  weight: 2
+  inferable_from:
+  - schema.sql
+  - src/server/library/folder-manifest.ts
+- id: proj_08_f12
+  category: roadmap
+  text: We plan to build a mid-season chair challenge workflow so students can request re-auditions with their section coach.
+  weight: 3
+  inferable_from:
+  - src/server/seating/stand-pairing-solver.ts
+  - schema.sql
+- id: proj_08_f13
+  category: roadmap
+  text: We are adding a parent excuse portal to collect concert conflict dates before directors lock seating charts.
+  weight: 3
+  inferable_from:
+  - src/server/seating/stand-pairing-solver.ts
+  - schema.sql
+- id: proj_08_f14
+  category: pain_points
+  text: Our Typst worker sometimes runs out of memory when compiling large full-orchestra judge binders with embedded score
+    excerpts.
+  weight: 2
+  inferable_from:
+  - src/workers/typst-engraver.ts
+- id: proj_08_f15
+  category: pain_points
+  text: Blind alias generation breaks when one student auditions on two instruments in the same season.
+  weight: 2
+  inferable_from:
+  - src/server/auditions/blind-alias.ts
+  - schema.sql

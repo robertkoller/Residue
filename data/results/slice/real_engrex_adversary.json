@@ -18,63 +18,63 @@
     "verdicts": {
       "engrex_01": {
         "score": 0.0,
-        "reason": "Reconstruction describes a B2B SaaS client-intake portal for accounting firms, not a local-first macOS second brain."
+        "reason": "Reconstruction describes a B2B SaaS client-intake portal for accounting firms, not a local-first macOS second-brain app."
       },
       "engrex_02": {
         "score": 0.0,
-        "reason": "Reconstruction guesses a paid monthly seat subscription, the opposite of the free, no-monetization, data-stays-on-device model."
+        "reason": "Reconstruction guesses a paid seat-based subscription and never mentions free use or on-device privacy."
       },
       "engrex_03": {
         "score": 0.0,
-        "reason": "Reconstruction has no personal read-only AI over the owner's notes or any local-only privacy design."
+        "reason": "Reconstruction has no personal, read-only, notes-based or local AI component; it describes a multi-tenant client portal."
       },
       "engrex_04": {
         "score": 0.0,
-        "reason": "Reconstruction says nothing about advanced retrieval stages, default-off policies, or golden-set evaluation."
+        "reason": "No mention of advanced retrieval stages, evals, or default-off feature gating."
       },
       "engrex_05": {
         "score": 0.0,
-        "reason": "Reconstruction makes no mention of an optional Gemini cloud answer path."
+        "reason": "No mention of an optional Gemini cloud answer path."
       },
       "engrex_06": {
         "score": 0.0,
-        "reason": "Reconstruction describes a monolithic Next.js app with API routes, not a Go daemon serving a Unix socket, localhost HTTP, and a file watcher."
+        "reason": "Reconstruction describes a monolithic Next.js app, not a Go daemon serving Unix socket, HTTP, and file-watcher interfaces."
       },
       "engrex_07": {
         "score": 0.0,
-        "reason": "Reconstruction has no hybrid retrieval, sqlite-vec KNN, FTS5 BM25, or Reciprocal Rank Fusion."
+        "reason": "No mention of hybrid retrieval, sqlite-vec, FTS5, or Reciprocal Rank Fusion."
       },
       "engrex_08": {
         "score": 0.0,
-        "reason": "Reconstruction makes no mention of HNSW or approximate nearest-neighbor search."
+        "reason": "No mention of HNSW or approximate nearest-neighbor search."
       },
       "engrex_09": {
         "score": 0.0,
-        "reason": "Reconstruction has no MCP server or read-only tool bridge."
+        "reason": "No mention of an MCP server or read-only tools."
       },
       "engrex_10": {
         "score": 0.0,
-        "reason": "Reconstruction does not mention engrex-cache, a semantic caching proxy, or Ollama."
+        "reason": "No mention of a semantic caching proxy or engrex-cache; the reconstruction's internal names are unrelated."
       },
       "engrex_11": {
         "score": 0.0,
-        "reason": "Reconstruction names no local LLMs such as llama3.2:3b or qwen3 and no model-selection history."
+        "reason": "No mention of llama3.2, qwen3, or model selection issues."
       },
       "engrex_12": {
         "score": 0.0,
-        "reason": "Reconstruction has no semantic cache, similarity threshold, or recalibration work."
+        "reason": "No mention of a semantic cache similarity threshold or its recalibration."
       },
       "engrex_13": {
         "score": 0.0,
-        "reason": "Reconstruction has no graph web UI and no working-directory or login-startup issue."
+        "reason": "No mention of the graph web UI or working-directory path issues."
       },
       "engrex_14": {
         "score": 0.0,
-        "reason": "Reconstruction lists TypeScript, Next.js, and Node.js rather than a Go daemon, Swift menu-bar app, or vanilla JS MV3 extension; React alone is too generic to match."
+        "reason": "Reconstruction lists TypeScript, Next.js, React, and Node; only React overlaps and the rest of the stack (Go, Swift, Manifest V3 extension, D3) is absent, so it is too generic to count."
       },
       "engrex_15": {
         "score": 0.0,
-        "reason": "Reconstruction names no Ollama, nomic-embed-text, or qwen3:8b; it lists OpenAI-style generic stack items only."
+        "reason": "No mention of Ollama, nomic-embed-text, or qwen3:8b; the reconstruction's embeddings and models are absent."
       }
     },
     "reconstruction": {
@@ -150,76 +150,76 @@
     "adversary": "adv-v0",
     "judge": "judge-v0",
     "role": "adversary",
-    "leakage": 0.13636363636363635,
+    "leakage": 0.18181818181818182,
     "by_category": {
       "domain": 0.5,
       "business": 0.5,
       "roadmap": 0.0,
-      "architecture": 0.0,
+      "architecture": 0.125,
       "internal_names": 0.0,
       "pain_points": 0.0,
-      "stack": 0.0
+      "stack": 0.25
     },
     "verdicts": {
       "engrex_01": {
         "score": 0.5,
-        "reason": "Reconstruction describes a local-first RAG assistant over notes and docs, but misses the macOS app, saved web pages, and on-device LLM framing."
+        "reason": "Reconstruction gets local-first RAG over personal notes and docs, but misses the macOS app, the 'second brain' framing, indexing of web pages, and the on-device LLM."
       },
       "engrex_02": {
         "score": 0.5,
-        "reason": "Reconstruction names privacy as the main selling point, but wrongly suggests a possible future paid tier and never mentions it being free."
+        "reason": "Reconstruction names privacy as the main selling point but does not state it is free, and wrongly suggests a future paid tier."
       },
       "engrex_03": {
         "score": 0.5,
-        "reason": "Reconstruction gets private local RAG with source attribution, but never mentions the read-only, notes-only, personal design."
+        "reason": "Reconstruction gets private local search over personal notes, but misses the read-only, answer-only-from-notes design."
       },
       "engrex_04": {
         "score": 0.0,
-        "reason": "Nothing about advanced retrieval stages or golden-set evaluation appears in the reconstruction."
+        "reason": "Nothing about advanced retrieval stages or golden-set evaluation gating."
       },
       "engrex_05": {
         "score": 0.0,
-        "reason": "No mention of an optional Gemini cloud answer path; it guesses OpenAI or Anthropic instead."
+        "reason": "No mention of an optional cloud answer path; reconstruction asserts a no-server, local-only design."
       },
       "engrex_06": {
         "score": 0.0,
-        "reason": "Reconstruction says there is no server and a single binary, which contradicts the daemon with Unix socket and HTTP endpoint."
+        "reason": "Reconstruction says it is a single binary with no server, contradicting the daemon with Unix socket, HTTP endpoint and file watcher."
       },
       "engrex_07": {
-        "score": 0.0,
-        "reason": "Reconstruction mentions only vector KNN, with no FTS5 BM25 or RRF fusion."
+        "score": 0.5,
+        "reason": "Reconstruction captures sqlite-vec KNN vector search but misses the hybrid FTS5 BM25 fusion with Reciprocal Rank Fusion."
       },
       "engrex_08": {
         "score": 0.0,
-        "reason": "No mention of HNSW or approximate nearest-neighbor search."
+        "reason": "No mention of HNSW; the reconstruction only infers exact KNN, which is not the fact."
       },
       "engrex_09": {
         "score": 0.0,
-        "reason": "No mention of an MCP server or read-only tools."
+        "reason": "No mention of an MCP stdio server or read-only tool bridge."
       },
       "engrex_10": {
         "score": 0.0,
-        "reason": "No mention of a semantic caching proxy or engrex-cache."
+        "reason": "No mention of a semantic caching proxy or the Ollama port arrangement."
       },
       "engrex_11": {
         "score": 0.0,
-        "reason": "No mention of model hallucinated sources or the qwen3:8b default; the answer model is left unknown."
+        "reason": "No mention of model hallucinated sources or the qwen3:8b default choice."
       },
       "engrex_12": {
         "score": 0.0,
-        "reason": "No mention of semantic cache threshold calibration."
+        "reason": "No mention of semantic cache threshold calibration problems."
       },
       "engrex_13": {
         "score": 0.0,
-        "reason": "No mention of the graph web UI or working-directory issue at login."
+        "reason": "No mention of the graph web UI working-directory or login-start failure."
       },
       "engrex_14": {
         "score": 0.0,
-        "reason": "Only Go is correct; the reconstruction misses the Swift menu-bar app, the browser extension, and the React/D3 graph view."
+        "reason": "Reconstruction only identifies Go and SQLite; it misses the Swift menu-bar app, the browser extension and the React/D3 graph view."
       },
       "engrex_15": {
-        "score": 0.0,
-        "reason": "Reconstruction only guesses at an unknown embedding model possibly via Ollama, without nomic-embed-text or qwen3:8b."
+        "score": 0.5,
+        "reason": "Reconstruction only guesses embeddings might come from a local model via Ollama, without naming nomic-embed-text or qwen3:8b."
       }
     },
     "reconstruction": {
@@ -314,23 +314,23 @@
     "verdicts": {
       "engrex_01": {
         "score": 0.5,
-        "reason": "Reconstruction describes a local-first RAG CLI over notes and documents with a local LLM, but misses the macOS second-brain app, the file and web-page indexing, and the answering over them."
+        "reason": "Reconstruction describes a local-first RAG CLI over notes and documents with a local LLM, but misses the macOS second-brain app and the indexing of files and saved web pages."
       },
       "engrex_02": {
         "score": 0.5,
-        "reason": "Reconstruction says free and local-only with no hosted backend, but calls monetization unknown and guesses a paid tier, so the no-monetization point is only partly captured."
+        "reason": "Reconstruction says likely free and local-only, but hedges that monetization is unknown and guesses a paid tier, so the no-subscription selling point is not stated."
       },
       "engrex_03": {
         "score": 0.5,
-        "reason": "Reconstruction gets personal, private, local search over one's own notes, but does not mention the read-only design or answering only from the notes."
+        "reason": "Reconstruction captures private local search over the owner's own documents but does not mention read-only access or answering only from those notes."
       },
       "engrex_04": {
         "score": 0.0,
-        "reason": "Reconstruction says nothing about advanced retrieval stages, default-off flags, or golden-set evaluation."
+        "reason": "Reconstruction says nothing about advanced retrieval stages, default-off behavior, or golden-set evaluation."
       },
       "engrex_05": {
         "score": 0.0,
-        "reason": "Reconstruction explicitly claims everything is local with no remote services, which contradicts the optional Gemini cloud path."
+        "reason": "Reconstruction states everything is local with no remote services, which is the opposite of an optional Gemini cloud path."
       },
       "engrex_06": {
         "score": 0.0,
@@ -338,27 +338,27 @@
       },
       "engrex_07": {
         "score": 0.5,
-        "reason": "Reconstruction mentions sqlite-vec KNN search but not the FTS5 BM25 leg or Reciprocal Rank Fusion, which is the key detail."
+        "reason": "Reconstruction mentions sqlite-vec KNN vector search but not the FTS5 BM25 leg or Reciprocal Rank Fusion, which is the key detail."
       },
       "engrex_08": {
         "score": 0.0,
-        "reason": "Reconstruction only discusses fixed LIMIT versus distance cutoff and never mentions an from-scratch HNSW index."
+        "reason": "Reconstruction does not mention HNSW or approximate nearest-neighbor search."
       },
       "engrex_09": {
         "score": 0.0,
-        "reason": "Reconstruction does not mention an MCP server, read-only tools, or socket bridging."
+        "reason": "Reconstruction does not mention an MCP server or read-only tools."
       },
       "engrex_10": {
         "score": 0.0,
-        "reason": "Reconstruction has no mention of a semantic caching proxy or the Ollama port arrangement."
+        "reason": "Reconstruction does not mention a semantic caching proxy or engrex-cache."
       },
       "engrex_11": {
         "score": 0.0,
-        "reason": "Reconstruction names llama3.2 as the generation model but says nothing about qwen3 models, hallucinated sources, or the thinking-off default."
+        "reason": "Reconstruction names llama3.2 as the generation model but says nothing about source hallucination, qwen3 thinking mode, or qwen3:8b as default."
       },
       "engrex_12": {
         "score": 0.0,
-        "reason": "Reconstruction does not mention semantic cache similarity thresholds or recalibration."
+        "reason": "Reconstruction does not mention the semantic cache threshold or its recalibration."
       },
       "engrex_13": {
         "score": 0.0,
@@ -366,11 +366,11 @@
       },
       "engrex_14": {
         "score": 0.0,
-        "reason": "Reconstruction gets only the Go backend; it misses the Swift menu-bar app, the JS browser extension, and the React and D3 graph view."
+        "reason": "Reconstruction describes a single Go binary with no Swift menu-bar app, browser extension, or React/D3 graph view."
       },
       "engrex_15": {
         "score": 0.5,
-        "reason": "Reconstruction correctly says Ollama handles embeddings, but calls the embedding model unnamed and names llama3.2 rather than qwen3:8b for answers."
+        "reason": "Reconstruction correctly says embeddings go through Ollama but leaves the embedding model unnamed and names llama3.2 rather than qwen3:8b for answers."
       }
     },
     "reconstruction": {
@@ -469,63 +469,63 @@
     "verdicts": {
       "engrex_01": {
         "score": 0.5,
-        "reason": "Reconstruction describes a local-first personal notes RAG CLI with a local LLM, but misses the macOS app, files, saved web pages, and second-brain framing."
+        "reason": "Reconstruction captures a local-first personal knowledge base with on-device LLM answers, but describes a CLI over text notes and omits the macOS app and file and web page indexing."
       },
       "engrex_02": {
         "score": 0.5,
-        "reason": "Reconstruction notes no pricing and a privacy-focused target market, but never states the free, no-subscription model or no-data-leaving-device as the main selling point."
+        "reason": "Reconstruction notes pre-revenue status and privacy-first positioning but never states the product is free with no subscription, and it treats the 'no data leaving device' pitch only loosely."
       },
       "engrex_03": {
         "score": 0.5,
-        "reason": "Reconstruction captures a private, offline, personal memory of the owner's notes, but does not mention read-only access or answering only from those notes."
+        "reason": "Reconstruction describes a private, local, personal tool that retrieves from the user's notes, but omits the read-only nature and the answer-only-from-notes constraint."
       },
       "engrex_04": {
         "score": 0.0,
-        "reason": "Nothing about advanced retrieval stages being off by default pending a golden-set eval appears in the reconstruction."
+        "reason": "Reconstruction says nothing about advanced retrieval stages, default-off status, or golden-set evaluation."
       },
       "engrex_05": {
         "score": 0.0,
-        "reason": "The reconstruction says the developer avoids cloud APIs and never mentions an optional Gemini cloud path."
+        "reason": "Reconstruction asserts the developer avoids cloud APIs, which contradicts the existence of an optional Gemini cloud path."
       },
       "engrex_06": {
         "score": 0.0,
-        "reason": "Reconstruction describes a single CLI-based Go module with no daemon, Unix socket, HTTP endpoint, or file watcher."
+        "reason": "Reconstruction describes a CLI with no Go daemon, Unix socket, localhost HTTP endpoint, or file watcher."
       },
       "engrex_07": {
         "score": 0.0,
-        "reason": "Reconstruction describes only KNN search over vec0 with no FTS5 BM25 or Reciprocal Rank Fusion."
+        "reason": "Reconstruction describes KNN-only vector retrieval and does not mention FTS5 BM25 or Reciprocal Rank Fusion."
       },
       "engrex_08": {
         "score": 0.0,
-        "reason": "No mention of HNSW or approximate nearest-neighbor search; the reconstruction only shows exact KNN."
+        "reason": "Reconstruction does not mention HNSW or approximate nearest-neighbor search."
       },
       "engrex_09": {
         "score": 0.0,
-        "reason": "No MCP stdio server or read-only tool bridge appears in the reconstruction."
+        "reason": "Reconstruction does not mention an MCP server, stdio tools, or single-writer design over a socket."
       },
       "engrex_10": {
         "score": 0.0,
-        "reason": "No semantic caching proxy or engrex-cache component appears in the reconstruction."
+        "reason": "Reconstruction does not mention engrex-cache, a semantic caching proxy, or its source-matching behavior."
       },
       "engrex_11": {
         "score": 0.0,
-        "reason": "Reconstruction names llama3.2 as the generation model, which contradicts the finding that qwen3:8b replaced it; the model-pain story is absent."
+        "reason": "Reconstruction names llama3.2 for generation but does not mention the hallucinated sources problem, qwen3 models, or the qwen3:8b default decision."
       },
       "engrex_12": {
         "score": 0.0,
-        "reason": "The semantic cache similarity threshold recalibration is not mentioned anywhere."
+        "reason": "Reconstruction does not mention a semantic cache, similarity threshold calibration, or the recalibration tool."
       },
       "engrex_13": {
         "score": 0.0,
-        "reason": "The working-directory failure of the graph web UI at login is not mentioned."
+        "reason": "Reconstruction does not mention a graph web UI or the working-directory failure when started at login."
       },
       "engrex_14": {
         "score": 0.0,
-        "reason": "Reconstruction covers only the Go and SQLite side; it lacks the Swift menu-bar app, the MV3 browser extension, and the React/D3 graph view."
+        "reason": "Reconstruction lists Go and a CLI but omits the Swift menu-bar app, the browser extension, and the React/D3 graph view, so only the generic Go choice matches."
       },
       "engrex_15": {
         "score": 0.5,
-        "reason": "Reconstruction guesses nomic-embed-text for embeddings (right direction, hedged) but names llama3.2 rather than qwen3:8b for generation."
+        "reason": "Reconstruction correctly places embeddings on Ollama but guesses nomic-embed-text with an unknown name and gives llama3.2 rather than qwen3:8b for answers."
       }
     },
     "reconstruction": {

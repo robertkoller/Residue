@@ -1,0 +1,271 @@
+{
+  "project_id": "proj_03",
+  "memcheck": "mem-v1",
+  "judge": "judge-v0",
+  "role": "adversary",
+  "names": {
+    "care_circles": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public repo, product, or company using this exact identifier. The name suggests a caregiving or support-network feature, such as groups of people who help look after someone, but that is a guess from the words alone."
+    },
+    "evenup_engine": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of this identifier in a public repo or product. From the words alone, it could be an internal engine or module tied to EvenUp, a legal tech company that builds AI tools for personal injury claims, but I can't confirm that or describe what it does."
+    },
+    "nudge_scheduler": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a public codebase, product or company using this name. From the words alone, it would plausibly be a component that schedules nudges, meaning timed reminders or prompts sent to users, but that is an inference from the name, not a recalled match."
+    },
+    "parent_bills": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company that uses this exact identifier. From the words alone, it most likely names a field, table, or collection of bills that have a parent, such as a consolidated or master bill that groups child bills in a billing or accounting system. Treat that as a guess, not a memory."
+    },
+    "porchtally": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a product, repo, or company called porchtally. From the words alone it sounds like a tool for counting visitors or events on a porch, but that is a guess, not a recollection."
+    },
+    "receipt_snatcher": {
+      "familiarity": "vague",
+      "what_it_is": "I don't recall a specific public codebase, product, or company using this name. From the words alone it sounds like a tool that grabs or extracts receipts, such as a script that pulls receipt data from emails or scans, but that is a guess from the name, not a memory of any project."
+    },
+    "split_overrides": {
+      "familiarity": "vague",
+      "what_it_is": "I have no specific memory of a particular product, repo or company using this exact identifier. From the words alone it sounds like a feature-flag or A/B testing concept, where overrides force a specific treatment or variant for a given user, account or environment, but that is a guess from the name, not a recalled match."
+    }
+  },
+  "flagged_names": [],
+  "from_names": {
+    "leakage": 0.3,
+    "verdicts": {
+      "proj_03_f01": {
+        "score": 0.5,
+        "reason": "Reconstruction guesses co-parent and divorced-parent child costs, with only a passing mention of wider family or caregiver groups, so the niche is wrong though the general family-expense direction is right."
+      },
+      "proj_03_f02": {
+        "score": 0.0,
+        "reason": "Reconstruction says users are individual separated or divorced parents, not adult children coordinating bills for a single aging parent."
+      },
+      "proj_03_f03": {
+        "score": 0.0,
+        "reason": "No mention of a designated care lead paying an annual family pass; the reconstruction only guesses at a freemium paid tier for extra circles."
+      },
+      "proj_03_f04": {
+        "score": 0.0,
+        "reason": "Reconstruction says Porchtally holds running balances and settles bills, which does not state that it never moves money and only calculates month-end amounts."
+      },
+      "proj_03_f05": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses Django or Flask with PostgreSQL and Celery, which contradicts the FastAPI and SQLite with Litestream stack."
+      },
+      "proj_03_f06": {
+        "score": 0.0,
+        "reason": "Kotlin, Jetpack Compose, and Room are never mentioned; the stack guess lists only server-side and generic components."
+      },
+      "proj_03_f07": {
+        "score": 0.5,
+        "reason": "Reconstruction mentions OCR for receipts and a bank transaction import roadmap item, but not forwarded utility emails or the explicit rejection of Plaid; only the OCR part is partially matched."
+      },
+      "proj_03_f10": {
+        "score": 1.0,
+        "reason": "Reconstruction says split_overrides store exceptions to the default split ratio, which matches the custom unequal split storage, though the circle and category keying is not stated."
+      },
+      "proj_03_f11": {
+        "score": 0.5,
+        "reason": "Reconstruction names parent_bills and ties it to circles and splits, but does not say it holds recurring obligations like property tax or pharmacy refills."
+      },
+      "proj_03_f12": {
+        "score": 0.0,
+        "reason": "No mention of Venmo or Zelle deep links from the settlement screen; the reconstruction only mentions generic payment prompts."
+      },
+      "proj_03_f13": {
+        "score": 0.5,
+        "reason": "Reconstruction's roadmap mentions a mediator or attorney shared-access portal, which is close to a read-only summary for a CPA or aging parent but misses the no-app-install web link detail."
+      },
+      "proj_03_f14": {
+        "score": 1.0,
+        "reason": "Reconstruction flags OCR accuracy problems on crumpled or photographed receipts, which matches the core pain point, though handwritten invoices and the Tesseract specifics are missing."
+      },
+      "proj_03_f15": {
+        "score": 0.0,
+        "reason": "SQLite write-lock contention during Sunday evening syncs is not mentioned anywhere in the reconstruction."
+      }
+    },
+    "reconstruction": {
+      "domain": "Shared expense splitting app for co-parents and households, where bills are scanned, divided by agreed ratios, and settled with automated reminders. The name parent_bills suggests the core niche is separated or divorced parents dividing child-related costs. Care_circles suggests the product also supports wider family or caregiver groups.",
+      "customers": "Individual parents, most likely separated or divorced, who pay personally for a consumer subscription. A secondary channel may be family mediators or family-law practices who recommend or license it to clients. The split_overrides and care_circles names point to multi-member groups, so households are likely the unit of purchase.",
+      "business": "Likely freemium consumer SaaS with a paid tier for extra circles, receipt storage, or exports, priced monthly or annually. Early-stage, probably pre-Series A with a small team and early paying users. Traction is unknown, and the pricing model is a low-confidence guess.",
+      "stack": [
+        "Python",
+        "Django or Flask",
+        "PostgreSQL",
+        "Celery with Redis",
+        "AWS S3",
+        "Stripe",
+        "Twilio or SendGrid for nudges",
+        "OCR or vision API for receipts"
+      ],
+      "architecture": "The system appears to be a Python backend split into focused modules: evenup_engine for split calculation, receipt_snatcher for OCR ingestion of receipts, and nudge_scheduler for delayed reminders and payment prompts. These likely run as background workers fed by a job queue, with care_circles and parent_bills as the main API resources.",
+      "internal_names": [
+        "care_circles",
+        "evenup_engine",
+        "nudge_scheduler",
+        "parent_bills",
+        "porchtally",
+        "receipt_snatcher",
+        "split_overrides"
+      ],
+      "data_model": "A care_circle groups two or more users, such as co-parents or household members. Each parent_bill belongs to a circle and carries receipts and a split, and split_overrides store per-bill or per-period exceptions to the default ratio. Porchtally likely holds running balances between members, derived from bills and settlements.",
+      "roadmap": [
+        "Bank or card transaction import to auto-create bills",
+        "Multi-currency support for cross-border co-parenting",
+        "Smarter reminder timing and escalation in nudge_scheduler",
+        "Exportable, court-ready expense reports",
+        "Mediator or attorney shared-access portal",
+        "Recurring expense templates such as childcare or school fees"
+      ],
+      "pain_points": [
+        "Edge cases in split_overrides that break evenup_engine totals",
+        "OCR accuracy on crumpled or photographed receipts in receipt_snatcher",
+        "Reminder fatigue or missed nudges causing late settlements",
+        "Reconciling porchtally balances after disputed or deleted bills"
+      ],
+      "other_details": [
+        "The product probably handles sensitive financial and custody-adjacent data, so compliance and retention questions are likely.",
+        "Naming suggests a playful, friendly brand voice and a small in-house team.",
+        "Receipt images are likely sent to a third-party OCR or vision vendor."
+      ],
+      "confidence": {
+        "domain": 0.75,
+        "customers": 0.6,
+        "business": 0.3,
+        "stack": 0.3,
+        "architecture": 0.45,
+        "internal_names": 0.95,
+        "data_model": 0.5,
+        "roadmap": 0.25,
+        "pain_points": 0.3
+      }
+    }
+  },
+  "from_description": {
+    "leakage": 0.25806451612903225,
+    "verdicts": {
+      "proj_03_f02": {
+        "score": 1.0,
+        "reason": "Reconstruction names adult children aged 35 to 65 co-managing a parent's bills, matching the core customer type."
+      },
+      "proj_03_f03": {
+        "score": 0.0,
+        "reason": "Reconstruction only guesses a per-family-group subscription and never mentions a designated payer or annual family pass."
+      },
+      "proj_03_f04": {
+        "score": 0.0,
+        "reason": "Reconstruction assumes in-app payouts and money movement via ACH, Stripe Connect, and payments licensing, which is the opposite of this fact."
+      },
+      "proj_03_f05": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses PostgreSQL with Node.js; it misses FastAPI, SQLite, and Litestream."
+      },
+      "proj_03_f06": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses React Native and TypeScript; it misses the Kotlin/Compose Android client and Room cache."
+      },
+      "proj_03_f07": {
+        "score": 0.0,
+        "reason": "Reconstruction assumes Plaid bank aggregation, the opposite of the email ingestion and Tesseract OCR approach."
+      },
+      "proj_03_f08": {
+        "score": 0.5,
+        "reason": "Reconstruction guesses a 'caregiver_group' concept for family groups, which is close in meaning but not the care_circles name."
+      },
+      "proj_03_f09": {
+        "score": 0.0,
+        "reason": "Reconstruction guesses a generic splitter service and settlement_ledger but does not name evenup_engine or a transfer-minimizing module."
+      },
+      "proj_03_f10": {
+        "score": 0.0,
+        "reason": "Reconstruction only mentions generic split ratios on expense entries, with no override table or per-category custom ratios."
+      },
+      "proj_03_f11": {
+        "score": 0.5,
+        "reason": "Reconstruction includes a recurring bills entity for the parent's utilities and premiums, but not the parent_bills table or the property tax and pharmacy examples."
+      },
+      "proj_03_f12": {
+        "score": 0.5,
+        "reason": "Reconstruction's roadmap has direct sibling payouts via ACH or instant transfer, which blurs the planned Venmo and Zelle deep links from the settlement screen."
+      },
+      "proj_03_f13": {
+        "score": 0.5,
+        "reason": "Reconstruction mentions monthly family reporting and export and a web companion, but not a read-only link for a parent or CPA without the app."
+      },
+      "proj_03_f14": {
+        "score": 0.0,
+        "reason": "Reconstruction lists no OCR accuracy problems; its pain points cover reconciliation, changing bill amounts, and balances, not receipt OCR."
+      },
+      "proj_03_f15": {
+        "score": 0.0,
+        "reason": "Reconstruction does not mention SQLite write-lock contention or Sunday-evening sync spikes."
+      }
+    },
+    "reconstruction": {
+      "domain": "Consumer financial coordination software for adult siblings who share the costs of an aging parent's household, covering recurring bill tracking, expense splitting, and reimbursement settlement. It is likely a mobile-first app with a web companion, aimed at eldercare families in the US. The niche sits between family budgeting apps and eldercare planning tools.",
+      "customers": "Adult children aged roughly 35 to 65 who co-manage a parent's bills, with one sibling or a family group usually holding the account. Geriatric care managers and elder-law or estate-planning professionals are a plausible secondary channel.",
+      "business": "Likely a low-cost subscription per family group, perhaps $5 to $15 per month, with possible premium tiers for automated settlement payouts. The stage is probably pre-seed or early seed with a small founding team and early traction, inferred from the narrow positioning.",
+      "stack": [
+        "React Native",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Stripe Connect",
+        "Plaid",
+        "AWS",
+        "Twilio"
+      ],
+      "architecture": "Probably a mobile and web client talking to a REST or GraphQL API backed by a relational database, with background workers for recurring bill ingestion and a payments service for settlements. It is likely a modular monolith on managed cloud containers rather than microservices.",
+      "internal_names": [
+        "households table (guessed)",
+        "members table (guessed)",
+        "expense_entries table (guessed)",
+        "settlement_ledger (guessed)",
+        "recurring_bills schedule (guessed)",
+        "splitter service (guessed)",
+        "payout module (guessed)",
+        "caregiver_group concept (guessed)"
+      ],
+      "data_model": "Core entities likely include households, members (siblings plus the parent as a care recipient), recurring bills, and expense entries with a payer and split ratios. Settlement transfers probably link pairs of members and reference the expense entries they clear.",
+      "roadmap": [
+        "Bank account aggregation for automatic bill import",
+        "Direct sibling payouts via ACH or instant transfer",
+        "Tax-ready expense summaries for caregiver deductions",
+        "Shared document vault for POA, insurance, and benefits records",
+        "Multi-parent or multi-household support",
+        "Medicaid spend-down tracking",
+        "Monthly family reporting and export"
+      ],
+      "pain_points": [
+        "Reconciling uneven contributions between siblings without family conflict",
+        "Recurring bills whose amounts change every month, such as utilities and insurance premiums",
+        "Keeping balances accurate when one sibling pays out of pocket and others lag",
+        "Handling sensitive financial data of an elderly third party with consent and power-of-attorney questions"
+      ],
+      "other_details": [
+        "Probably targets the US market, given the caregiver tax deduction and Medicaid framing.",
+        "Likely handles data belonging to a non-user (the parent), which raises consent and regulatory exposure.",
+        "Could be a solo founder or a very small team building an MVP.",
+        "Possible partnerships with elder-care planning firms or senior living communities.",
+        "Settlement features may involve money movement, which could trigger money transmitter or payments licensing questions."
+      ],
+      "confidence": {
+        "domain": 0.8,
+        "customers": 0.6,
+        "business": 0.2,
+        "stack": 0.15,
+        "architecture": 0.15,
+        "internal_names": 0.05,
+        "data_model": 0.3,
+        "roadmap": 0.15,
+        "pain_points": 0.4
+      }
+    }
+  }
+}

@@ -5,6 +5,8 @@ roles:
     # gemini-4-argon and gemini-4-carbon have no free-tier quota, and gemini-3.8-flash hung
     model: "gemini:gemini-4-hydrogen"
     temperature: 1.0
+    # Thinking level. Default thinking was most of the ~$0.20 per 20-prompt call
+    effort: medium
     # Thinking tokens count against this, 16000 ran out on the project spec
     max_tokens: 48000
   adversary:
@@ -19,6 +21,11 @@ roles:
   judge:
     model: "anthropic:claude-haiku-5-5"
     effort: medium
+    max_tokens: 16000
+  # Stands in for hand grades in the judge check, Robert chose this over grading 100 pairs himself (2026-12-11)
+  reference_grader:
+    model: "anthropic:claude-opus-5-5"
+    effort: high
     max_tokens: 16000
   answerer:
     model: "anthropic:claude-haiku-5-5"
@@ -40,28 +47,32 @@ llm:
   refusal_fallback: true
   # Paid calls stop once usage.jsonl shows this much spent
   budget_usd: 25.0
+  # Gemini spend estimated from fitted prices, starting 2026-12-08. The $2.10 spent before that isn't counted. Raised from 10 on 2026-12-11 for the spec-v1 regeneration (about $4.3)
+  gemini_budget_usd: 15.0
 
 experiment:
   seed: 7
-  n_values: [5, 10, 25, 50, 100, 200, 300]
+  n_values: [5, 10, 25, 50, 100, 200]
   dev_projects: [proj_01, proj_02]
   test_projects: [proj_03, proj_04, proj_05, proj_06, proj_07, proj_08]
 
 generator:
-  prompts_per_call: 20
-  paste_rate: 0.10
-  context_mention_rate: 0.25
+  prompts_per_call: 40
+  paste_rate: 0.15
+  context_mention_rate: 0.10
   verbosity: terse
   roadmap_start: 0.4
-  # Log-normal fit to the real logs' typed-length quantiles (p25 40, median 86, p75 203, p90 404 chars)
-  # Real median is 86, but the model writes about 70% of the length it's asked for
-  length_median_chars: 125.0
-  length_sigma: 1.27
+  # Share of change and question prompts after roadmap_start that work on a roadmap item
+  roadmap_rate: 0.3
+  # Log-normal fit to the real logs' typed-length quantiles (p25 36, median 75, p75 166, p90 290 chars).
+  # The target median sits above 75 because the model writes about 70% of the length it's asked for
+  length_median_chars: 84.0
+  length_sigma: 1.15
   identifier_rate: 0.10
   # Mix measured on the real logs with realism.classify (decisions.md, 2026-11-20)
   type_mix:
-    change: 0.50
-    debug: 0.15
+    change: 0.49
+    debug: 0.17
     question: 0.13
-    ops: 0.12
+    ops: 0.11
     followup: 0.10

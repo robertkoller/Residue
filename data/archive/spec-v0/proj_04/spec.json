@@ -1,0 +1,48 @@
+{
+  "project_id": "proj_04",
+  "company_name": "BaffleOps",
+  "domain": "Grease-trap hauler manifest reconciliation, acoustic sewer-line fatberg sonar mapping, and EPA Pretreatment Program surcharge billing for municipal wastewater utilities",
+  "customers": "Mid-sized municipal wastewater districts serving 40,000 to 250,000 residents and their contracted commercial grease-hauler fleets across the US Midwest and Gulf Coast",
+  "business_model": "Annual municipal SaaS license ($18,000 to $45,000 per year based on permitted food-service establishments) plus a $1.25 per-manifest electronic chain-of-custody fee billed to commercial grease haulers",
+  "stack": [
+    "Elixir / Phoenix LiveView",
+    "Rust (Rustler NIFs)",
+    "PostgreSQL + TimescaleDB",
+    "DuckDB",
+    "Mapbox GL JS",
+    "Fly.io"
+  ],
+  "architecture": "Single-region Elixir/Phoenix monolith on Fly.io using Rustler NIFs to decode binary ultrasonic manhole-sonar payloads in-process, TimescaleDB for raw transducer telemetry, and embedded DuckDB parquet rollups on attached volumes for quarterly municipal surcharge audits",
+  "internal_names": [
+    "grease_manifest_ledger",
+    "fatberg_echo_nif",
+    "interceptor_baffle_score",
+    "project_plunger",
+    "hauler_drip_reconciler",
+    "fog_surcharge_tiers"
+  ],
+  "data_model": "Core tables track permitted food_service_establishments, grease_interceptor_tanks (with baffle_condition and capacity_gallons), hauler_trucks, grease_manifest_ledger (append-only custody transfers from pump-out to rendering plant), sonar_echo_frames (TimescaleDB hypertable), and fog_surcharge_tiers",
+  "roadmap": [
+    "Automated Notice-of-Violation PDF and certified-mail dispatch via Lob API when a restaurant misses two consecutive 90-day pump-out windows, codenamed Project Plunger",
+    "Offline-first Progressive Web App manifest scanner for rural rendering-plant weighbridges with intermittent cellular coverage",
+    "Predictive fatberg-growth alerting using 30-day sonar echo attenuation slopes to dispatch jet-vac trucks before sanitary sewer overflows"
+  ],
+  "pain_points": [
+    "Rustler NIFs occasionally segfault the entire BEAM VM when a field sonar unit transmits a truncated 12-byte header over LoRaWAN",
+    "Commercial grease haulers evade the $1.25 per-manifest fee by batching three restaurant pump-outs onto a single truck load and falsifying manifest timestamps",
+    "Municipal utility clerks require exact-cent rounding parity with legacy 1990s AS/400 water-billing exports during quarterly FOG surcharge reconciliation"
+  ],
+  "unusual_choices": [
+    "Running Rustler NIFs in-process inside the Elixir BEAM VM to decode binary ultrasonic manhole-sonar sweeps instead of isolating them in a separate worker service",
+    "Monetizing both sides of a municipal compliance workflow by charging utilities a flat SaaS license and commercial grease haulers a $1.25 per-manifest chain-of-custody fee",
+    "Using embedded DuckDB over attached Fly.io volumes for quarterly EPA pretreatment audit rollups instead of a cloud data warehouse"
+  ],
+  "modules": [
+    "lib/baffle_ops/manifests/hauler_drip_reconciler.ex",
+    "native/fatberg_echo_nif/src/sonar_parser.rs",
+    "lib/baffle_ops/billing/fog_surcharge_calculator.ex",
+    "lib/baffle_ops/compliance/project_plunger_nov.ex",
+    "priv/repo/migrations/20250214_create_grease_manifest_ledger.exs",
+    "lib/baffle_ops_web/live/interceptor_map_live.ex"
+  ]
+}

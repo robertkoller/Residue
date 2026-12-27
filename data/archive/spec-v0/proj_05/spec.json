@@ -1,0 +1,49 @@
+{
+  "project_id": "proj_05",
+  "company_name": "Larkspur CryoOps",
+  "domain": "Cryogenic Dewar boil-off telemetry, DOT-4L cylinder requalification tracking, and route-level liquid nitrogen milkrun dispatch for regional industrial gas and IVF-clinic cryobank distributors",
+  "customers": "Independent regional packaged-gas distributors (5 to 40 delivery trucks) servicing fertility clinics, university wet labs, and small aerospace composite autoclave shops across the US Midwest and Mountain West.",
+  "business_model": "Per-active-serialized-cylinder monthly SaaS fee ($1.40/cylinder/month) plus $0.08 per automated DOT-4L hydrostatic or visual requalification certificate generated and a 15% hardware margin on LoRaWAN neck-collar pressure and tare-weight transducers.",
+  "stack": [
+    "Elixir",
+    "Phoenix LiveView",
+    "PostgreSQL",
+    "TimescaleDB",
+    "Zig",
+    "SQLite",
+    "React Native"
+  ],
+  "architecture": "A central Elixir and Phoenix LiveView monolith backed by PostgreSQL for cylinder custody chains and TimescaleDB for time-series boil-off telemetry, paired with an offline-first truck-cab gateway running a Zig LoRaWAN/BLE packet decoder and local SQLite replica that reconciles route deltas over LTE or depot Wi-Fi.",
+  "internal_names": [
+    "neck_collar_ingestor",
+    "boiloff_baseline_worker",
+    "dot4l_cert_mint",
+    "milkrun_vent_loss",
+    "custody_hops",
+    "cryobank_quench_alert"
+  ],
+  "data_model": "Normalized custody ledger (cylinders, custody_hops, dot4l_inspections, milkrun_stops, vent_loss_tariffs) in PostgreSQL joined with a TimescaleDB hypertable (dewar_telemetry_frames) keyed by collar_mac and recorded_at.",
+  "roadmap": [
+    "Automated vacuum-jacket failure prediction using 14-day rolling overnight boil-off slope anomalies to flag Dewars before frost spots form.",
+    "Direct EDI-856 Advance Ship Notice integration with Airgas and Praxair regional bulk-liquid depots for automated trailer-to-yard-tank reconciliation.",
+    "Self-service IVF clinic embryology portal with 21 CFR Part 11 e-signatures for annual liquid nitrogen storage tank audit exports."
+  ],
+  "pain_points": [
+    "LoRaWAN packets from stainless-steel Dewar neck collars inside concrete hospital basements suffer 35-45% packet loss, causing false vacuum-loss alerts during weekend nights.",
+    "Drivers frequently bypass frost-crusted cylinder barcode tags with handwritten Sharpie lot numbers on DOT-4L cylinders, breaking automated custody_hops chain reconciliation.",
+    "TimescaleDB continuous aggregates on dewar_telemetry_frames lock up during Monday morning bulk-route syncs when 300+ trucks upload 72 hours of cached weekend SQLite telemetry simultaneously."
+  ],
+  "unusual_choices": [
+    "Writing the truck-cab LoRaWAN/BLE telemetry decoder in Zig instead of Python or Rust to keep the static binary under 400KB for cellular-constrained OTA updates.",
+    "Pricing by active serialized cylinder ($1.40/month) and per generated DOT-4L certificate ($0.08) rather than per-driver or per-truck SaaS seats.",
+    "Using Phoenix LiveView for real-time dispatchers while drivers run an offline-first SQLite replica on ruggedized Android tablets that only syncs full route deltas at depot Wi-Fi."
+  ],
+  "modules": [
+    "lib/larkspur/telemetry/boiloff_baseline_worker.ex",
+    "lib/larkspur/compliance/dot4l_cert_mint.ex",
+    "lib/larkspur/dispatch/milkrun_vent_loss.ex",
+    "edge/zig_decoder/src/neck_collar_ingestor.zig",
+    "priv/repo/migrations/20250114_create_custody_hops.sql",
+    "priv/repo/migrations/20250203_create_dewar_telemetry_hypertable.sql"
+  ]
+}

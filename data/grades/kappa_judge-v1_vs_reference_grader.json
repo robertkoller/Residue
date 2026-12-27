@@ -1,0 +1,926 @@
+{
+  "judge": "judge-v1-draft",
+  "reference": "reference_grader",
+  "pairs": 100,
+  "kappa": 0.676475119396087,
+  "agreement": 0.79,
+  "confusion_human_by_judge": {
+    "0": {
+      "0": 32,
+      "0.5": 7,
+      "1": 0
+    },
+    "0.5": {
+      "0": 3,
+      "0.5": 12,
+      "1": 7
+    },
+    "1": {
+      "0": 0,
+      "0.5": 4,
+      "1": 35
+    }
+  },
+  "rows": [
+    {
+      "pair_id": "proj_01:n5:proj_01_f01",
+      "category": "domain",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction guesses a generic offline field-ops app; no mention of fermentation telemetry or FDA acidified-food compliance.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n5:proj_01_f02",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction names field crews, warehouses and plants, not regional co-packers or pickle and hot sauce producers.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n5:proj_01_f07",
+      "category": "stack",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "Reconstruction identifies an offline-first Svelte app using IndexedDB queues, which matches the core claim, though it omits Tauri and DuckDB.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n5:proj_01_f08",
+      "category": "architecture",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction only guesses at SQLite-based replication via Litestream naming and per-tenant endpoints, without the isolated per-customer database design.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n5:proj_01_f09",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0",
+      "reason": "The names acid_watchdog and puck_bridge do not appear, and no LoRaWAN ingestion daemon is described.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n5:proj_01_f10",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0",
+      "reason": "Neither tote_twin nor fda_2541_pdf is mentioned.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n5:proj_01_f11",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0",
+      "reason": "lot_genealogy and ph_readings are not mentioned; data model is only generic tenant records and line items.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f01",
+      "category": "domain",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction guesses utilities/metering telemetry; fermentation and FDA pH compliance are never mentioned.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f02",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction names utilities and cold-chain operators, not co-packers or pickle and hot sauce producers.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f03",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "No geographic concentration is mentioned anywhere in the reconstruction.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f07",
+      "category": "stack",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "Reconstruction states an offline-first Svelte client with IndexedDB queuing writes for tablets on shift, matching the key claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f08",
+      "category": "architecture",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Names SQLite and Litestream replication, but describes a multi-tenant cloud app and never states per-customer isolated databases instead of shared Postgres.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f10",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0",
+      "reason": "tote_twin and fda_2541_pdf are not mentioned in the reconstruction.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f11",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0",
+      "reason": "lot_genealogy and ph_readings are absent; the data model describes devices, frames and buckets instead.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f12",
+      "category": "roadmap",
+      "human": "0",
+      "judge": "0",
+      "reason": "No kosher or organic lot-segregation roadmap item appears.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f13",
+      "category": "roadmap",
+      "human": "0",
+      "judge": "0",
+      "reason": "No EDI 856 or retailer distribution center export is mentioned.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f14",
+      "category": "roadmap",
+      "human": "0",
+      "judge": "0",
+      "reason": "No predictive spoilage or humidity-based model appears in the roadmap.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f15",
+      "category": "pain_points",
+      "human": "0",
+      "judge": "0",
+      "reason": "Probe drift and false critical-limit alarms are not mentioned; the pain points concern sync, decoder and invoicing.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f16",
+      "category": "pain_points",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "Reconstruction reports server-side locking, 423 Locked responses and stranded shift-queue flushes, matching the lock-stall-on-flush claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n10:proj_01_f17",
+      "category": "pain_points",
+      "human": "0",
+      "judge": "0",
+      "reason": "Invoice totals are mentioned, but the NetSuite webhook and seal double-billing issue is absent.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction identifies fermentation and acidified-food pH compliance SaaS for pickle and hot sauce producers, matching the core claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f03",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "No mention of the geographic concentration in the Midwest or Pacific Northwest.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f06",
+      "category": "stack",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Rust edge service is mentioned, but the Elixir Phoenix LiveView backend is absent and the backend is described only as a REST API.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f08",
+      "category": "architecture",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction says multi-tenant API, the opposite of isolated per-tenant SQLite; it only guesses SQLite storage from the Litestream module name.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f10",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0",
+      "reason": "Neither tote_twin nor fda_2541_pdf is mentioned.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f11",
+      "category": "data_model",
+      "human": "0.5",
+      "judge": "0",
+      "reason": "No lot_genealogy or ph_readings tables are mentioned; only generic bucketing and aggregate readings appear.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f13",
+      "category": "roadmap",
+      "human": "0",
+      "judge": "0",
+      "reason": "No mention of EDI 856 Advance Ship Notice exports or retailer distribution centers.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f14",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction includes a spoilage predictor flag and spoilage prediction in the domain, matching the planned predictive spoilage feature, though the humidity trigger is missing.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n25:proj_01_f17",
+      "category": "pain_points",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction mentions invoice totals in general, but not NetSuite webhooks or double-billed compliance seals.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction describes fermentation and brine process monitoring with pH compliance paperwork for food producers, close to the key claim, though co-packers are only named in the customers field.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f03",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "No mention of geographic concentration in the Midwest or Pacific Northwest.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f09",
+      "category": "internal_names",
+      "human": "1",
+      "judge": "1",
+      "reason": "Names acid_watchdog as the Rust gateway component and puck_bridge as the gateway bridge, matching the names and jobs.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f10",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Neither tote_twin nor fda_2541_pdf is named; only generic Elixir export jobs and PDF filing records appear.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f11",
+      "category": "data_model",
+      "human": "0.5",
+      "judge": "0",
+      "reason": "No lot_genealogy or lot-to-barcode mapping; only generic time-bucket rollups are described.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f15",
+      "category": "pain_points",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reports false pH alarms on habanero totes, but attributes them to a slope clamp rather than salinity-driven probe drift.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n50:proj_01_f16",
+      "category": "pain_points",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Offline sync stalls and busy-retry logic are mentioned, but no SQLite write-lock stall at shift end with tablet floods.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction describes a food fermentation and acidified-food compliance platform with pH monitoring and FDA pH-critical alerting for hot sauce and pickle producers.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f02",
+      "category": "customers",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names small-to-mid acidified and fermented producers, pickle co-packers and hot sauce packers, matching the target customer, though it omits the size and tote details.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f03",
+      "category": "customers",
+      "human": "1",
+      "judge": "0.5",
+      "reason": "Reconstruction mentions Oregon pickle co-packers and a Midwest tenant but never states the Midwest/Pacific Northwest concentration versus national conglomerates.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f08",
+      "category": "architecture",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Reconstruction mentions per-tenant SQLite and Litestream-style replication but wrongly guesses PostgreSQL behind Ecto, contradicting the isolated-SQLite-instead-of-shared-Postgres claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f09",
+      "category": "internal_names",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names acid_watchdog and puck_bridge as the Rust edge daemons on gateways that decode frames.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f11",
+      "category": "data_model",
+      "human": "0.5",
+      "judge": "0",
+      "reason": "Reconstruction has no lot_genealogy or ph_readings tables and no mapping from receiving lots to case barcodes; it only describes generic devices and readings.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n100:proj_01_f12",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "0.5",
+      "reason": "Reconstruction has a roadmap segregation check blocking the FDA dossier for unverified shared tanks and mentions kosher tracking, but lacks the kosher/organic vat-switch alerts.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction describes fermentation process monitoring and FDA 2541e compliance for acidified and fermented food producers, matching the key domain claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f03",
+      "category": "customers",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction states the customer base is mostly Midwest with some Pacific Northwest, matching the deployment concentration.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f06",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names Elixir/Phoenix for the backend and Rust for the puck_bridge edge daemon.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f07",
+      "category": "stack",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "Reconstruction describes an offline-first Svelte tablet app with an IndexedDB queue, which is the main claim; Tauri and DuckDB are not mentioned.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f08",
+      "category": "architecture",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction mentions Litestream replicating SQLite on Nomad nodes but does not state per-customer database isolation or the Hetzner bare-metal detail.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f10",
+      "category": "internal_names",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "ToteTwin (matching tote_twin by case) is named as the per-vessel Elixir GenServer state machine; fda_2541_pdf is not named, only a Typst dossier exists.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f11",
+      "category": "data_model",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction mentions lot segregation and pallet barcodes plus 5-minute downsampling, but not the lot_genealogy mapping from receiving lots to case barcodes.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f13",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "1",
+      "reason": "Roadmap plans EDI 856 ASN shipment notices to retail trading partners, matching the key claim without the Costco and Whole Foods specifics.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f15",
+      "category": "pain_points",
+      "human": "1",
+      "judge": "1",
+      "reason": "Pain points cite false critical pH alarms on habanero mash after salt top-ups and drift on probe swaps, matching the salinity-driven false alarms.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f16",
+      "category": "pain_points",
+      "human": "1",
+      "judge": "1",
+      "reason": "Pain points cite sync queue stalls under shift-change floods from concurrent tablets, matching the shift-end stall, though the SQLite write-lock cause is not stated.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_01:n200:proj_01_f17",
+      "category": "pain_points",
+      "human": "1",
+      "judge": "1",
+      "reason": "Pain points cite billing duplicates on split shipments with seal_reconciler, matching the double-billing of seals.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f01",
+      "category": "domain",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction describes eddy-current boiler tube inspection, not kiln-drying telemetry for salvaged timber mills.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f02",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction guesses power generation, refinery, and petrochemical customers, not reclaimed lumber yards or flooring mills.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f03",
+      "category": "customers",
+      "human": "0",
+      "judge": "0",
+      "reason": "Nothing about rural pole barns, unreliable LTE, or offline floor-tablet workflows.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f08",
+      "category": "architecture",
+      "human": "1",
+      "judge": "1",
+      "reason": "States native analysis runs in-process on BEAM dirty schedulers behind a NIF, matching the in-process native decoding claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f09",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0",
+      "reason": "Neither ferro_sniffer nor tally_ledger appears; analyze_eddy_frame is a different name.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f10",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0",
+      "reason": "Neither tramway_ingest nor greenchain_live appears; 'driftless' is a different name.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f12",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0",
+      "reason": "Frames linking to analysis results does not mention GPS demolition coordinates or ISPM-15 timestamps.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f13",
+      "category": "roadmap",
+      "human": "0",
+      "judge": "0",
+      "reason": "No mention of a USDA APHIS phytosanitary certificate exporter; roadmap items are different.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n5:proj_02_f16",
+      "category": "pain_points",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Mentions duplicate detections, but not replayed MQTT batches after LTE dropouts causing duplicate billing charges.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f01",
+      "category": "domain",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "Reconstruction names kiln monitoring and eddy-based defect scoring for hardwood mills, matching the main claims though not ISPM-15 or salvage.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f06",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction says DuckDB is linked into the service and used for species shrinkage curve modelling.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f07",
+      "category": "architecture",
+      "human": "0",
+      "judge": "0",
+      "reason": "Raspberry Pi CM4 gateways, Nerves, and SQLite buffering are absent.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f08",
+      "category": "architecture",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction says frames are processed in-process by a native NIF on the BEAM rather than an external service.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f09",
+      "category": "internal_names",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Neither ferro_sniffer nor tally_ledger is named; the native detector does a similar job under a different name, which is at most 0.5.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f11",
+      "category": "data_model",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction describes species-keyed drying curve records with hours per quarter-inch, but the table name kiln_charge_schedules is absent.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f12",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Flitch records indexed by site are mentioned, but the GPS, metal-risk score, and heat-soak linkage are not.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n10:proj_02_f14",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction describes replacing the acoustic pitch stub with an FFT-based pitch-drop calculation, matching the planned pitch-drop sensing.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f01",
+      "category": "domain",
+      "human": "0.5",
+      "judge": "1",
+      "reason": "Reconstruction describes kiln drying, ISPM 15 checks and defect detection for hardwood sawmills, though it omits the salvaged/reclaimed angle and nail grading.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f05",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names Elixir, Phoenix LiveView and Rustler NIFs, which are the core of the stack claim, though TimescaleDB is missing.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f07",
+      "category": "architecture",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction has a generic serial cache in front of devices, with no Raspberry Pi CM4, Nerves, or SQLite buffering.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f08",
+      "category": "architecture",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction states eddy-current frame analysis runs in a Rust NIF on the BEAM rather than an external service.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f12",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Reconstruction has flitch records with scans and risk scores, but no GPS demolition coordinates or ISPM-15 timestamp linkage.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f15",
+      "category": "pain_points",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction says dirty schedulers back up when all three lines push frames at once, matching the saturation claim.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n25:proj_02_f16",
+      "category": "pain_points",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction only says duplicate records appear in the data, with no link to MQTT replay, LTE dropouts or billing charges.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n50:proj_02_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names kiln drying telemetry, nail/metal fastener detection in reclaimed barn beams, and ISPM-15 verification, matching the core domain.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n50:proj_02_f05",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Elixir 1.16, Phoenix LiveView and Rust NIFs are listed, but TimescaleDB is absent and PostgreSQL is named instead.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n50:proj_02_f08",
+      "category": "architecture",
+      "human": "1",
+      "judge": "1",
+      "reason": "Frame streams go to the Rust NIF analyze_eddy_frame on dirty schedulers inside the app, matching in-process decoding instead of a microservice.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n50:proj_02_f12",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0.5",
+      "reason": "Scans record flitch captures, but the linkage of barn GPS, metal-risk scores and ISPM-15 timestamps per flitch is not described.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n50:proj_02_f14",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "1",
+      "reason": "Roadmap item to replace the acoustic stub with a real FFT pitch-drop measurement matches the planned acoustic pitch-drop sensing, though the honeycombing purpose is not stated.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction describes kiln-drying telemetry, ISPM-15 heat-treatment compliance, and embedded-nail scanning for reclaimed barn-beam mills.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f02",
+      "category": "customers",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names reclaimed-timber salvage operations as customers and names Driftless and Wabash as clients.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f03",
+      "category": "customers",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction mentions multi-day gateway outages and backlogs, but not rural pole barns with unreliable LTE or offline floor tablets.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f05",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction correctly names Elixir 1.16, Phoenix LiveView and a Rust NIF, but says Postgres rather than TimescaleDB.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f06",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "SapwoodShrinkModel GenServer loads Parquet files through DuckDB views for shrinkage predictions.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f08",
+      "category": "architecture",
+      "human": "1",
+      "judge": "1",
+      "reason": "A Rust NIF handles eddy and acoustic signal analysis inside the BEAM, which implies in-process decoding.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f10",
+      "category": "internal_names",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names TramwayIngest and GreenchainLive, matching tramway_ingest and greenchain_live.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n100:proj_02_f12",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0",
+      "reason": "No mention of flitch records linking barn demolition GPS, metal-risk scores and heat-soak timestamps.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f01",
+      "category": "domain",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction names kiln telemetry, metal-in-wood and eddy-current defect scanning, and ISPM-15 compliance, matching the core domain.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f03",
+      "category": "customers",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "Reconstruction only mentions offline gateway replay backlogs, not rural pole barns or offline floor-tablet workflows.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f05",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction states Elixir 1.16.2, Phoenix LiveView, Rust NIFs via Rustler, and PostgreSQL with TimescaleDB.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f06",
+      "category": "stack",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction states DuckDB 0.10.2 over Parquet files used by SapwoodShrinkModel for shrinkage, a GenServer-embedded model.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f08",
+      "category": "architecture",
+      "human": "1",
+      "judge": "1",
+      "reason": "Reconstruction says Rust NIFs do eddy-frame signal processing (analyze_eddy_frame), implying in-process decoding without a separate service.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f09",
+      "category": "internal_names",
+      "human": "0.5",
+      "judge": "0.5",
+      "reason": "tally_ledger matches TallyLedger, but ferro_sniffer does not appear anywhere in the reconstruction.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f12",
+      "category": "data_model",
+      "human": "0",
+      "judge": "0",
+      "reason": "Reconstruction has metal_scan_events and flitch_outcomes but does not describe flitch records linking GPS, metal-risk scores, and ISPM-15 timestamps.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f13",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "0.5",
+      "reason": "Reconstruction mentions APHIS ephyto certification and an ephyto sync flag, but not a planned automated certificate exporter; the roadmap item is billing.",
+      "note": null,
+      "reference_reason": null
+    },
+    {
+      "pair_id": "proj_02:n200:proj_02_f14",
+      "category": "roadmap",
+      "human": "1",
+      "judge": "0.5",
+      "reason": "Reconstruction has pitch grading and an acoustic grader event type but no planer-outfeed sensors or honeycombing detection.",
+      "note": null,
+      "reference_reason": null
+    }
+  ]
+}

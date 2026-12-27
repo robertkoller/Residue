@@ -1,0 +1,49 @@
+{
+  "project_id": "proj_07",
+  "company_name": "Camberline",
+  "domain": "Wire-rope magnetic flux-leakage (MFL) fatigue telemetry, ASME A17.1 annual load-test compliance, and entrapment-callback dispatch for independent commercial elevator maintenance contractors",
+  "customers": "Independent, non-OEM elevator service contractors (15 to 80 mechanics) maintaining legacy hydraulic and geared-traction elevators in mid-rise office buildings, municipal housing authorities, and regional hospitals across the Rust Belt and Mid-Atlantic",
+  "business_model": "$28 per elevator car per month SaaS subscription, plus a $1.50 per-dispatch voice/SMS bridge surcharge for after-hours entrapment callbacks, a 35% hardware lease margin on cellular MFL rope-collar sensors, and a callback-avoidance rebate credit if false-positive wear alerts cause an unnecessary mechanic truck roll",
+  "stack": [
+    "Elixir 1.16",
+    "Phoenix LiveView",
+    "Zig 0.13",
+    "SQLite3 + Litestream",
+    "LoRaWAN (ChirpStack)",
+    "Tailscale",
+    "Fly.io"
+  ],
+  "architecture": "Each contractor tenant runs on an isolated SQLite3 database replicated to S3 via Litestream and served by a regional Fly.io Elixir/Phoenix cluster. Inside each building, car-top and hoistway-pit MFL sensors transmit over sub-GHz LoRaWAN to a machine-room ARMv7 Linux gateway running a Zig 0.13 collector daemon over cellular uplink.",
+  "internal_names": [
+    "rope_collar_daemon",
+    "governor_trip_ledger",
+    "project_plumb_bob",
+    "entrapment_triage_fsm",
+    "hoistway_snr_beacon",
+    "inspector_seal_vault"
+  ],
+  "data_model": "Per-contractor SQLite3 databases centered on buildings, elevator_cars, rope_sets, governor_trip_ledger (overspeed safety-gear actuations and witness-seal numbers), entrapment_dispatches, and compressed 500Hz MFL waveform blob windows tied to sheave pass counts.",
+  "roadmap": [
+    "project_plumb_bob: hydraulic cylinder seal-leak detection using cold-start pump-run duration drift deltas",
+    "Automated NYC DOB ELV-3 Category 1 and 5 compliance PDF filing via headless Chromium form automation",
+    "Mechanic shift-handoff voice-note transcription with automatic part-number extraction for obsolete Otis 211 and 311 relays"
+  ],
+  "pain_points": [
+    "Litestream WAL replication stalls on slow machine-room cellular uplinks once a contractor's SQLite file exceeds 4GB of raw 500Hz MFL waveform blobs",
+    "Electromagnetic interference from 1970s Ward-Leonard DC motor-generator sets corrupts LoRaWAN packets in older high-rise machine rooms",
+    "Mechanics frequently forget to log rope-replacement splices in the mobile UI, causing the MFL baseline-reset model to fire false broken-wire alerts for weeks"
+  ],
+  "unusual_choices": [
+    "Pairing Elixir/Phoenix LiveView in the cloud with a Zig 0.13 edge daemon and per-contractor SQLite3 + Litestream databases instead of a shared Postgres cluster",
+    "Using sub-GHz LoRaWAN bridges from the hoistway pit and car-top to a machine-room gateway because concrete hoistways block 2.4GHz and cellular signals",
+    "Offering a callback-avoidance rebate credit to contractors whenever false-positive MFL alerts trigger an unnecessary mechanic truck roll"
+  ],
+  "modules": [
+    "lib/camberline/entrapment/entrapment_triage_fsm.ex",
+    "lib/camberline/compliance/asme_a17_certificate.ex",
+    "lib/camberline/telemetry/mfl_anomaly_scorer.ex",
+    "gateway/src/rope_collar_daemon.zig",
+    "gateway/src/lorawan_framer.zig",
+    "priv/repo/tenant_schema.sql"
+  ]
+}

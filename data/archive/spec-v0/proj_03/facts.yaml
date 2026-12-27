@@ -1,0 +1,102 @@
+# Reviewed with review-v1 on 2026-12-11, see REVIEW.md
+project_id: proj_03
+facts:
+- id: proj_03_f01
+  category: domain
+  text: SkepFlow builds migratory pollination logistics, frame-strength grading, and state apiary border-inspection compliance
+    software for commercial beekeepers.
+  weight: 3
+  inferable_from:
+  - lib/skep_flow/contracts/almond_drop_v2.ex
+  - lib/skep_flow/compliance/border_stamp.ex
+- id: proj_03_f02
+  category: customers
+  text: SkepFlow targets mid-sized commercial apiaries running 2,000 to 25,000 hives across California almond bloom and Midwest
+    honey circuits, as well as pollination brokers.
+  weight: 3
+  inferable_from:
+  - lib/skep_flow/contracts/almond_drop_v2.ex
+- id: proj_03_f04
+  category: business
+  text: Pollination contracts on SkepFlow hold a portion of grower payouts in escrow until hive-strength frame grades are
+    verified after orchard drop-off.
+  weight: 3
+  inferable_from:
+  - lib/skep_flow/contracts/almond_drop_v2.ex
+- id: proj_03_f05
+  category: stack
+  text: SkepFlow's backend is built in Elixir 1.16 and Phoenix LiveView backed by PostgreSQL 16 with PostGIS and deployed
+    on Fly.io.
+  weight: 1
+  inferable_from: []
+- id: proj_03_f06
+  category: stack
+  text: SkepFlow embeds a Rust NIF via Rustler to compute fast Fourier transforms on 15-second smartphone audio recordings
+    of beehive entrances.
+  weight: 1
+  inferable_from:
+  - lib/skep_flow/grading/buzz_fft.ex
+  - native/buzz_fft/src/lib.rs
+- id: proj_03_f07
+  category: architecture
+  text: Field tablets running SkepFlow's Android app sync offline inspections by uploading compressed SQLite WAL deltas over
+    intermittent rural LTE.
+  weight: 2
+  inferable_from:
+  - lib/skep_flow/sync/waggle_sync.ex
+- id: proj_03_f08
+  category: internal_names
+  text: SkepFlow's internal module for generating California CDFA pest-free apiary movement certificates is named border_stamp.
+  weight: 2
+  inferable_from:
+  - lib/skep_flow/compliance/border_stamp.ex
+- id: proj_03_f09
+  category: internal_names
+  text: SkepFlow's multi-tenant role-based access control system for separating apiary crews and pollination brokers is called
+    queen_gate.
+  weight: 2
+  inferable_from: []
+- id: proj_03_f10
+  category: data_model
+  text: SkepFlow models physical hives in four-hive wooden pallet_loads linked to RFID tag IDs, PostGIS apiary_yards coordinates,
+    and varroa_ledger alcohol-wash mite counts.
+  weight: 2
+  inferable_from:
+  - priv/repo/migrations/20240912_create_varroa_ledger.exs
+- id: proj_03_f11
+  category: pain_points
+  text: The waggle_sync engine suffers SQLite merge conflicts when two yard-crew tablets inspect the same pallet offline in
+    orchard dead zones before syncing.
+  weight: 2
+  inferable_from:
+  - lib/skep_flow/sync/waggle_sync.ex
+- id: proj_03_f12
+  category: pain_points
+  text: The buzz_fft Rust NIF leaks memory on malformed 48kHz WAV chunks from ruggedized Sonim Android phones and occasionally
+    crashes the BEAM scheduler.
+  weight: 2
+  inferable_from:
+  - native/buzz_fft/src/lib.rs
+  - lib/skep_flow/grading/buzz_fft.ex
+- id: proj_03_f13
+  category: roadmap
+  text: SkepFlow plans to build an automated USDA NASS honey-colony loss survey export and indemnity claim packet generator
+    for pesticide and drought die-offs.
+  weight: 3
+  inferable_from:
+  - lib/skep_flow/compliance/border_stamp.ex
+- id: proj_03_f14
+  category: roadmap
+  text: SkepFlow's upcoming BLE integration with WeighHive load-cell pallet scales will stream nectar-flow weight deltas directly
+    into waggle_sync.
+  weight: 3
+  inferable_from:
+  - lib/skep_flow/sync/waggle_sync.ex
+- id: proj_03_f15
+  category: roadmap
+  text: SkepFlow is planning an automated grower-dispute arbitration workflow that compares buzz_fft acoustic scores at orchard
+    drop-off versus pick-up to release held-back escrow.
+  weight: 3
+  inferable_from:
+  - lib/skep_flow/grading/buzz_fft.ex
+  - lib/skep_flow/contracts/almond_drop_v2.ex

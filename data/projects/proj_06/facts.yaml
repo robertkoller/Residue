@@ -1,0 +1,100 @@
+# Reviewed with review-v1 on 2026-12-11, see REVIEW.md
+project_id: proj_06
+facts:
+- id: proj_06_f01
+  category: domain
+  text: Battenbox helps B2B engineering teams catch breaking changes in their outbound webhooks before downstream customers
+    notice.
+  weight: 3
+  inferable_from:
+  - internal/driftwatch/fingerprint.go
+- id: proj_06_f02
+  category: customers
+  text: Our users are backend and platform engineers at B2B SaaS companies who maintain versioned webhook integrations for
+    enterprise clients.
+  weight: 3
+  inferable_from:
+  - internal/tenantsieve/attribution.go
+- id: proj_06_f04
+  category: business
+  text: Customers keep raw webhook payloads in their own S3 buckets so our control plane never stores their end-user data.
+  weight: 3
+  inferable_from:
+  - internal/replayvault/s3proxy.go
+  - schema.sql
+- id: proj_06_f05
+  category: stack
+  text: The main backend is a Go monolith that embeds DuckDB for log queries and renders the dashboard with Templ and HTMX
+    instead of a JavaScript frontend.
+  weight: 1
+  inferable_from:
+  - cmd/battenboxd/main.go
+  - internal/web/handlers.go
+- id: proj_06_f06
+  category: architecture
+  text: Customers run our Go sidecar inside their own VPC to hash JSON payload shapes and strip sensitive values before sending
+    metadata to us.
+  weight: 2
+  inferable_from:
+  - internal/driftwatch/fingerprint.go
+  - internal/replayvault/s3proxy.go
+- id: proj_06_f07
+  category: internal_names
+  text: The driftwatch package compares incoming payload schema fingerprints against registered event contracts to flag removed
+    or renamed fields.
+  weight: 2
+  inferable_from:
+  - internal/driftwatch/fingerprint.go
+- id: proj_06_f08
+  category: internal_names
+  text: Our backoff_sim module replays historical endpoint outage windows to test how different retry schedules behave before
+    shipping them.
+  weight: 2
+  inferable_from:
+  - internal/backoffsim/simulator.go
+- id: proj_06_f09
+  category: data_model
+  text: The quarantine_leases table tracks downstream webhook URLs that were automatically paused after repeated delivery
+    failures.
+  weight: 2
+  inferable_from:
+  - schema.sql
+  - internal/backoffsim/simulator.go
+- id: proj_06_f10
+  category: data_model
+  text: We store hashed JSON field paths in Postgres while keeping delivery latency and status-code time series in per-org
+    DuckDB files.
+  weight: 2
+  inferable_from:
+  - schema.sql
+  - internal/driftwatch/fingerprint.go
+- id: proj_06_f11
+  category: roadmap
+  text: We are about to build Slack and Linear alerts that fire when a pull request drops a webhook field still used by an
+    active customer.
+  weight: 3
+  inferable_from:
+  - internal/driftwatch/fingerprint.go
+  - internal/tenantsieve/attribution.go
+- id: proj_06_f12
+  category: roadmap
+  text: Next quarter we plan to add Frankfurt S3 bucket support in replay_vault for European customers with strict data-residency
+    rules.
+  weight: 3
+  inferable_from:
+  - internal/replayvault/s3proxy.go
+  - schema.sql
+- id: proj_06_f13
+  category: roadmap
+  text: We are planning an export feature in backoff_sim that generates Go test fixtures to reproduce a customer's retry storm
+    locally.
+  weight: 3
+  inferable_from:
+  - internal/backoffsim/simulator.go
+- id: proj_06_f14
+  category: pain_points
+  text: Embedding DuckDB with cgo slows down our Go builds and causes memory spikes when large customers query months of delivery
+    logs.
+  weight: 2
+  inferable_from:
+  - cmd/battenboxd/main.go

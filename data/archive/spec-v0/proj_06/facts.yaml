@@ -1,0 +1,105 @@
+# Reviewed with review-v1 on 2026-12-11, see REVIEW.md
+project_id: proj_06
+facts:
+- id: proj_06_f01
+  category: domain
+  text: PomeGrid models controlled-atmosphere room pressure-decay half-life alongside ethylene, O2, and CO2 scrubber cycles
+    for tree-fruit cold storage.
+  weight: 3
+  inferable_from:
+  - apps/core/lib/pome_grid/ca_seal_watcher.ex
+  - apps/telemetry/lib/pome_grid/scrubber_cadence.ex
+- id: proj_06_f02
+  category: customers
+  text: The platform serves 34 independent apple, pear, and cherry packinghouses concentrated in the Yakima, Wenatchee, and
+    Hood River valleys.
+  weight: 3
+  inferable_from:
+  - priv/repo/schema.sql
+  - apps/core/lib/pome_grid/packout_splitter.ex
+- id: proj_06_f03
+  category: customers
+  text: Forklift operators use a dedicated offline-first scanner interface designed for freezer environments rather than the
+    main superintendent web portal.
+  weight: 3
+  inferable_from:
+  - apps/scanner_pwa/src/lib/bin_lot_sync.svelte.ts
+- id: proj_06_f05
+  category: stack
+  text: The edge telemetry agent is written in Zig and cross-compiled for BeagleBone Black gateways instead of using a JVM
+    or Python runtime.
+  weight: 1
+  inferable_from:
+  - edge/gateway_ziggurat/src/modbus_poller.zig
+- id: proj_06_f06
+  category: stack
+  text: The backend pairs an Elixir Phoenix LiveView monolith with embedded DuckDB queries for ad-hoc grower packout settlement
+    rollups.
+  weight: 1
+  inferable_from:
+  - apps/core/lib/pome_grid/packout_splitter.ex
+- id: proj_06_f07
+  category: architecture
+  text: Packinghouse gateways buffer Modbus and BACnet frames in local SQLite and ship compressed batches over WireGuard tunnels
+    to bare-metal Hetzner US-West servers.
+  weight: 2
+  inferable_from:
+  - edge/gateway_ziggurat/src/modbus_poller.zig
+- id: proj_06_f08
+  category: internal_names
+  text: The Zig edge binary running inside packinghouse compressor rooms is internally named gateway_ziggurat.
+  weight: 2
+  inferable_from:
+  - edge/gateway_ziggurat/src/modbus_poller.zig
+- id: proj_06_f09
+  category: internal_names
+  text: Fruit firmness and starch-iodine decay regression logic is maintained under the internal codename gala_brix_oracle.
+  weight: 2
+  inferable_from:
+  - apps/core/lib/pome_grid/ca_seal_watcher.ex
+  - priv/repo/schema.sql
+- id: proj_06_f10
+  category: data_model
+  text: Every bin movement from orchard block to CA room to packing line writes an append-only row in bin_lot_ledger before
+    mutating room inventory.
+  weight: 2
+  inferable_from:
+  - priv/repo/schema.sql
+  - apps/scanner_pwa/src/lib/bin_lot_sync.svelte.ts
+- id: proj_06_f11
+  category: roadmap
+  text: Engineers are preparing automated USDA and WSDA phytosanitary cold-treatment audit exports for fruit containers shipped
+    to Taiwan and India.
+  weight: 3
+  inferable_from:
+  - apps/core/lib/pome_grid/ca_seal_watcher.ex
+  - priv/repo/schema.sql
+- id: proj_06_f12
+  category: roadmap
+  text: An upcoming integration will stream optical defect-camera CSV exports from Compac and Aweta sorters directly into
+    packout_splitter.
+  weight: 3
+  inferable_from:
+  - apps/core/lib/pome_grid/packout_splitter.ex
+- id: proj_06_f13
+  category: roadmap
+  text: The telemetry team plans to schedule ammonia-evaporator defrost cycles around off-peak Grant County PUD hydroelectric
+    tariff windows.
+  weight: 3
+  inferable_from:
+  - apps/telemetry/lib/pome_grid/scrubber_cadence.ex
+- id: proj_06_f14
+  category: pain_points
+  text: High-frequency SQLite WAL writes during rural DSL outages are prematurely wearing out eMMC flash chips on BeagleBone
+    Black gateways at 11 customer sites.
+  weight: 2
+  inferable_from:
+  - edge/gateway_ziggurat/src/modbus_poller.zig
+- id: proj_06_f15
+  category: pain_points
+  text: TimescaleDB continuous aggregates on telemetry_frames stall during the October harvest peak when 180,000 bins enter
+    O2 pull-down within three weeks.
+  weight: 2
+  inferable_from:
+  - priv/repo/schema.sql
+  - apps/telemetry/lib/pome_grid/scrubber_cadence.ex
